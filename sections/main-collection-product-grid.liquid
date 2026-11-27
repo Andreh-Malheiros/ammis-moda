@@ -180,8 +180,26 @@
 								collection-product-list--{{ section.settings.columns_mobile }}-mobile load-more-grid
 							'
 						>
+							{%- assign visible_product_index = 0 -%}
 							{%- for product in collection.products -%}
-								{% if forloop.index == 1
+								{% liquid
+									assign hide_from_alfaiataria = false
+									if collection.handle == 'alfaiataria'
+										if product.tags contains 'atacado'
+											assign hide_from_alfaiataria = true
+										else
+											for product_collection in product.collections
+												if product_collection.handle == 'outlet'
+													assign hide_from_alfaiataria = true
+													break
+												endif
+											endfor
+										endif
+									endif
+								%}
+								{% unless hide_from_alfaiataria %}
+									{% assign visible_product_index = visible_product_index | plus: 1 %}
+									{% if visible_product_index == 1
 									and section.blocks[0].settings.image != blank
 								%}
 									<li class='collection-product-promo-img media--{{ section.settings.image_ratio }} collection-product-promo-img-1 {% if section.blocks[0].settings.heading != blank or section.blocks[0].settings.description != blank  %} collection-product-promo-img-promo {% endif %}'>
@@ -217,7 +235,7 @@
 										{% endif %}
 									</li>
 								{% endif %}
-								{% if forloop.index == 8
+								{% if visible_product_index == 8
 									and section.blocks[1].settings.image != blank
 								%}
 									<li class='collection-product-promo-img media--{{ section.settings.image_ratio }} collection-product-promo-img-2 {% if section.blocks[1].settings.heading != blank or section.blocks[1].settings.description != blank  %} collection-product-promo-img-promo {% endif %}'>
@@ -253,7 +271,7 @@
 										{% endif %}
 									</li>
 								{% endif %}
-								{% if forloop.index == 16
+								{% if visible_product_index == 16
 									and section.blocks[2].settings.image != blank
 								%}
 									<li class='collection-product-promo-img media--{{ section.settings.image_ratio }} collection-product-promo-img-3{% if section.blocks[2].settings.heading != blank or section.blocks[2].settings.description != blank  %} collection-product-promo-img-promo {% endif %}'>
@@ -289,7 +307,7 @@
 										{% endif %}
 									</li>
 								{% endif %}
-								{% if forloop.index == 24
+								{% if visible_product_index == 24
 									and section.blocks[3].settings.image != blank
 								%}
 									<li class='collection-product-promo-img media--{{ section.settings.image_ratio }} collection-product-promo-img-4{% if section.blocks[3].settings.heading != blank or section.blocks[3].settings.description != blank  %} collection-product-promo-img-promo {% endif %}'>
@@ -336,9 +354,10 @@
 										show_collection: section.settings.show_collection,
 										show_desc: section.settings.show_desc,
 										section_id: section.id,
-										add_id: forloop.index
+										add_id: visible_product_index
 									%}
 								</li>
+								{% endunless %}
 							{%- endfor -%}
 						</ul>
 
