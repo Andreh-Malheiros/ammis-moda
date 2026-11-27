@@ -12,25 +12,6 @@
     "slideshow_97kWbf": {
       "type": "slideshow",
       "blocks": {
-        "slideshow_item_RTqjtc": {
-          "type": "slideshow-item",
-          "settings": {
-            "image": "shopify://shop_images/DESKTOP_GIF.gif",
-            "mobile_image": "shopify://shop_images/MOBILE_GIF.gif",
-            "overlay_opacity": 0.2,
-            "show_video": false,
-            "video_url": "",
-            "description_video": "",
-            "heading": "",
-            "description": "",
-            "tab_subheading": "",
-            "tab_heading": "",
-            "button_label": "",
-            "button_link": "shopify://collections/soleil",
-            "button_style": "tertiary",
-            "enable_fullscreen_link": true
-          }
-        },
         "slideshow_item_MfifAE": {
           "type": "slideshow-item",
           "settings": {
@@ -46,6 +27,25 @@
             "tab_heading": "",
             "button_label": "",
             "button_link": "shopify://collections/celebrate",
+            "button_style": "tertiary",
+            "enable_fullscreen_link": true
+          }
+        },
+        "slideshow_item_RTqjtc": {
+          "type": "slideshow-item",
+          "settings": {
+            "image": "shopify://shop_images/DESKTOP_GIF.gif",
+            "mobile_image": "shopify://shop_images/MOBILE_GIF.gif",
+            "overlay_opacity": 0.2,
+            "show_video": false,
+            "video_url": "",
+            "description_video": "",
+            "heading": "",
+            "description": "",
+            "tab_subheading": "",
+            "tab_heading": "",
+            "button_label": "",
+            "button_link": "shopify://collections/soleil",
             "button_style": "tertiary",
             "enable_fullscreen_link": true
           }
@@ -131,8 +131,8 @@
         }
       },
       "block_order": [
-        "slideshow_item_RTqjtc",
         "slideshow_item_MfifAE",
+        "slideshow_item_RTqjtc",
         "slideshow_item_gjAiCC",
         "slideshow_item_Hw484i",
         "slideshow_item_F6EnkM",
@@ -157,6 +157,7 @@
     },
     "home_sticky_video_fQHDGT": {
       "type": "home-sticky-video",
+      "disabled": true,
       "name": "Vídeo flutuante AMMIS",
       "settings": {
         "enable_widget": true,
