@@ -181,19 +181,13 @@
 							'
 						>
 							{%- assign visible_product_index = 0 -%}
+							{%- assign alfaiataria_outlet_handles = 'blazer-italy-alfaiataria-preto,blazer-italy-alfaiataria-off,blazer-italy-alfaiataria-marinho' | split: ',' -%}
 							{%- for product in collection.products -%}
 								{% liquid
 									assign hide_from_alfaiataria = false
 									if collection.handle == 'alfaiataria'
-										if product.tags contains 'atacado'
+										if product.tags contains 'atacado' or alfaiataria_outlet_handles contains product.handle
 											assign hide_from_alfaiataria = true
-										else
-											for product_collection in product.collections
-												if product_collection.handle == 'outlet'
-													assign hide_from_alfaiataria = true
-													break
-												endif
-											endfor
 										endif
 									endif
 								%}
