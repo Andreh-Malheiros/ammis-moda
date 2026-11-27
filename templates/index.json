@@ -12,6 +12,23 @@
     "slideshow_97kWbf": {
       "type": "slideshow",
       "blocks": {
+        "slideshow_item_7j9aRK": {
+          "type": "slideshow-item",
+          "settings": {
+            "overlay_opacity": 0.2,
+            "show_video": false,
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "description_video": "",
+            "heading": "Showcase What Matters Most",
+            "description": "<p>This section allows you to showcase multiple slides featuring different promotions, collections, or brand messages</p>",
+            "tab_subheading": "New Collection",
+            "tab_heading": "Highlight Your Best",
+            "button_label": "View More",
+            "button_link": "",
+            "button_style": "tertiary",
+            "enable_fullscreen_link": true
+          }
+        },
         "slideshow_item_RTqjtc": {
           "type": "slideshow-item",
           "settings": {
@@ -94,8 +111,8 @@
           "type": "slideshow-item",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/DESKTOP_1.png",
-            "mobile_image": "shopify://shop_images/MOBILE_8aacb8cc-6874-4ab0-a745-fb3bba850192.png",
+            "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440_e4734ad7-988b-4824-808d-01c56d7e0437.png",
+            "mobile_image": "shopify://shop_images/BANNER_MOBILE_OFICIAL___1080X1920_7f445a57-dd3f-42cd-aa11-cd347d4efb1e.png",
             "overlay_opacity": 0.2,
             "show_video": false,
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
@@ -105,7 +122,7 @@
             "tab_subheading": "",
             "tab_heading": "",
             "button_label": "",
-            "button_link": "shopify://collections/soleil",
+            "button_link": "shopify://collections/celebrate",
             "button_style": "tertiary",
             "enable_fullscreen_link": true
           }
@@ -132,6 +149,7 @@
         }
       },
       "block_order": [
+        "slideshow_item_7j9aRK",
         "slideshow_item_RTqjtc",
         "slideshow_item_gjAiCC",
         "slideshow_item_Hw484i",
