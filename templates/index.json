@@ -334,7 +334,7 @@
           "type": "product_slide",
           "disabled": true,
           "settings": {
-            "product": "calca-enseada",
+            "product": "blazer-pampa",
             "image": "{{ block.settings.product.featured_image }}",
             "color_scheme": "",
             "overlay_opacity": 0,
