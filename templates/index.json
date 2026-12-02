@@ -206,6 +206,16 @@
     "ammis_category_grid_8b4PmG": {
       "type": "ammis-category-grid",
       "blocks": {
+        "category_DK37Aa": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Copia_de_WhatsApp_Image_2026-11-18_at_15.13.01_2.jpg",
+            "title": "ALFAIATARIA",
+            "text": "",
+            "link": "shopify://collections/alfaiataria",
+            "cta_label": "shop now"
+          }
+        },
         "category_VbUHmz": {
           "type": "category",
           "settings": {
@@ -225,22 +235,12 @@
             "link": "shopify://collections/last-chance",
             "cta_label": "shop now"
           }
-        },
-        "category_DK37Aa": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Copia_de_WhatsApp_Image_2026-11-18_at_15.13.01_2.jpg",
-            "title": "ALFAIATARIA",
-            "text": "",
-            "link": "shopify://collections/alfaiataria",
-            "cta_label": "shop now"
-          }
         }
       },
       "block_order": [
+        "category_DK37Aa",
         "category_VbUHmz",
-        "category_DAADkA",
-        "category_DK37Aa"
+        "category_DAADkA"
       ],
       "name": "AMMIS - Categorias",
       "settings": {
