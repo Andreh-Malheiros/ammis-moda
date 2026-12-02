@@ -332,7 +332,6 @@
         },
         "product_slide_jDfYeN": {
           "type": "product_slide",
-          "disabled": true,
           "settings": {
             "product": "blazer-pampa",
             "image": "{{ block.settings.product.featured_image }}",
