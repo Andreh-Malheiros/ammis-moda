@@ -63,7 +63,18 @@
               </li>
               {%- if predictive_search.resources.products.size > 0 -%}
                 {%- for product in predictive_search.resources.products -%}
-                  {% if product.tags contains 'atacado' or product.metafields.seo.hidden.value == 1 %}{% continue %}{% endif %}
+                  {% assign hide_from_search = false %}
+                  {% if product.tags contains 'atacado' or product.metafields.seo.hidden.value == 1 %}
+                    {% assign hide_from_search = true %}
+                  {% else %}
+                    {% for product_collection in product.collections %}
+                      {% if product_collection.handle == 'outlet' %}
+                        {% assign hide_from_search = true %}
+                        {% break %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                  {% if hide_from_search %}{% continue %}{% endif %}
                   <li
                     id="predictive-search-option-product-{{ forloop.index }}"
                     class="predictive-search__list-item search__categories-item"

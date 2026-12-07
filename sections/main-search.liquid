@@ -43,7 +43,18 @@
               assign b2b_hidden_count = 0
               for item in search.results
                 if item.object_type == 'product'
+                  assign hide_from_search = false
                   if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
+                    assign hide_from_search = true
+                  else
+                    for item_collection in item.collections
+                      if item_collection.handle == 'outlet'
+                        assign hide_from_search = true
+                        break
+                      endif
+                    endfor
+                  endif
+                  if hide_from_search
                     assign b2b_hidden_count = b2b_hidden_count | plus: 1
                   endif
                 endif
@@ -263,7 +274,18 @@
                   assign search_products = search.results | where: 'object_type', 'product'
                   assign b2b_hidden = 0
                   for item in search_products
+                    assign hide_from_search = false
                     if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
+                      assign hide_from_search = true
+                    else
+                      for item_collection in item.collections
+                        if item_collection.handle == 'outlet'
+                          assign hide_from_search = true
+                          break
+                        endif
+                      endfor
+                    endif
+                    if hide_from_search
                       assign b2b_hidden = b2b_hidden | plus: 1
                     endif
                   endfor
@@ -289,7 +311,18 @@
                     role="list"
                   >
                     {%- for item in search_products -%}
-                      {% if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1 %}{% continue %}{% endif %}
+                      {% assign hide_from_search = false %}
+                      {% if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1 %}
+                        {% assign hide_from_search = true %}
+                      {% else %}
+                        {% for item_collection in item.collections %}
+                          {% if item_collection.handle == 'outlet' %}
+                            {% assign hide_from_search = true %}
+                            {% break %}
+                          {% endif %}
+                        {% endfor %}
+                      {% endif %}
+                      {% if hide_from_search %}{% continue %}{% endif %}
                       <li class="template-search__item collection-product-card {% if settings.on_hover == "hover" %}quickview--hover{% endif %}">
                         {%- capture product_settings -%}
 														{%- if section.settings.show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
