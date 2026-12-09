@@ -13,7 +13,29 @@
 .christmas-gift-line-price{display:block;color:#65432e;font-size:13px;line-height:1.4;margin-top:6px}
 .christmas-gift-line-price del{opacity:.65;margin-right:8px}
 .christmas-gift-priced .cart-item__price-wrapper,.christmas-gift-priced .cart-item__prices,.christmas-gift-priced .cart-item__price,.christmas-gift-priced .cart-item__totals{display:none!important}
-.christmas-gift-hero{text-align:center;background:#f3e2d3;color:#593c28;padding:36px 20px}
-.christmas-gift-hero h1{color:inherit;font-family:var(--font-heading-family,Georgia,serif);font-size:clamp(30px,5vw,58px);line-height:1.12;margin:15px 0}
-.christmas-gift-hero p{margin:8px auto;max-width:650px;line-height:1.6}
-.christmas-gift-banner{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#f3e2d3}
+.christmas-gift-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:60px;row-gap:30px;padding:46px max(32px,calc((100vw - 1280px)/2));background:#faf8f5;border-bottom:1px solid #e8e1d8;color:#493b30;text-align:left}
+.christmas-gift-hero p{margin:0}
+.christmas-gift-kicker{font-size:10px;line-height:1.5;letter-spacing:.2em;color:#806b59}
+.christmas-gift-hero h1{margin:17px 0 14px;color:inherit;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,3.5vw,50px);font-weight:400;line-height:1.12;letter-spacing:-.035em;text-transform:none}
+.christmas-gift-hero h1 em{font-weight:400}
+.christmas-gift-tagline{font-size:14px;line-height:1.6;color:#746556}
+.christmas-gift-offer{align-self:center;min-width:270px;padding-left:48px;border-left:1px solid #d9cbbb}
+.christmas-gift-offer-label{font-size:10px;line-height:1.5;letter-spacing:.14em;color:#806b59}
+.christmas-gift-offer-price{padding:8px 0 10px;font-family:Georgia,'Times New Roman',serif;font-size:43px;line-height:1.1;letter-spacing:-.04em;color:#493b30}
+.christmas-gift-offer-price span{font-family:var(--font-body-family,Arial,sans-serif);font-size:15px;letter-spacing:0;font-weight:400}
+.christmas-gift-offer-price span:first-child{margin-right:6px;font-size:12px;color:#746556}
+.christmas-gift-offer-note{font-size:12px;line-height:1.6;color:#746556}
+.christmas-gift-footnote{grid-column:1/-1;padding-top:18px;border-top:1px solid #e8e1d8;font-size:11px;line-height:1.6;color:#746556}
+@media(max-width:749px){
+  .christmas-gift-hero{grid-template-columns:minmax(0,1fr);gap:22px;padding:30px 22px 22px}
+  .christmas-gift-hero h1{max-width:330px;margin:13px 0 12px;font-size:36px;line-height:1.12}
+  .christmas-gift-kicker{font-size:9px;letter-spacing:.18em}
+  .christmas-gift-tagline{font-size:13px}
+  .christmas-gift-offer{min-width:0;padding:18px 0 0;border-left:0;border-top:1px solid #d9cbbb;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;align-items:center}
+  .christmas-gift-offer-label{grid-column:1/-1;font-size:9px;letter-spacing:.12em}
+  .christmas-gift-offer-price{padding:0;font-size:35px;white-space:nowrap}
+  .christmas-gift-offer-price span{font-size:13px}
+  .christmas-gift-offer-price span:first-child{font-size:11px;margin-right:2px}
+  .christmas-gift-offer-note{font-size:10px;line-height:1.6}
+  .christmas-gift-footnote{padding-top:14px;font-size:10px}
+}

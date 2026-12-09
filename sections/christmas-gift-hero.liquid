@@ -1,20 +1,21 @@
 {{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
-{%- assign gift_image = section.settings.banner | default: collection.image -%}
-{%- if gift_image != blank -%}
-  {{ gift_image | image_url: width: 2000 | image_tag: class: 'christmas-gift-banner', widths: '480,750,1100,1600,2000', sizes: '100vw', loading: 'eager', alt: 'Christmas Gift Selection — Build Your Gift' }}
-{%- endif -%}
-<div class="christmas-gift-hero">
-  <p class="christmas-gift-eyebrow">AMMIS · BUILD YOUR GIFT</p>
-  <h1>Christmas Gift Selection</h1>
-  <p>Duas escolhas. Um presente especial.</p>
-  <p><strong>Escolha duas peças participantes por R$ 398,00.</strong><br>Desconto automático no carrinho e no checkout.</p>
-  <p>Embalagem especial AMMIS inclusa.</p>
-  <p>Uma peça avulsa mantém seu preço normal. A cada duas peças participantes, um novo presente.</p>
-</div>
+<section class="christmas-gift-hero" aria-labelledby="ChristmasCollectionTitle">
+  <div class="christmas-gift-intro">
+    <p class="christmas-gift-kicker">AMMIS · BUILD YOUR GIFT</p>
+    <h1 id="ChristmasCollectionTitle">Christmas Gift <em>Selection</em></h1>
+    <p class="christmas-gift-tagline">Duas escolhas. Um presente especial.</p>
+  </div>
+  <div class="christmas-gift-offer">
+    <p class="christmas-gift-offer-label">ESCOLHA SUAS DUAS PEÇAS</p>
+    <p class="christmas-gift-offer-price"><span>por</span> R$ 398<span>,00</span></p>
+    <p class="christmas-gift-offer-note">Combine seus favoritos.<br>O desconto é aplicado automaticamente.</p>
+  </div>
+  <p class="christmas-gift-footnote">A cada duas peças participantes, um novo presente. Peças avulsas mantêm o preço original.</p>
+</section>
 {% schema %}
 {
   "name": "Christmas Gift",
-  "settings": [{"type":"image_picker","id":"banner","label":"Banner oficial da campanha"}],
+  "settings": [],
   "presets": [{"name":"Christmas Gift"}]
 }
 {% endschema %}
