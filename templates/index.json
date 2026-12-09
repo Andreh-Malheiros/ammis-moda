@@ -33,10 +33,9 @@
         },
         "slideshow_item_RTqjtc": {
           "type": "slideshow-item",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/DESKTOP_GIF.gif",
-            "mobile_image": "shopify://shop_images/MOBILE_GIF.gif",
+            "image": "shopify://shop_images/BANNER_DESK_GIFT_2.png",
+            "mobile_image": "shopify://shop_images/BANNER_GIFT_MOBILE.png",
             "overlay_opacity": 0.2,
             "show_video": false,
             "video_url": "",
