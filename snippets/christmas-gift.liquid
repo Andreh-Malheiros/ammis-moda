@@ -1,6 +1,7 @@
 {% doc %}
   Christmas Gift campaign: shared server quote, cart totals and completion dialog.
 {% enddoc %}
+{% unless template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' %}
 {{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'christmas-gift.js' | asset_url }}" defer="defer"></script>
 <dialog id="ChristmasGiftDialog" class="christmas-gift-dialog" aria-labelledby="ChristmasGiftTitle" aria-describedby="ChristmasGiftDescription">
@@ -12,3 +13,5 @@
   <a class="christmas-gift-primary" href="{{ routes.collections_url }}/christmas-gift">Completar meu presente</a>
   <button type="button" class="christmas-gift-secondary" data-christmas-close>Continuar comprando</button>
 </dialog>
+
+{% endunless %}

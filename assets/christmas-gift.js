@@ -76,6 +76,7 @@
       if (sequence !== request) return;
       // Do not leave an old promotional quote on a changed cart.
       document.querySelectorAll('[data-christmas-summary], .christmas-gift-line-price').forEach(node => node.remove());
+      document.querySelectorAll('.christmas-gift-priced').forEach(node => node.classList.remove('christmas-gift-priced'));
       lastQuote = null;
     }
   }
