@@ -1,0 +1,18 @@
+.christmas-gift-dialog{box-sizing:border-box;width:min(92vw,480px);max-height:90dvh;overflow:auto;padding:42px 28px 26px;border:1px solid #d8bca5;background:#f3e2d3;color:#593c28;text-align:center;box-shadow:0 16px 80px #0003}
+.christmas-gift-dialog::backdrop{background:#25180f77}
+.christmas-gift-dialog h2{font-family:var(--font-heading-family,Georgia,serif);font-size:30px;line-height:1.15;color:inherit;margin:18px 0}
+.christmas-gift-dialog p{font-size:15px;line-height:1.6}
+.christmas-gift-eyebrow{font-size:10px!important;letter-spacing:2px}
+.christmas-gift-close{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:none;color:inherit;font-size:28px;cursor:pointer}
+.christmas-gift-primary,.christmas-gift-secondary{box-sizing:border-box;display:block;width:100%;padding:15px 12px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.christmas-gift-primary{margin-top:24px;background:#65432e;color:#fff;border:1px solid #65432e}
+.christmas-gift-secondary{margin-top:6px;background:none;color:#593c28;border:0;text-decoration:underline}
+.christmas-gift-primary:focus-visible,.christmas-gift-secondary:focus-visible,.christmas-gift-close:focus-visible{outline:2px solid #593c28;outline-offset:3px}
+.christmas-gift-summary{width:100%;margin:12px 0;padding:12px;border:1px solid #d8bca5;background:#faf2eb;color:#593c28;font-size:13px;line-height:1.5;box-sizing:border-box}
+.christmas-gift-summary strong{display:block}.christmas-gift-summary a{color:inherit;text-underline-offset:3px}
+.christmas-gift-line-price{display:block;color:#65432e;font-size:13px;line-height:1.4;margin-top:6px}
+.christmas-gift-line-price del{opacity:.65;margin-right:8px}
+.christmas-gift-hero{text-align:center;background:#f3e2d3;color:#593c28;padding:36px 20px}
+.christmas-gift-hero h1{color:inherit;font-family:var(--font-heading-family,Georgia,serif);font-size:clamp(30px,5vw,58px);line-height:1.12;margin:15px 0}
+.christmas-gift-hero p{margin:8px auto;max-width:650px;line-height:1.6}
+.christmas-gift-banner{display:block;width:100%;height:auto;max-height:640px;object-fit:contain;background:#f3e2d3}

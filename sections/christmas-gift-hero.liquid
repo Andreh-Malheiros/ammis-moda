@@ -1,0 +1,20 @@
+{{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
+{%- assign gift_image = section.settings.banner | default: collection.image -%}
+{%- if gift_image != blank -%}
+  {{ gift_image | image_url: width: 2000 | image_tag: class: 'christmas-gift-banner', widths: '480,750,1100,1600,2000', sizes: '100vw', loading: 'eager', alt: 'Christmas Gift Selection — Build Your Gift' }}
+{%- endif -%}
+<div class="christmas-gift-hero">
+  <p class="christmas-gift-eyebrow">AMMIS · BUILD YOUR GIFT</p>
+  <h1>Christmas Gift Selection</h1>
+  <p>Duas escolhas. Um presente especial.</p>
+  <p><strong>Escolha duas peças participantes por R$ 398,00.</strong><br>Desconto automático no carrinho e no checkout.</p>
+  <p>Embalagem especial AMMIS inclusa.</p>
+  <p>Uma peça avulsa mantém seu preço normal. A cada duas peças participantes, um novo presente.</p>
+</div>
+{% schema %}
+{
+  "name": "Christmas Gift",
+  "settings": [{"type":"image_picker","id":"banner","label":"Banner oficial da campanha"}],
+  "presets": [{"name":"Christmas Gift"}]
+}
+{% endschema %}

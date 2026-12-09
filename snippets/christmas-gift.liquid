@@ -1,0 +1,14 @@
+{% doc %}
+  Christmas Gift campaign: shared server quote, cart totals and completion dialog.
+{% enddoc %}
+{{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'christmas-gift.js' | asset_url }}" defer="defer"></script>
+<dialog id="ChristmasGiftDialog" class="christmas-gift-dialog" aria-labelledby="ChristmasGiftTitle" aria-describedby="ChristmasGiftDescription">
+  <button type="button" class="christmas-gift-close" data-christmas-close aria-label="Fechar">×</button>
+  <p class="christmas-gift-eyebrow">AMMIS · CHRISTMAS GIFT SELECTION</p>
+  <h2 id="ChristmasGiftTitle">Complete seu presente!</h2>
+  <p id="ChristmasGiftDescription">Escolha mais uma peça da Christmas Gift Selection e monte seu presente especial por R$ 398,00.</p>
+  <p>Embalagem especial AMMIS inclusa.</p>
+  <a class="christmas-gift-primary" href="{{ routes.collections_url }}/christmas-gift">Completar meu presente</a>
+  <button type="button" class="christmas-gift-secondary" data-christmas-close>Continuar comprando</button>
+</dialog>
