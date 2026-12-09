@@ -12,25 +12,6 @@
     "slideshow_97kWbf": {
       "type": "slideshow",
       "blocks": {
-        "slideshow_item_MfifAE": {
-          "type": "slideshow-item",
-          "settings": {
-            "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440_e4734ad7-988b-4824-808d-01c56d7e0437.png",
-            "mobile_image": "shopify://shop_images/BANNER_MOBILE_OFICIAL___1080X1920_7f445a57-dd3f-42cd-aa11-cd347d4efb1e.png",
-            "overlay_opacity": 0.2,
-            "show_video": false,
-            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
-            "description_video": "",
-            "heading": "",
-            "description": "",
-            "tab_subheading": "",
-            "tab_heading": "",
-            "button_label": "",
-            "button_link": "shopify://collections/celebrate",
-            "button_style": "tertiary",
-            "enable_fullscreen_link": true
-          }
-        },
         "slideshow_item_RTqjtc": {
           "type": "slideshow-item",
           "settings": {
@@ -46,6 +27,25 @@
             "tab_heading": "",
             "button_label": "",
             "button_link": "shopify://collections/soleil",
+            "button_style": "tertiary",
+            "enable_fullscreen_link": true
+          }
+        },
+        "slideshow_item_MfifAE": {
+          "type": "slideshow-item",
+          "settings": {
+            "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440_e4734ad7-988b-4824-808d-01c56d7e0437.png",
+            "mobile_image": "shopify://shop_images/BANNER_MOBILE_OFICIAL___1080X1920_7f445a57-dd3f-42cd-aa11-cd347d4efb1e.png",
+            "overlay_opacity": 0.2,
+            "show_video": false,
+            "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+            "description_video": "",
+            "heading": "",
+            "description": "",
+            "tab_subheading": "",
+            "tab_heading": "",
+            "button_label": "",
+            "button_link": "shopify://collections/celebrate",
             "button_style": "tertiary",
             "enable_fullscreen_link": true
           }
@@ -132,8 +132,8 @@
         }
       },
       "block_order": [
-        "slideshow_item_MfifAE",
         "slideshow_item_RTqjtc",
+        "slideshow_item_MfifAE",
         "slideshow_item_gjAiCC",
         "slideshow_item_Hw484i",
         "slideshow_item_F6EnkM",
