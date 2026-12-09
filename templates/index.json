@@ -52,6 +52,7 @@
         },
         "slideshow_item_gjAiCC": {
           "type": "slideshow-item",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/DESKTOP_S__FRETE.png",
             "mobile_image": "shopify://shop_images/MOBILE_S__FRETE.png",
