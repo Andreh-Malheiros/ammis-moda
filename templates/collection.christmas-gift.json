@@ -1,7 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "image_banner_UY4q3x": {
+      "type": "image-banner",
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "full_width": true,
+        "color_scheme": "",
+        "info_position": "inside",
+        "image": "shopify://shop_images/Selecao_de_Presentes_de_Natal_AMMIS.png",
+        "image_ratio": "adapt",
+        "opacity_overlay": 0.2,
+        "heading": "",
+        "heading_size": "h1",
+        "text_information": "",
+        "text_align": "center",
+        "text_width": "full",
+        "additional_text": "Elevate the everyday with quality you can trust.",
+        "button_label": "",
+        "button_style": "tertiary",
+        "button_link": "",
+        "button_label2": "",
+        "button_style2": "tertiary",
+        "button_link2": "",
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
+      }
+    },
     "banner": {
       "type": "christmas-gift-hero",
+      "disabled": true,
       "settings": {}
     },
     "product-grid": {
@@ -34,6 +70,7 @@
     }
   },
   "order": [
+    "image_banner_UY4q3x",
     "banner",
     "product-grid"
   ]
