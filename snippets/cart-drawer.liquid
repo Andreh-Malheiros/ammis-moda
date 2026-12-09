@@ -522,6 +522,11 @@
 
         <style>
           .cart-drawer__upsell { border-top: 1px solid rgba(0,0,0,0.08); padding: 1.5rem 0 1rem; margin: 0 2rem; }
+          /* Keep recommendations in the visible area while cart items use the remaining space. */
+          .drawer__inner:has(.cart-drawer__upsell) { overflow: hidden; }
+          .drawer cart-drawer-items:not(.is-empty) { height: auto; min-height: 0; flex: 1 1 auto; }
+          .drawer .cart-drawer__upsell { flex: 0 0 auto; }
+          .drawer .drawer__footer { flex: 0 0 auto; }
           .upsell-title { font-size: 0.95rem; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: rgba(var(--color-foreground), 0.7); }
 
           /* Wrapper e Navegação */
@@ -534,6 +539,11 @@
           /* Ocultar setas no mobile (permite swipe nativo) */
           @media screen and (max-width: 768px) {
             .upsell-nav-btn { display: none; }
+          }
+
+          /* On very short screens, preserve room for the cart and checkout button. */
+          @media screen and (max-height: 680px) {
+            .drawer .cart-drawer__upsell { display: none; }
           }
 
           /* Container e Itens */
