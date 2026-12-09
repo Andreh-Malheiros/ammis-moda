@@ -12,6 +12,7 @@
 .christmas-gift-summary strong{display:block}.christmas-gift-summary a{color:inherit;text-underline-offset:3px}
 .christmas-gift-line-price{display:block;color:#65432e;font-size:13px;line-height:1.4;margin-top:6px}
 .christmas-gift-line-price del{opacity:.65;margin-right:8px}
+.christmas-gift-priced .cart-item__price-wrapper{display:none!important}
 .christmas-gift-hero{text-align:center;background:#f3e2d3;color:#593c28;padding:36px 20px}
 .christmas-gift-hero h1{color:inherit;font-family:var(--font-heading-family,Georgia,serif);font-size:clamp(30px,5vw,58px);line-height:1.12;margin:15px 0}
 .christmas-gift-hero p{margin:8px auto;max-width:650px;line-height:1.6}

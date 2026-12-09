@@ -12,6 +12,8 @@
 
   function render(cart, quote, added) {
     document.querySelectorAll('[data-christmas-summary], .christmas-gift-line-price').forEach(node => node.remove());
+    document.querySelectorAll('.christmas-gift-priced').forEach(node => node.classList.remove('christmas-gift-priced'));
+    if (!quote.enabled || !quote.unpaired_quantity) dialog?.close();
     const active = quote.enabled && quote.eligible_quantity > 0;
     const savings = active ? quote.discount_cents : 0;
     const drawerTotal = document.getElementById('CartDrawer-FinalTotal');
@@ -43,6 +45,7 @@
       [`CartDrawer-Item-${index + 1}`, `CartItem-${index + 1}`].forEach(id => {
         const row = document.getElementById(id); if (!row) return;
         const target = row.querySelector('.cart-item__details') || row.querySelector('td'); if (!target) return;
+        row.classList.add('christmas-gift-priced');
         const price = document.createElement('span'); price.className = 'christmas-gift-line-price';
         const original = document.createElement('del'); original.textContent = money(item.final_line_price);
         price.append(original, document.createTextNode(`${money(Math.max(0, item.final_line_price - saving))} · Christmas Gift`));
