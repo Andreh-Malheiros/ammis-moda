@@ -4,7 +4,7 @@
 {% unless template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' %}
 {{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'christmas-gift.js' | asset_url }}" defer="defer"></script>
-<dialog id="ChristmasGiftDialog" class="christmas-gift-dialog" aria-labelledby="ChristmasGiftTitle" aria-describedby="ChristmasGiftDescription">
+<dialog id="ChristmasGiftDialog" class="christmas-gift-dialog" data-max-installments="{{ settings.max_installments | default: 12 }}" data-min-installment-cents="{{ settings.min_installment_value | default: 250 | times: 100 }}" aria-labelledby="ChristmasGiftTitle" aria-describedby="ChristmasGiftDescription">
   <button type="button" class="christmas-gift-close" data-christmas-close aria-label="Fechar">×</button>
   <p class="christmas-gift-eyebrow">AMMIS · CHRISTMAS GIFT SELECTION</p>
   <h2 id="ChristmasGiftTitle">Complete seu presente!</h2>

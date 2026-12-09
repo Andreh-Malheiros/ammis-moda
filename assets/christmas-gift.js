@@ -18,6 +18,13 @@
     const savings = active ? quote.discount_cents : 0;
     const drawerTotal = document.getElementById('CartDrawer-FinalTotal');
     if (drawerTotal) drawerTotal.textContent = money(Math.max(0, cart.total_price - savings));
+    const installmentDisplay = document.getElementById('CartDrawer-InstallmentDisplay');
+    if (installmentDisplay && active) {
+      const total = Math.max(0, cart.total_price - savings);
+      const count = Math.min(Number(dialog?.dataset.maxInstallments) || 12, Math.floor(total / (Number(dialog?.dataset.minInstallmentCents) || 25000)));
+      installmentDisplay.textContent = count > 0 ? `em até ${count}x de ${money(Math.round(total / count))} sem juros` : '';
+      installmentDisplay.style.display = count > 0 ? 'block' : 'none';
+    }
     const drawerDiscount = document.getElementById('CartDrawer-DiscountValue');
     if (drawerDiscount) {
       drawerDiscount.textContent = `− ${money(cart.total_discount + savings)}`;
