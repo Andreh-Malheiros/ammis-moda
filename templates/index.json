@@ -54,8 +54,8 @@
           "type": "slideshow-item",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/DESKTOP_S__FRETE.png",
-            "mobile_image": "shopify://shop_images/MOBILE_S__FRETE.png",
+            "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440___1.png",
+            "mobile_image": "shopify://shop_images/BANNER_MOBILE_OFICIAL___1080X1920___1.png",
             "overlay_opacity": 0.2,
             "show_video": false,
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
