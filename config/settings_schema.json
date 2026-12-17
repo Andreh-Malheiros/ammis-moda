@@ -1320,7 +1320,7 @@
 				"id": "message_shipping",
 				"label": "t:settings_schema.cart.settings.message_shipping.label",
 				"info": "t:settings_schema.cart.settings.message_shipping.info",
-				"default": "You're ||amount|| away from free shipping."
+				"default": "Faltam ||amount|| para você ganhar frete grátis."
 			},
 			{
 				"type": "text",
