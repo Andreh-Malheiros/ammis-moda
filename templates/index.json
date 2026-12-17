@@ -280,7 +280,7 @@
           "saia-amazonia",
           "blazer-vereda"
         ],
-        "products_to_show": 6,
+        "products_to_show": 3,
         "image_ratio": "portrait",
         "image_fit": "contain",
         "show_vendor": true,
