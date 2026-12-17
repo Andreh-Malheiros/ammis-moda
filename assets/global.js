@@ -1647,6 +1647,9 @@ renderProductInfo() {
 
 		if (!addButton) return;
 
+		const buyNowButton = productForm.querySelector("[data-buy-now]");
+		if (buyNowButton) buyNowButton.disabled = disable;
+
 		if (disable) {
 			addButton.setAttribute("disabled", "disabled");
 

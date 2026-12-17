@@ -393,7 +393,7 @@
                       <div class="product__badge">
                         {%- if product.selected_or_first_available_variant.compare_at_price
                             > product.selected_or_first_available_variant.price
-                          and product.selected_or_first_available_variant.available
+                          and product.available
                           and settings.badge_sale_show
                         -%}
                           <span
@@ -576,7 +576,7 @@
                                     id="ProductPopup-{{ block.id }}"
                                     type="button"
                                     aria-haspopup="dialog"
-                                    aria-label="Open popup"
+                                    aria-label="Abrir janela"
                                   >
                                     <span>{{ block.settings.size_guide_text }}</span>
                                   </button>
@@ -699,7 +699,7 @@
                                     id="ProductPopup-{{ block.id }}"
                                     type="button"
                                     aria-haspopup="dialog"
-                                    aria-label="Open popup"
+                                    aria-label="Abrir janela"
                                   >
                                     <span>{{ block.settings.size_guide_text }}</span>
                                   </button>
@@ -868,7 +868,7 @@
                             id="ProductPopup-{{ block.id }}"
                             type="button"
                             aria-haspopup="dialog"
-                            aria-label="Open popup"
+                            aria-label="Abrir janela"
                           >
                             <span>{{ block.settings.modal_button_label }}</span>
                           </button>

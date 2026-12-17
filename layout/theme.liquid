@@ -868,13 +868,9 @@
           if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', function () {
               replaceWalletButtons();
-              addCustomCartDrawerButton();
-              addCustomCartPageButton();
             });
           } else {
             replaceWalletButtons();
-            addCustomCartDrawerButton();
-            addCustomCartPageButton();
           }
 
           // Flag para evitar loop infinito no observer
@@ -889,8 +885,6 @@
             mutations.forEach(function (mutation) {
               if (mutation.addedNodes.length) {
                 replaceWalletButtons();
-                addCustomCartDrawerButton();
-                addCustomCartPageButton();
               }
             });
 

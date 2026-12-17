@@ -6825,11 +6825,15 @@ input[type='radio']:checked + .custom-color-swatch {
   color: #7A7A7A;
 }
 
-/* Bloqueia o clique e diminui a opacidade de tamanhos/cores esgotados */
+/* Risca e diminui a opacidade de tamanhos/cores esgotados */
 .product-form__controls input[type="radio"].disabled + label {
-    pointer-events: none !important;
     opacity: 0.4 !important;
-    text-decoration: line-through; /* Opcional: risca o tamanho esgotado */
+    text-decoration: line-through;
+}
+
+/* Bloqueia o clique, exceto quando há "Me Avise" para o item esgotado */
+.product-form__controls input[type="radio"].disabled + label:not(.notify_me) {
+    pointer-events: none !important;
 }
 
 /* --- Estilos Refinados do Accordion de Metacampos --- */

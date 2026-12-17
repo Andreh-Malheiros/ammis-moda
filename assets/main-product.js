@@ -69,9 +69,66 @@
 		revealPopup();
 	});
 
+	// Mantém a seleção da barra fixa igual à do produto, nos dois sentidos
+	const initFloatedFormSync = () => {
+		const pickers = "variant-radios, variant-selects";
+		let syncing = false;
+
+		const copySelection = (source, target) => {
+			if (!source || !target) return;
+			const inputs = [...target.querySelectorAll('input[type="radio"]')];
+			const optionName = (input) => input.name.replace("floated-", "");
+			let changed = null;
+
+			source.querySelectorAll('input[type="radio"]:checked').forEach((input) => {
+				const match = inputs.find(
+					(item) =>
+						optionName(item) === optionName(input) && item.value === input.value
+				);
+				if (match && !match.checked) {
+					match.checked = true;
+					changed = match;
+				}
+			});
+
+			if (!changed) return;
+			syncing = true;
+			changed.dispatchEvent(new Event("change", { bubbles: true }));
+			syncing = false;
+		};
+
+		const getPair = () => {
+			const floated = document
+				.querySelector("floated-form")
+				?.querySelector(pickers);
+			const main =
+				floated &&
+				[...document.querySelectorAll(pickers)].find(
+					(item) => item.dataset.section === floated.dataset.originalSection
+				);
+			return { floated, main };
+		};
+
+		document.addEventListener("change", (event) => {
+			if (syncing) return;
+			const picker = event.target.closest(pickers);
+			if (!picker) return;
+
+			const { floated, main } = getPair();
+			if (picker === main) copySelection(main, floated);
+			if (picker === floated) copySelection(floated, main);
+		});
+
+		document.addEventListener("floated-form:ready", () => {
+			const { floated, main } = getPair();
+			copySelection(main, floated);
+		});
+	};
+
 	initProductAccordion();
 	initZoomImage();
 	revealPopup();
+	initFloatedFormSync();
 })();
 
 class FloatedForm extends HTMLElement {
@@ -103,6 +160,9 @@ class FloatedForm extends HTMLElement {
 				if (window.ProductModel) window.ProductModel.loadShopifyXR();
 
 				this.showMoreFields();
+				this.dispatchEvent(
+					new CustomEvent("floated-form:ready", { bubbles: true })
+				);
 			})
 			.finally(() => {
 				const selectDropDown = () => {

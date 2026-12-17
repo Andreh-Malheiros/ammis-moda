@@ -4,10 +4,9 @@
  * Comportamento implementado:
  *
  *  1. SELEÇÃO LIVRE
- *     Todas as opções que possuem ao menos uma variante definida ficam
- *     selecionáveis, independente do estoque ou da combinação atual.
- *     Somente valores que NÃO existem em nenhuma variante ficam desabilitados
- *     (ex.: Tamanho 36 se não há nenhuma variante com esse tamanho).
+ *     Opções com estoque em ao menos uma variante ficam disponíveis,
+ *     independente da combinação atual. Valores sem estoque em nenhuma
+ *     variante continuam riscados, como na renderização inicial do Liquid.
  *
  *  2. BADGE CONTEXTUAL
  *     A tag de estoque atualiza dinamicamente com mensagens inteligentes:
@@ -122,7 +121,7 @@
 
   /**
    * Executa APÓS o updateVariantStatuses nativo (que usa lógica de estoque).
-   * Corrige: desabilita apenas valores que NÃO existem em nenhuma variante.
+   * Corrige: risca apenas valores sem estoque em nenhuma variante.
    */
   function fixDisabledStates(container) {
     const variants = getVariants(container);
@@ -133,9 +132,11 @@
 
       wrapper.querySelectorAll('input[type="radio"]').forEach((input) => {
         const val = input.getAttribute('value');
-        const existsInAnyVariant = variants.some((v) => v[`option${pos}`] === val);
+        const hasStockInAnyVariant = variants.some(
+          (v) => v.available && v[`option${pos}`] === val
+        );
 
-        if (existsInAnyVariant) {
+        if (hasStockInAnyVariant) {
           input.classList.remove('disabled');
         } else {
           input.classList.add('disabled');
