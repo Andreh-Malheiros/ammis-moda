@@ -213,7 +213,7 @@
             "title": "ALFAIATARIA",
             "text": "",
             "link": "shopify://collections/alfaiataria",
-            "cta_label": "shop now"
+            "cta_label": "comprar"
           }
         },
         "category_VbUHmz": {
@@ -223,7 +223,7 @@
             "title": "Novidades",
             "text": "",
             "link": "shopify://collections/soleil",
-            "cta_label": "shop now"
+            "cta_label": "comprar"
           }
         },
         "category_DAADkA": {
@@ -233,7 +233,7 @@
             "title": "Last Chance",
             "text": "",
             "link": "shopify://collections/last-chance",
-            "cta_label": "shop now"
+            "cta_label": "comprar"
           }
         }
       },
