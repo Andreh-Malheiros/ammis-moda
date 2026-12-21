@@ -295,91 +295,6 @@
         "margin_bottom": "s"
       }
     },
-    "product_slider_myRt9j": {
-      "type": "product-slider",
-      "blocks": {
-        "product_slide_3Wwhf8": {
-          "type": "product_slide",
-          "disabled": true,
-          "settings": {
-            "product": "blusa-renda-vereda",
-            "image": "{{ block.settings.product.featured_image }}",
-            "color_scheme": "",
-            "overlay_opacity": 0,
-            "description": ""
-          }
-        },
-        "product_slide_kraGFd": {
-          "type": "product_slide",
-          "disabled": true,
-          "settings": {
-            "product": "chemise-longa-patacho",
-            "image": "{{ block.settings.product.featured_image }}",
-            "color_scheme": "background-2",
-            "overlay_opacity": 0,
-            "description": ""
-          }
-        },
-        "product_slide_rrxjNH": {
-          "type": "product_slide",
-          "disabled": true,
-          "settings": {
-            "product": "blazer-enseada",
-            "image": "{{ block.settings.product.featured_image }}",
-            "color_scheme": "background-2",
-            "overlay_opacity": 0.1,
-            "description": ""
-          }
-        },
-        "product_slide_jDfYeN": {
-          "type": "product_slide",
-          "disabled": true,
-          "settings": {
-            "product": "blazer-pampa",
-            "image": "{{ block.settings.product.featured_image }}",
-            "color_scheme": "",
-            "overlay_opacity": 0,
-            "description": ""
-          }
-        }
-      },
-      "block_order": [
-        "product_slide_3Wwhf8",
-        "product_slide_kraGFd",
-        "product_slide_rrxjNH",
-        "product_slide_jDfYeN"
-      ],
-      "settings": {
-        "image_size": "adapt",
-        "section_height": "fullscreen",
-        "mobile_section_height": "560px",
-        "subheading": "",
-        "heading": "",
-        "heading_size": "h3",
-        "description": "",
-        "button_label": "",
-        "button_link": "",
-        "button_style": "simple",
-        "is_autoplay": true,
-        "is_hover_stop_autoplay": true,
-        "navigation_position": "cursor",
-        "slideshow_speed": 1.1,
-        "slideshow_delay": 3,
-        "slide_effects": "fade",
-        "is_sync_slide": true,
-        "enable_animation": true,
-        "product_card_position": "right",
-        "image_ratio": "portrait",
-        "image_fit": "cover",
-        "show_vendor": false,
-        "show_color_count": true,
-        "show_size_count": false,
-        "show_collection": false,
-        "show_desc": false,
-        "margin_top": "no-indent",
-        "margin_bottom": "no-indent"
-      }
-    },
     "product-slider": {
       "type": "product-slider",
       "blocks": {
@@ -479,6 +394,91 @@
         "show_desc": false,
         "margin_top": "no-indent",
         "margin_bottom": "m"
+      }
+    },
+    "product_slider_myRt9j": {
+      "type": "product-slider",
+      "blocks": {
+        "product_slide_3Wwhf8": {
+          "type": "product_slide",
+          "disabled": true,
+          "settings": {
+            "product": "blusa-renda-vereda",
+            "image": "{{ block.settings.product.featured_image }}",
+            "color_scheme": "",
+            "overlay_opacity": 0,
+            "description": ""
+          }
+        },
+        "product_slide_kraGFd": {
+          "type": "product_slide",
+          "disabled": true,
+          "settings": {
+            "product": "chemise-longa-patacho",
+            "image": "{{ block.settings.product.featured_image }}",
+            "color_scheme": "background-2",
+            "overlay_opacity": 0,
+            "description": ""
+          }
+        },
+        "product_slide_rrxjNH": {
+          "type": "product_slide",
+          "disabled": true,
+          "settings": {
+            "product": "blazer-enseada",
+            "image": "{{ block.settings.product.featured_image }}",
+            "color_scheme": "background-2",
+            "overlay_opacity": 0.1,
+            "description": ""
+          }
+        },
+        "product_slide_jDfYeN": {
+          "type": "product_slide",
+          "disabled": true,
+          "settings": {
+            "product": "blazer-pampa",
+            "image": "{{ block.settings.product.featured_image }}",
+            "color_scheme": "",
+            "overlay_opacity": 0,
+            "description": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_slide_3Wwhf8",
+        "product_slide_kraGFd",
+        "product_slide_rrxjNH",
+        "product_slide_jDfYeN"
+      ],
+      "settings": {
+        "image_size": "adapt",
+        "section_height": "fullscreen",
+        "mobile_section_height": "560px",
+        "subheading": "",
+        "heading": "",
+        "heading_size": "h3",
+        "description": "",
+        "button_label": "",
+        "button_link": "",
+        "button_style": "simple",
+        "is_autoplay": true,
+        "is_hover_stop_autoplay": true,
+        "navigation_position": "cursor",
+        "slideshow_speed": 1.1,
+        "slideshow_delay": 3,
+        "slide_effects": "fade",
+        "is_sync_slide": true,
+        "enable_animation": true,
+        "product_card_position": "right",
+        "image_ratio": "portrait",
+        "image_fit": "cover",
+        "show_vendor": false,
+        "show_color_count": true,
+        "show_size_count": false,
+        "show_collection": false,
+        "show_desc": false,
+        "margin_top": "no-indent",
+        "margin_bottom": "no-indent"
       }
     },
     "slideshow_Jf4tqd": {
@@ -602,8 +602,8 @@
     "home_sticky_video_fQHDGT",
     "ammis_category_grid_8b4PmG",
     "popular_products_Wgftz6",
-    "product_slider_myRt9j",
     "product-slider",
+    "product_slider_myRt9j",
     "slideshow_Jf4tqd",
     "ammis_instagram_showcase_bFzVET"
   ]
