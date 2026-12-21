@@ -318,6 +318,7 @@
         },
         "product_slide_wfPMYp": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "vestido-malaga",
             "color_scheme": "background-2",
@@ -327,6 +328,7 @@
         },
         "product_slide1": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "jaqueta-amalfi",
             "image": "shopify://shop_images/FOTO_SITE_6_144e62bc-689e-49f0-8dae-f8e063ab4d2e.jpg",
@@ -337,6 +339,7 @@
         },
         "product_slide_AJbhh9": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "blazer-metz",
             "color_scheme": "background-2",
@@ -600,9 +603,9 @@
   "order": [
     "slideshow_97kWbf",
     "home_sticky_video_fQHDGT",
+    "product-slider",
     "ammis_category_grid_8b4PmG",
     "popular_products_Wgftz6",
-    "product-slider",
     "product_slider_myRt9j",
     "slideshow_Jf4tqd",
     "ammis_instagram_showcase_bFzVET"
