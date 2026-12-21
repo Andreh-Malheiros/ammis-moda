@@ -300,6 +300,7 @@
       "blocks": {
         "product_slide_3Wwhf8": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "blusa-renda-vereda",
             "image": "{{ block.settings.product.featured_image }}",
@@ -310,6 +311,7 @@
         },
         "product_slide_kraGFd": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "chemise-longa-patacho",
             "image": "{{ block.settings.product.featured_image }}",
@@ -320,6 +322,7 @@
         },
         "product_slide_rrxjNH": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "blazer-enseada",
             "image": "{{ block.settings.product.featured_image }}",
@@ -330,6 +333,7 @@
         },
         "product_slide_jDfYeN": {
           "type": "product_slide",
+          "disabled": true,
           "settings": {
             "product": "blazer-pampa",
             "image": "{{ block.settings.product.featured_image }}",
