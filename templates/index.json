@@ -202,99 +202,6 @@
         "shadow_intensity": 22
       }
     },
-    "ammis_category_grid_8b4PmG": {
-      "type": "ammis-category-grid",
-      "blocks": {
-        "category_DK37Aa": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Copia_de_WhatsApp_Image_2026-11-18_at_15.13.01_2.jpg",
-            "title": "ALFAIATARIA",
-            "text": "",
-            "link": "shopify://collections/alfaiataria",
-            "cta_label": "comprar"
-          }
-        },
-        "category_VbUHmz": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/FOTO_SITE_1080_x_1350_px_-_2026-11-27T163428.970.jpg",
-            "title": "Novidades",
-            "text": "",
-            "link": "shopify://collections/soleil",
-            "cta_label": "comprar"
-          }
-        },
-        "category_DAADkA": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/Imagem_do_ChatGPT_29_de_set._de_2026_11_02_45.png",
-            "title": "Last Chance",
-            "text": "",
-            "link": "shopify://collections/last-chance",
-            "cta_label": "comprar"
-          }
-        }
-      },
-      "block_order": [
-        "category_DK37Aa",
-        "category_VbUHmz",
-        "category_DAADkA"
-      ],
-      "name": "AMMIS - Categorias",
-      "settings": {
-        "heading": "EXPLORE POR CATEGORIAS",
-        "subheading": "<p>Peças selecionadas por silhueta, ocasião e presença.</p>",
-        "heading_alignment": "center",
-        "color_scheme": "background-1",
-        "full_width": true,
-        "max_width": 1500,
-        "columns_desktop": "4",
-        "columns_mobile": "2",
-        "content_position": "bottom",
-        "card_text_alignment": "center",
-        "overlay_opacity": 0,
-        "card_ratio_desktop": 125,
-        "card_ratio_mobile": 150,
-        "title_size": 35,
-        "subtitle_size": 16,
-        "card_title_size": 20,
-        "card_text_size": 13,
-        "gap_desktop": 18,
-        "gap_mobile": 0,
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
-    },
-    "popular_products_Wgftz6": {
-      "type": "popular-products",
-      "name": "t:sections.popular-products.presets.name",
-      "settings": {
-        "subheading": "",
-        "heading": "PEÇAS EM DESTAQUE",
-        "description": "",
-        "heading_size": "h1",
-        "product_list": [
-          "blusa-amazonia",
-          "saia-amazonia",
-          "blazer-vereda"
-        ],
-        "products_to_show": 3,
-        "image_ratio": "portrait",
-        "image_fit": "contain",
-        "show_vendor": true,
-        "show_color_count": true,
-        "show_size_count": false,
-        "show_collection": false,
-        "show_desc": false,
-        "columns_mobile": "2",
-        "button_label": "VER TODAS",
-        "button_link": "shopify://collections/soleil",
-        "button_style": "simple",
-        "margin_top": "m",
-        "margin_bottom": "s"
-      }
-    },
     "product-slider": {
       "type": "product-slider",
       "blocks": {
@@ -397,6 +304,99 @@
         "show_desc": false,
         "margin_top": "no-indent",
         "margin_bottom": "m"
+      }
+    },
+    "popular_products_Wgftz6": {
+      "type": "popular-products",
+      "name": "t:sections.popular-products.presets.name",
+      "settings": {
+        "subheading": "",
+        "heading": "PEÇAS EM DESTAQUE",
+        "description": "",
+        "heading_size": "h1",
+        "product_list": [
+          "blusa-amazonia",
+          "saia-amazonia",
+          "blazer-vereda"
+        ],
+        "products_to_show": 3,
+        "image_ratio": "portrait",
+        "image_fit": "contain",
+        "show_vendor": true,
+        "show_color_count": true,
+        "show_size_count": false,
+        "show_collection": false,
+        "show_desc": false,
+        "columns_mobile": "2",
+        "button_label": "VER TODAS",
+        "button_link": "shopify://collections/soleil",
+        "button_style": "simple",
+        "margin_top": "m",
+        "margin_bottom": "s"
+      }
+    },
+    "ammis_category_grid_8b4PmG": {
+      "type": "ammis-category-grid",
+      "blocks": {
+        "category_DK37Aa": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Copia_de_WhatsApp_Image_2026-11-18_at_15.13.01_2.jpg",
+            "title": "ALFAIATARIA",
+            "text": "",
+            "link": "shopify://collections/alfaiataria",
+            "cta_label": "comprar"
+          }
+        },
+        "category_VbUHmz": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/FOTO_SITE_1080_x_1350_px_-_2026-11-27T163428.970.jpg",
+            "title": "Novidades",
+            "text": "",
+            "link": "shopify://collections/soleil",
+            "cta_label": "comprar"
+          }
+        },
+        "category_DAADkA": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/Imagem_do_ChatGPT_29_de_set._de_2026_11_02_45.png",
+            "title": "Last Chance",
+            "text": "",
+            "link": "shopify://collections/last-chance",
+            "cta_label": "comprar"
+          }
+        }
+      },
+      "block_order": [
+        "category_DK37Aa",
+        "category_VbUHmz",
+        "category_DAADkA"
+      ],
+      "name": "AMMIS - Categorias",
+      "settings": {
+        "heading": "EXPLORE POR CATEGORIAS",
+        "subheading": "<p>Peças selecionadas por silhueta, ocasião e presença.</p>",
+        "heading_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "max_width": 1500,
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "content_position": "bottom",
+        "card_text_alignment": "center",
+        "overlay_opacity": 0,
+        "card_ratio_desktop": 125,
+        "card_ratio_mobile": 150,
+        "title_size": 35,
+        "subtitle_size": 16,
+        "card_title_size": 20,
+        "card_text_size": 13,
+        "gap_desktop": 18,
+        "gap_mobile": 0,
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     },
     "product_slider_myRt9j": {
@@ -603,9 +603,9 @@
   "order": [
     "slideshow_97kWbf",
     "home_sticky_video_fQHDGT",
+    "popular_products_Wgftz6",
     "product-slider",
     "ammis_category_grid_8b4PmG",
-    "popular_products_Wgftz6",
     "product_slider_myRt9j",
     "slideshow_Jf4tqd",
     "ammis_instagram_showcase_bFzVET"
