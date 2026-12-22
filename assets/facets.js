@@ -44,20 +44,17 @@ class FacetFiltersForm extends HTMLElement {
 					);
 				}
 
-				container.addEventListener(
-					"click",
-					() => {
-						if (container.querySelector(".facets__wrapper:hover") == null) {
-							container.classList.remove("active");
-							document.body.classList.remove("overflow-hidden");
-							setTimeout(
-								() => document.body.classList.remove("filter-open"),
-								700
-							);
-						}
-					},
-					{ once: true }
-				);
+				if (container.dataset.closeBound) return;
+				container.dataset.closeBound = "true";
+				container.addEventListener("click", (clickEvent) => {
+					const outsidePanel = clickEvent.target === container;
+					const showResults = clickEvent.target.closest("[data-facets-close]");
+					if (!outsidePanel && !showResults) return;
+
+					container.classList.remove("active");
+					document.body.classList.remove("overflow-hidden");
+					setTimeout(() => document.body.classList.remove("filter-open"), 700);
+				});
 			};
 
 			const select = document.getElementById("SortBy");
@@ -257,13 +254,11 @@ class FacetFiltersForm extends HTMLElement {
 	}
 
 	static renderProductCount(parsedHTML) {
-		const sourceCount = parsedHTML.getElementById("ProductCount");
-		const container = document.getElementById("ProductCount");
-		const containerDesktop = document.getElementById("ProductCountDesktop");
-		if (!sourceCount) return;
-
-		if (container) container.innerHTML = sourceCount.innerHTML;
-		if (containerDesktop) containerDesktop.innerHTML = sourceCount.innerHTML;
+		["ProductCount", "ProductCountDesktop", "ProductCountItems"].forEach((id) => {
+			const source = parsedHTML.getElementById(id);
+			const target = document.getElementById(id);
+			if (source && target) target.innerHTML = source.innerHTML;
+		});
 	}
 
 	static renderFilters(parsedHTML, event) {

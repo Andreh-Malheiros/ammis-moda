@@ -386,7 +386,7 @@
         "columns_mobile": "2",
         "content_position": "bottom",
         "card_text_alignment": "center",
-        "overlay_opacity": 0,
+        "overlay_opacity": 45,
         "card_ratio_desktop": 125,
         "card_ratio_mobile": 150,
         "title_size": 35,
@@ -453,6 +453,7 @@
         "product_slide_rrxjNH",
         "product_slide_jDfYeN"
       ],
+      "disabled": true,
       "settings": {
         "image_size": "adapt",
         "section_height": "fullscreen",

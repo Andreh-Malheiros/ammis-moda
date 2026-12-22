@@ -184,14 +184,14 @@
 							{%- assign alfaiataria_outlet_handles = 'blazer-italy-alfaiataria-preto,blazer-italy-alfaiataria-off,blazer-italy-alfaiataria-marinho,blazer-porto-fino-over,smoking-bormio' | split: ',' -%}
 							{%- for product in collection.products -%}
 								{% liquid
-									assign hide_from_alfaiataria = false
-									if collection.handle == 'alfaiataria'
-										if product.tags contains 'atacado' or alfaiataria_outlet_handles contains product.handle
-											assign hide_from_alfaiataria = true
-										endif
+									assign hide_product = false
+									if product.tags contains 'atacado'
+										assign hide_product = true
+									elsif collection.handle == 'alfaiataria' and alfaiataria_outlet_handles contains product.handle
+										assign hide_product = true
 									endif
 								%}
-								{% unless hide_from_alfaiataria %}
+								{% unless hide_product %}
 									{% assign visible_product_index = visible_product_index | plus: 1 %}
 									{% if visible_product_index == 1
 									and section.blocks[0].settings.image != blank

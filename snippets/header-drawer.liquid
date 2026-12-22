@@ -105,6 +105,7 @@
 
                     <ul class="ammis-mobile-menu__section-list list-menu" role="list">
                       {%- for childlink in mobile_link_links -%}
+                        {%- if childlink.url == '#' and childlink.links == blank -%}{%- continue -%}{%- endif -%}
                         <li class="ammis-mobile-menu__row">
                           {%- if childlink.links != blank -%}
                             <details class="ammis-mobile-menu__details">
@@ -139,6 +140,7 @@
 
                                   <ul class="menu-drawer__menu list-menu ammis-mobile-menu__submenu-list" role="list">
                                     {%- for grandchildlink in childlink.links -%}
+                                      {%- if grandchildlink.url == '#' and grandchildlink.links == blank -%}{%- continue -%}{%- endif -%}
                                       <li>
                                         <a
                                           href="{{ grandchildlink.url }}"
@@ -195,9 +197,15 @@
                               <span>{{ link.title | escape }}</span>
                             </button>
 
-                            {%- if link.url != blank and link.url != '#' -%}
+                            {%- liquid
+                              assign view_all_url = link.url
+                              if link.url == routes.root_url
+                                assign view_all_url = routes.all_products_collection_url
+                              endif
+                            -%}
+                            {%- if view_all_url != blank and view_all_url != '#' -%}
                               <a
-                                href="{{ link.url }}"
+                                href="{{ view_all_url }}"
                                 class="ammis-mobile-menu__view-all link focus-inset"
                               >
                                 Ver todos
@@ -206,6 +214,7 @@
 
                             <ul class="menu-drawer__menu list-menu ammis-mobile-menu__submenu-list" role="list">
                               {%- for childlink in mobile_link_links -%}
+                                {%- if childlink.url == '#' and childlink.links == blank -%}{%- continue -%}{%- endif -%}
                                 <li>
                                   {%- if childlink.links != blank -%}
                                     <details class="ammis-mobile-menu__details">
@@ -240,6 +249,7 @@
 
                                           <ul class="menu-drawer__menu list-menu ammis-mobile-menu__submenu-list" role="list">
                                             {%- for grandchildlink in childlink.links -%}
+                                              {%- if grandchildlink.url == '#' and grandchildlink.links == blank -%}{%- continue -%}{%- endif -%}
                                               <li>
                                                 <a
                                                   href="{{ grandchildlink.url }}"

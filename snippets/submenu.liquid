@@ -24,19 +24,24 @@
 			<ul class="mega-menu__list list-unstyled" role="list">
 				{% for childlink in submenu_links %}
 					<li class="mega-menu__list-item{% if childlink.links == blank %} mega-menu__list-item--standalone{% endif %}">
-						<a
-							href="{{ childlink.url }}"
-							class="mega-menu__category-heading link link--text focus-inset{% if childlink.current %} mega-menu__link--active{% endif %}"
-							{% if childlink.current %}
-								aria-current="page"
-							{% endif %}
-						>
-							<span class="link-hover-line">{{ childlink.title | escape }}</span>
-						</a>
+						{% if childlink.url == '#' or childlink.url == blank %}
+							<span class="mega-menu__category-heading">{{ childlink.title | escape }}</span>
+						{% else %}
+							<a
+								href="{{ childlink.url }}"
+								class="mega-menu__category-heading link link--text focus-inset{% if childlink.current %} mega-menu__link--active{% endif %}"
+								{% if childlink.current %}
+									aria-current="page"
+								{% endif %}
+							>
+								<span class="link-hover-line">{{ childlink.title | escape }}</span>
+							</a>
+						{% endif %}
 
 						{% if childlink.links != blank %}
 							<ul class="mega-menu__subcategory-list list-unstyled" role="list">
 								{% for grandchildlink in childlink.links %}
+									{% if grandchildlink.url == '#' or grandchildlink.url == blank %}{% continue %}{% endif %}
 									<li class="mega-menu__subcategory-item">
 										<a
 											href="{{ grandchildlink.url }}"

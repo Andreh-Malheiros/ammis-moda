@@ -167,12 +167,20 @@
 							{% endif %}
 						</div>
 
-						<a
-							href="{{ block.settings.button_link }}"
-							class="multicolumn__link-overlay"
-							aria-label="{{ block.settings.heading }}"
-							style="opacity: {{ block.settings.overlay_opacity }}"
-						></a>
+						{% if block.settings.button_link != blank %}
+							<a
+								href="{{ block.settings.button_link }}"
+								class="multicolumn__link-overlay"
+								aria-label="{{ block.settings.heading | default: block.settings.button_label | escape }}"
+								style="opacity: {{ block.settings.overlay_opacity }}"
+							></a>
+						{% else %}
+							<span
+								class="multicolumn__link-overlay"
+								style="opacity: {{ block.settings.overlay_opacity }}"
+								aria-hidden="true"
+							></span>
+						{% endif %}
 					</div>
 				{%- endfor -%}
 			</div>

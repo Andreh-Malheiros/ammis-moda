@@ -97,7 +97,7 @@
 						{% if enable_filtering == false %} facets__sort-wrapper_no-filter {% endif %} facets__sort-wrapper_vertical" >
 						<div class="facets__product-count" role="status">
 							<p class="facets__product-count-text secondary_text">
-								{{ 'products.facets.items' | t }}: {{ results.all_products_count }}
+								{{ 'products.facets.items' | t }}: <span id="ProductCountItems">{{ res_count }}</span>
 							</p>
 						</div>		
 						{% if enable_per_row_button %}
@@ -432,6 +432,9 @@
 											</a>
 										</facet-remove>
 								</div>
+								<button type="button" class="facets__show-results button button--primary focus-inset" data-facets-close>
+									<span>Ver {{ res_count }} {% if res_count == 1 %}peça{% else %}peças{% endif %}</span>
+								</button>
 							</div>
 
 							<noscript>

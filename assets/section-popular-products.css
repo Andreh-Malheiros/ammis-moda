@@ -35,6 +35,11 @@
   .popular-products--2-mobile:not(.popular-products__wrapper--1) {
     grid-template-columns: repeat(2, 1fr);
   }
+  .popular-products--2-mobile:not(.popular-products__wrapper--1) > .popular-products__item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 1.2rem);
+  }
 }
 @media screen and (max-width: 575px) {
   .popular-products--2-mobile .collection-product-card .rating {
