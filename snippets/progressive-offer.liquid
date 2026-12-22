@@ -14,18 +14,23 @@
     {%- assign variant = item_product.selected_or_first_available_variant -%}
     {%- capture role -%}{% render 'progressive-role', item_product: item_product, variant: variant, campaign: campaign %}{%- endcapture -%}
     {% if role != blank %}
-      <div style="margin:8px 0;font-size:12px;line-height:1.55;color:#754438">
+      {% assign top = campaign.tiers | last %}
+      <div class="progressive-note{% if detail %} progressive-note--detail{% endif %}">
         {% if role == 'count' %}
-          Conta para a faixa de desconto · preço integral
+          <strong>Preço integral</strong>
+          <span>Conta para o desconto das outras peças.</span>
         {% elsif detail %}
-          <strong>DESCONTO PROGRESSIVO</strong><br>{{ tiers }}<br>
-          Aplicado no checkout. {{ campaign.count | replace: '-', ' ' | upcase | escape }} participa da contagem a preço cheio.
-          PAC grátis acima de {{ campaign.shipping | money }} após descontos, onde disponível.
+          <strong>Desconto progressivo</strong>
+          <div class="progressive-steps">
+            {% for tier in campaign.tiers %}
+              <span>{{ tier[0] }}{% if forloop.last %}+{% endif %} peça{% if tier[0] != 1 %}s{% endif %}<b>{{ tier[1] }}% OFF</b></span>
+            {% endfor %}
+          </div>
+          <span>Aplicado no checkout. {{ campaign.count | replace: '-', ' ' | upcase | escape }} entra na contagem sem receber desconto.</span>
+          <span>PAC grátis acima de {{ campaign.shipping | money }} após descontos, onde disponível.</span>
         {% else %}
-          {% assign top = campaign.tiers | last %}
-          {% assign saving = variant.price | times: top[1] | divided_by: 100.0 | round %}
-          <strong>ATÉ {{ top[1] }}% OFF</strong><br>
-          {% unless item_product.price_varies %}{{ variant.price | minus: saving | money }} {% endunless %}com {{ top[0] }}+ peças no checkout
+          <strong>Até {{ top[1] }}% OFF</strong>
+          <span>Com {{ top[0] }}+ peças no checkout</span>
         {% endif %}
       </div>
     {% endif %}

@@ -329,8 +329,9 @@
               {{- product_card_product.title | escape -}}
             </a>
           </h3>
-          {% render 'price', product: product_card_product, price_class: '' %}
+          {% render 'price', product: product_card_product, price_class: '', separate_offer: true %}
         </div>
+        {% render 'progressive-offer', item_product: product_card_product %}
 
         {% render 'retail-card-variant-options',
           product: product_card_product,

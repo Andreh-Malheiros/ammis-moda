@@ -98,160 +98,74 @@
 
 {% javascript %}
   class StickyHeader extends HTMLElement {
-    constructor() {
-      super();
-    }
-
     connectedCallback() {
-      this.header = document.querySelector('.shopify-section-header');
-      this.headerWrapper = document.querySelector('.header-wrapper');
-      this.headerIsAlwaysSticky = this.getAttribute('data-sticky-type') === 'always';
-      this.headerBounds = {};
-      this.currentScrollTop = 0;
-      this.preventReveal = false;
-      this.predictiveSearch = this.querySelector('predictive-search');
-
-      this.onScrollHandler = this.onScroll.bind(this);
-      this.hideHeaderOnScrollUp = () => (this.preventReveal = true);
-
-      this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
-      window.addEventListener('scroll', this.onScrollHandler, false);
-
-      this.createObserver();
+      this.header = this.closest('.shopify-section-header');
+      if (!this.header) return;
+      this.always = this.dataset.stickyType === 'always';
+      this.anchor = Math.max(0, window.scrollY);
+      this.state = '';
+      this.blockReveal = () => { this.blockUntil = performance.now() + 150; };
+      this.schedule = () => {
+        if (this.frame) return;
+        this.frame = requestAnimationFrame(() => {
+          this.frame = 0;
+          this.update();
+        });
+      };
+      this.onFocus = () => {
+        if (this.state === 'hidden') this.setState('visible');
+      };
+      this.addEventListener('focusin', this.onFocus);
+      this.addEventListener('preventHeaderReveal', this.blockReveal);
+      window.addEventListener('scroll', this.schedule, { passive: true });
+      window.addEventListener('resize', this.schedule);
+      this.update();
     }
 
     disconnectedCallback() {
-      this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
-      window.removeEventListener('scroll', this.onScrollHandler);
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+      window.removeEventListener('scroll', this.schedule);
+      window.removeEventListener('resize', this.schedule);
+      this.removeEventListener('focusin', this.onFocus);
+      this.removeEventListener('preventHeaderReveal', this.blockReveal);
     }
 
-    createObserver() {
-      let observer = new IntersectionObserver((entries, observer) => {
-        this.headerBounds = entries[0].intersectionRect;
-        observer.disconnect();
-      });
-
-      if (this.header) {
-        observer.observe(this.header);
-      }
-    }
-
-    onScroll() {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const isDesktop = window.matchMedia('(min-width: 1100px)').matches;
-      const hasScrolledPastHeader = isDesktop ? scrollTop > 0 : scrollTop > this.headerBounds.bottom;
-      const isAtTop = isDesktop ? scrollTop <= 0 : scrollTop <= this.headerBounds.top;
-
-      if (this.headerIsAlwaysSticky && scrollTop > this.header.offsetHeight + 1) {
-        this.header.classList.add('shopify-section-header-sticky', 'shopify-section-header-always-sticky');
-        this.header.style.transform = 'translateY(-100%)';
-      }
-
-      if (this.headerIsAlwaysSticky && scrollTop > this.header.offsetHeight + 1) {
-        this.header.classList.remove('color-background-2');
-        this.header.style.transition = 'background var(--duration-short)';
-        this.header.style.transform = 'translateY(0)';
-      }
-
-      if (this.headerIsAlwaysSticky && scrollTop < this.header.offsetHeight) {
-        this.header.classList.remove('shopify-section-header-sticky');
-        this.header.style.transform = 'translateY(0)';
-        this.header.style.transition = 'background var(--duration-short)';
-        if (this.header.classList.contains('color-background-1')) {
-          this.header.classList.add('color-background-2');
-        }
-      }
-
-      if (scrollTop > this.currentScrollTop && hasScrolledPastHeader) {
-        if (this.preventHide) return;
-        requestAnimationFrame(this.hide.bind(this));
-      } else if (scrollTop < this.currentScrollTop && hasScrolledPastHeader) {
-        if (!this.preventReveal) {
-          requestAnimationFrame(this.reveal.bind(this));
+    update() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, max));
+      if (y <= 1) {
+        this.setState('top');
+      } else if (this.always || this.querySelector('details[open], predictive-search[open], :focus-visible')
+        || document.querySelector('.overflow-hidden-tablet')) {
+        this.setState('visible');
+      } else if (this.state === 'hidden') {
+        this.anchor = Math.max(this.anchor, y);
+        if (this.anchor - y < 12 || performance.now() < this.blockUntil) return;
+        this.setState('visible');
+      } else {
+        this.anchor = Math.min(this.anchor, y);
+        if (y > this.header.offsetHeight && y - this.anchor >= 24) {
+          this.setState('hidden');
         } else {
-          window.clearTimeout(this.isScrolling);
-
-          this.isScrolling = setTimeout(() => {
-            this.preventReveal = false;
-          }, 66);
-
-          requestAnimationFrame(this.hide.bind(this));
+          if (this.state !== 'visible') this.setState('visible');
+          return;
         }
-      } else if (isAtTop) {
-        requestAnimationFrame(this.reset.bind(this));
       }
-
-      this.currentScrollTop = scrollTop;
+      this.anchor = y;
     }
 
-    getDesktopLogoState() {
-      if (!window.matchMedia('(min-width: 1100px)').matches || !this.header) return null;
-      const logo = this.header.querySelector('.header__heading-link');
-      return logo ? { logo, rect: logo.getBoundingClientRect() } : null;
-    }
-
-    animateDesktopLogo(state) {
-      if (!state || typeof state.logo.animate !== 'function') return;
-      const nextRect = state.logo.getBoundingClientRect();
-      const deltaX = state.rect.left - nextRect.left;
-
-      if (Math.abs(deltaX) < 1) return;
-
-      if (typeof state.logo.getAnimations === 'function') {
-        state.logo.getAnimations().forEach((animation) => animation.cancel());
-      }
-      state.logo.animate([{ transform: `translateX(${deltaX}px)` }, { transform: 'translateX(0)' }], {
-        duration: 400,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        fill: 'none',
-      });
-    }
-
-    hide() {
-      if (this.headerIsAlwaysSticky) return;
-      if (document.querySelector('.overflow-hidden-tablet')) return;
-      const isDesktop = window.matchMedia('(min-width: 1100px)').matches;
-      const logoState = this.getDesktopLogoState();
-      if (isDesktop) {
-        this.header.classList.add('header--compact', 'shopify-section-header-sticky');
-        this.header.classList.remove('shopify-section-header-hidden');
-      } else {
-        this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
-      }
-      this.animateDesktopLogo(logoState);
-      this.closeMenuDisclosure();
-    }
-
-    reveal() {
-      if (this.headerIsAlwaysSticky) return;
-      const isDesktop = window.matchMedia('(min-width: 1100px)').matches;
-      const logoState = this.getDesktopLogoState();
-      if (isDesktop) {
-        this.header.classList.add('shopify-section-header-sticky', 'animate');
-        this.header.classList.remove('header--compact', 'shopify-section-header-hidden');
-      } else if (document.querySelector('.entering-section')) {
-        this.header.classList.add('shopify-section-header-sticky', 'animate');
-        this.header.classList.remove('shopify-section-header-hidden');
-      } else {
-        this.header.classList.add('shopify-section-header-sticky', 'animate');
-        this.header.classList.remove('shopify-section-header-hidden', 'color-background-2');
-      }
-      this.animateDesktopLogo(logoState);
-    }
-
-    reset() {
-      if (this.headerIsAlwaysSticky) return;
-      const logoState = this.getDesktopLogoState();
-      this.header.classList.remove(
-        'header--compact',
-        'shopify-section-header-hidden',
-        'shopify-section-header-sticky',
-        'animate'
-      );
-      if (this.header.classList.contains('color-background-1')) {
-        this.header.classList.add('color-background-2');
-      }
-      this.animateDesktopLogo(logoState);
+    setState(state) {
+      if (state === this.state) return;
+      this.state = state;
+      const classes = this.header.classList;
+      classes.toggle('shopify-section-header-sticky', state !== 'top');
+      classes.toggle('shopify-section-header-always-sticky', this.always && state !== 'top');
+      classes.toggle('shopify-section-header-hidden', state === 'hidden');
+      classes.add('animate');
+      if (state === 'hidden') this.closeMenuDisclosure();
+      if (state === 'top' && classes.contains('color-background-1')) classes.add('color-background-2');
+      if (state !== 'top' && !classes.contains('entering-section')) classes.remove('color-background-2');
     }
 
     closeMenuDisclosure() {

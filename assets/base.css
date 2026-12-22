@@ -3342,7 +3342,10 @@ body.body--hidden {
 }
 
 .shopify-section-header.animate {
-  transition: transform 0.15s ease-out;
+  transition: transform 220ms cubic-bezier(.22,.61,.36,1), background-color 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shopify-section-header.animate { transition: none; }
 }
 
 @media screen and (min-width: 1100px) {
@@ -6917,4 +6920,40 @@ details.accordion-item summary:focus-visible,
 details.accordion-item summary:focus {
   outline: none !important;
   box-shadow: none !important;
+}
+
+/* Keep the campaign separate from the title and original price. */
+.progressive-note {
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  margin: 9px 0 4px;
+  gap: 3px;
+  text-align: left;
+  background: #f8f5f1;
+  border: 1px solid #e5ddd4;
+  padding: 9px 11px;
+  color: #59483d;
+  font: 400 12px/1.45 var(--font-body-family, sans-serif);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.progressive-note strong {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.progressive-note--detail { padding: 16px; gap: 8px; margin-block: 16px; }
+.progressive-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.progressive-steps span { flex: 1 0 66px; text-align: center; }
+.progressive-steps span + span { border-left: 1px solid #d8cec3; }
+.progressive-steps b { display: block; font-size: 14px; font-weight: 500; }
+@media (max-width: 480px) {
+  .progressive-note:not(.progressive-note--detail) { padding: 7px 8px; font-size: 11px; }
+}
+.card-information__group:has(> .progressive-note) > .card-information__top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
 }

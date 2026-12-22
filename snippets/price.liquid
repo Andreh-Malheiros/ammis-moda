@@ -120,4 +120,6 @@
   </dl>
 </div>
 
-{% if product %}{% render 'progressive-offer', item_product: product, detail: use_variant %}{% endif %}
+{% unless separate_offer or product == blank %}
+  {% render 'progressive-offer', item_product: product, detail: use_variant %}
+{% endunless %}
