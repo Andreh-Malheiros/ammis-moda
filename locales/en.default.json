@@ -286,6 +286,9 @@
   },
   "templates": {
     "search": {
+      "no_exact_title": "No exact match for “{{ terms }}”",
+      "no_exact": "See the closest items below or try another word.",
+      "similar": "Similar items",
       "no_results_title": "No results found for the keyword “{{ terms }}”",
       "no_results": "To improve results, check your spelling or use a more general keyword.",
       "results": "Showing {{ count }} results.",

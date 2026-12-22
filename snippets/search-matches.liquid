@@ -1,6 +1,7 @@
 {% comment %}
   Separa, entre os resultados da busca, os produtos que têm todas as palavras digitadas
-  (título, tipo, cores/tamanhos). Devolve "total_visível|id,id,id".
+  (título, tipo, cores/tamanhos). Devolve "total_visível|qtd_palavras|id,id,id".
+  Só vale para a primeira página de resultados.
   A busca da Shopify junta as palavras com OU; aqui "vestido preto" vira vestido E preto.
 {% endcomment %}
 {%- liquid
@@ -34,7 +35,18 @@
   paginate search.results by 250
     for item in search.results
       if item.object_type == 'product'
+        assign is_hidden = false
         if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
+          assign is_hidden = true
+        else
+          for item_collection in item.collections
+            if item_collection.handle == 'outlet'
+              assign is_hidden = true
+              break
+            endif
+          endfor
+        endif
+        if is_hidden
           continue
         endif
         assign visible_total = visible_total | plus: 1
@@ -55,10 +67,10 @@
         if has_all and roots.size > 0
           assign match_ids = match_ids | append: item.id | append: ','
         endif
-      else
+      elsif item.handle != 'atacado'
         assign visible_total = visible_total | plus: 1
       endif
     endfor
   endpaginate
-  echo visible_total | append: '|' | append: match_ids
+  echo visible_total | append: '|' | append: roots.size | append: '|' | append: match_ids
 -%}

@@ -1,6 +1,0 @@
-{% layout none %}
-{%- capture data -%}{%- render 'search-matches' -%}{%- endcapture -%}
-{%- assign data = data | strip | split: '|' -%}{%- assign ids = data[1] | split: ',' -%}
-termo={{ search.terms }} bruto={{ search.results_count }} visiveis={{ data[0] }} casam={{ ids.size }}
-{% paginate search.results by 24 %}pagina2={{ paginate.pages }} primeira={{ search.results.size }}
-{% for item in search.results %}{% assign sid = item.id | append: '' %}{% if ids contains sid %}[{{ item.title }}] {% endif %}{% endfor %}{% endpaginate %}

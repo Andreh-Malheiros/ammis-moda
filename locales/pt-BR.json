@@ -289,6 +289,9 @@
       "no_results_title": "Nenhum resultado encontrado para “{{ terms }}”",
       "no_results": "Para melhorar os resultados, confira a ortografia ou use um termo mais geral.",
       "results": "Mostrando {{ count }} resultados.",
+      "no_exact_title": "Não encontramos exatamente “{{ terms }}”",
+      "no_exact": "Veja abaixo as peças mais parecidas ou tente outra palavra.",
+      "similar": "Peças parecidas",
       "page": "Página",
       "results_with_count": {
         "one": "{{ count }} resultado encontrado para “{{ terms }}”",

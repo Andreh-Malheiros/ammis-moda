@@ -1,0 +1,31 @@
+{% comment %}
+  Card de produto na página de busca. Não devolve nada para peças do atacado, outlet ou ocultas.
+  Aceita: item, settings_from (ajustes da seção)
+{% endcomment %}
+{%- liquid
+  assign is_hidden = false
+  if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
+    assign is_hidden = true
+  else
+    for item_collection in item.collections
+      if item_collection.handle == 'outlet'
+        assign is_hidden = true
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- unless is_hidden -%}
+  <li class="template-search__item collection-product-card {% if settings.on_hover == 'hover' %}quickview--hover{% endif %}">
+    {% render 'product-card',
+      product_card_product: item,
+      media_size: settings_from.image_ratio,
+      media_fit: settings_from.image_fit,
+      show_vendor: settings_from.show_vendor,
+      show_color_count: settings_from.show_color_count,
+      show_size_count: settings_from.show_size_count,
+      show_collection: settings_from.show_collection,
+      show_desc: settings_from.show_desc
+    %}
+  </li>
+{%- endunless -%}
