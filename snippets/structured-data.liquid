@@ -7,6 +7,7 @@
   assign social_all = settings.social_instagram_link | append: ',' | append: settings.social_facebook_link | append: ',' | append: settings.social_pinterest_link | append: ',' | append: settings.social_tiktok_link | append: ',' | append: settings.social_linkedin_link | append: ',' | append: settings.social_youtube_link
   assign social_links = social_all | split: ',' | compact
   assign shop_id = shop.url | append: '/#organizacao'
+  assign search_target = shop.url | append: routes.search_url | append: '?q={search_term_string}'
 -%}
 <script type="application/ld+json">
   {
@@ -57,7 +58,7 @@
       "publisher": { "@id": {{ shop_id | json }} },
       "potentialAction": {
         "@type": "SearchAction",
-        "target": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }},
+        "target": {{ search_target | json }},
         "query-input": "required name=search_term_string"
       }
     }
