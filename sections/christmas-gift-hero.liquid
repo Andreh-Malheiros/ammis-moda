@@ -1,17 +1,4 @@
 {{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
-{%- capture gift_status -%}{% render 'christmas-gift-active' %}{%- endcapture -%}
-{%- assign gift_status = gift_status | strip -%}
-{%- if gift_status == 'ended' -%}
-<style>[id*='image_banner_UY4q3x'] { display: none; }</style>
-<section class="christmas-gift-hero" aria-labelledby="ChristmasCollectionTitle">
-  <div class="christmas-gift-intro">
-    <p class="christmas-gift-kicker">CAMPANHA ENCERRADA</p>
-    <h1 id="ChristmasCollectionTitle">Christmas Gift <em>Selection</em></h1>
-    <p class="christmas-gift-tagline">Terminou em 25 de dezembro. Obrigada por presentear com a AMMIS.</p>
-  </div>
-  <p class="christmas-gift-footnote">As peças abaixo seguem disponíveis pelo preço original. <a href="{{ routes.collections_url }}/soleil">Conheça a coleção Soleil</a></p>
-</section>
-{%- else -%}
 <section class="christmas-gift-hero" aria-labelledby="ChristmasCollectionTitle">
   <div class="christmas-gift-intro">
     <p class="christmas-gift-kicker">AMMIS · BUILD YOUR GIFT</p>
@@ -25,7 +12,6 @@
   </div>
   <p class="christmas-gift-footnote">A cada duas peças participantes, um novo presente. Peças avulsas mantêm o preço original.</p>
 </section>
-{%- endif -%}
 {% schema %}
 {
   "name": "Christmas Gift",

@@ -9,6 +9,10 @@
  */
 {
   "sections": {
+    "gift_ended": {
+      "type": "christmas-gift-ended",
+      "settings": {}
+    },
     "image_banner_UY4q3x": {
       "type": "image-banner",
       "name": "t:sections.image-banner.presets.name",
@@ -71,6 +75,7 @@
     }
   },
   "order": [
+    "gift_ended",
     "image_banner_UY4q3x",
     "banner",
     "product-grid"

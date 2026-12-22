@@ -1,0 +1,20 @@
+{%- capture gift_status -%}{% render 'christmas-gift-active' %}{%- endcapture -%}
+{%- assign gift_status = gift_status | strip -%}
+{%- if gift_status == 'ended' -%}
+  {{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
+  <style>[id*='image_banner_UY4q3x'] { display: none; }</style>
+  <section class="christmas-gift-hero" aria-labelledby="ChristmasEndedTitle">
+    <div class="christmas-gift-intro">
+      <p class="christmas-gift-kicker">CAMPANHA ENCERRADA</p>
+      <h1 id="ChristmasEndedTitle">Christmas Gift <em>Selection</em></h1>
+      <p class="christmas-gift-tagline">A oferta de duas peças terminou em 25 de dezembro.</p>
+    </div>
+    <p class="christmas-gift-footnote">As peças abaixo seguem disponíveis pelo preço original. <a href="{{ routes.collections_url }}/soleil">Conheça a coleção Soleil</a></p>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Fim Christmas Gift",
+  "settings": []
+}
+{% endschema %}
