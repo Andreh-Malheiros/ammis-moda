@@ -246,3 +246,14 @@ cart-items.is-empty .title-wrapper-with-link {
 .is-empty .cart__footer .tax-note {
   display: none;
 }
+
+/* Mesmo destaque do botão da gaveta */
+.main-cart .cart__checkout-button:not([disabled]) {
+  border-color: #000;
+  background-color: #000;
+  color: #fff;
+}
+.main-cart .cart__checkout-button:not([disabled]):hover {
+  background-color: #262626;
+  color: #fff;
+}
