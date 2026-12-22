@@ -1,0 +1,95 @@
+/* Pop-up de newsletter do Mailbiz (HTML do serviço): ajustes de leitura e prioridade */
+
+/* não abre por cima do carrinho, busca, menu, filtros ou guia de tamanhos */
+body[class*="overflow-hidden"] [data-mbz-init-wrapper],
+body[class*="overflow-hidden"] [data-mbz-popup-shell],
+body[class*="overflow-hidden"] .mbz-popup-overlay {
+  visibility: hidden !important;
+}
+
+/* o serviço usa um quadro cinza de exemplo no lugar do logo */
+.mbz-logo-img:has(img[src*="placeholder"]) {
+  display: none !important;
+}
+
+.mbz-popup-overlay {
+  left: 0;
+}
+a[data-mbz-popup-close-btn] {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@media screen and (max-width: 600px) {
+  body [data-mbz-popup-shell]:not(.hide) {
+    display: flex !important;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  [data-mbz-popup-root] {
+    width: 100% !important;
+    max-width: 360px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: auto !important;
+  }
+  [data-mbz-popup-root] .mbz-content-row {
+    display: flex !important;
+    flex-direction: column-reverse;
+  }
+  [data-mbz-popup-root] .mbz-col-left,
+  [data-mbz-popup-root] .mbz-col-right {
+    float: none !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+  [data-mbz-popup-root] .mbz-col-left {
+    padding: 20px !important;
+    box-sizing: border-box;
+  }
+  [data-mbz-popup-root] .mbz-col-right img {
+    position: static !important;
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: 190px !important;
+    max-height: none !important;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+  [data-mbz-popup-root] [data-mbz-shell-placeholder],
+  [data-mbz-popup-root] [data-mbz-form],
+  [data-mbz-popup-root] .mbz-input-group,
+  [data-mbz-popup-root] .mbz-button-group {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  [data-mbz-popup-root] .mbz-button-group {
+    margin-top: 16px !important;
+  }
+  [data-mbz-popup-root] .mbz-logo-img {
+    margin: 0 !important;
+    padding: 16px 0 8px !important;
+  }
+  [data-mbz-popup-root] [data-mbz-input="email"],
+  [data-mbz-popup-root] [data-mbz-input="text"] {
+    width: 100% !important;
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+  [data-mbz-popup-root] [data-mbz-popup-submit] {
+    width: 100% !important;
+  }
+  a[data-mbz-popup-close-btn] {
+    top: 8px !important;
+    right: 8px !important;
+  }
+}
