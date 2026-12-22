@@ -6,3 +6,8 @@ div.product__tax {
 .price--on-sale .price-item--regular {
   text-decoration: line-through !important;
 }
+
+/* The newsletter integration inserts a placeholder when no logo is configured. */
+.mbz-logo-img:has(> img[src^="https://via.placeholder.com/120x56"]) {
+  display: none !important;
+}
