@@ -20,9 +20,10 @@
 	<nav class='header__inline-menu'>
 		{%- if section.settings.menu != blank -%}
 			<ul class='list-menu list-menu--inline' role='list'>
-				{%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}
+				{%- capture gift_status -%}{% render 'christmas-gift-active' %}{%- endcapture -%}
+				{%- assign gift_status = gift_status | strip -%}
 				{%- for link in section.settings.menu.links -%}
-					{%- if progressive_status == 'active' and link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
+					{%- if gift_status != 'active' and link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
 					{% liquid
 							assign mega_menu = false
 							assign has_native_submenu = false

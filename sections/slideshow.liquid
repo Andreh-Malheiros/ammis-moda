@@ -4,6 +4,13 @@
 {%- if progressive_status == 'active' and progressive.banner and request.page_type == 'index' and section.id contains 'slideshow_97kWbf' -%}
   {%- assign show_progressive_slide = true -%}
 {%- endif -%}
+{%- capture gift_status -%}{% render 'christmas-gift-active' %}{%- endcapture -%}
+{%- assign gift_status = gift_status | strip -%}
+{%- assign hide_gift_slide = false -%}
+{%- if show_progressive_slide or gift_status == 'ended' -%}
+  {%- assign hide_gift_slide = true -%}
+{%- endif -%}
+{%- assign visible_slides = 0 -%}
 {%- assign has_slide_tabs = false -%}
 {%- for block in section.blocks -%}
   {%- if block.settings.tab_subheading != blank or block.settings.tab_heading != blank -%}
@@ -245,7 +252,7 @@
         </div>
       {% endif %}
       {% for block in section.blocks %}
-        {%- if show_progressive_slide and block.settings.button_link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
+        {%- if hide_gift_slide and block.settings.button_link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
         {% if block.settings.tab_subheading != blank or block.settings.tab_heading != blank %}
           <div
             class="slideshow__tab swiper-slide"
@@ -285,7 +292,8 @@
         </div>
       {% endif %}
       {% for block in section.blocks %}
-        {%- if show_progressive_slide and block.settings.button_link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
+        {%- if hide_gift_slide and block.settings.button_link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
+        {%- assign visible_slides = visible_slides | plus: 1 -%}
         {% assign index_count = index_count | minus: 1 %}
         {% assign placeholder_num = index_count | modulo: 3 %}
         {% assign placeholder_num = 3 | minus: placeholder_num %}
@@ -324,7 +332,7 @@
 
             assign fetch_priority = 'auto'
             assign image_loading = 'lazy'
-            if section.index == 1 and forloop.first and show_progressive_slide == false
+            if section.index == 1 and visible_slides == 1 and show_progressive_slide == false
               assign fetch_priority = 'high'
               assign image_loading = 'eager'
             endif

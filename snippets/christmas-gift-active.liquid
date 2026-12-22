@@ -1,0 +1,13 @@
+{%- comment -%}
+  Devolve "active" enquanto a Christmas Gift Selection vale na loja; "ended" depois do fim.
+  Fim: 25/12/2026, 23h59 (horário de Brasília). O checkout tem a própria data no painel, campo "Encerramento":
+  mude nos dois lugares. Com a campanha progressiva ativa o gift não aparece.
+{%- endcomment -%}
+{%- assign gift_end = 1798254000 -%}
+{%- assign timestamp = 'now' | date: '%s' | plus: 0 -%}
+{%- if timestamp >= gift_end or template.suffix == 'teste-natal' -%}
+  ended
+{%- else -%}
+  {%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}
+  {%- unless progressive_status == 'active' -%}active{%- endunless -%}
+{%- endif -%}
