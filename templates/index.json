@@ -73,8 +73,8 @@
           "type": "slideshow-item",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440___1.png",
-            "mobile_image": "shopify://shop_images/BANNER_MOBILE_OFICIAL___1080X1920___1.png",
+            "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440___4.png",
+            "mobile_image": "shopify://shop_images/BANNER_MOBILE_OFICIAL___1080X1920___3.png",
             "overlay_opacity": 0.2,
             "show_video": false,
             "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
@@ -202,6 +202,35 @@
         "shadow_intensity": 22
       }
     },
+    "popular_products_Wgftz6": {
+      "type": "popular-products",
+      "name": "t:sections.popular-products.presets.name",
+      "settings": {
+        "subheading": "",
+        "heading": "PEÇAS EM DESTAQUE",
+        "description": "",
+        "heading_size": "h1",
+        "product_list": [
+          "blusa-amazonia",
+          "saia-amazonia",
+          "blazer-vereda"
+        ],
+        "products_to_show": 3,
+        "image_ratio": "portrait",
+        "image_fit": "contain",
+        "show_vendor": true,
+        "show_color_count": true,
+        "show_size_count": false,
+        "show_collection": false,
+        "show_desc": false,
+        "columns_mobile": "2",
+        "button_label": "VER TODAS",
+        "button_link": "shopify://collections/soleil",
+        "button_style": "simple",
+        "margin_top": "m",
+        "margin_bottom": "s"
+      }
+    },
     "product-slider": {
       "type": "product-slider",
       "blocks": {
@@ -304,35 +333,6 @@
         "show_desc": false,
         "margin_top": "no-indent",
         "margin_bottom": "m"
-      }
-    },
-    "popular_products_Wgftz6": {
-      "type": "popular-products",
-      "name": "t:sections.popular-products.presets.name",
-      "settings": {
-        "subheading": "",
-        "heading": "PEÇAS EM DESTAQUE",
-        "description": "",
-        "heading_size": "h1",
-        "product_list": [
-          "blusa-amazonia",
-          "saia-amazonia",
-          "blazer-vereda"
-        ],
-        "products_to_show": 3,
-        "image_ratio": "portrait",
-        "image_fit": "contain",
-        "show_vendor": true,
-        "show_color_count": true,
-        "show_size_count": false,
-        "show_collection": false,
-        "show_desc": false,
-        "columns_mobile": "2",
-        "button_label": "VER TODAS",
-        "button_link": "shopify://collections/soleil",
-        "button_style": "simple",
-        "margin_top": "m",
-        "margin_bottom": "s"
       }
     },
     "ammis_category_grid_8b4PmG": {
