@@ -471,14 +471,14 @@
   endfor
 %}
 {% if wholesale_cart and customer == blank %}
-  <a class="cart__checkout-button button button--tertiary focus-inset"
+  <a class="cart__checkout-button button button--{{ settings.cart_button_style }} focus-inset"
     href="{{ routes.root_url }}customer_authentication/login?return_to={{ routes.root_url | append: 'checkout' | url_encode }}">
     <span>{{ 'sections.cart.checkout' | t }}</span>
   </a>
 {% else %}
 											<button
 												type="submit"
-												class="cart__checkout-button button button--tertiary focus-inset"
+												class="cart__checkout-button button button--{{ settings.cart_button_style }} focus-inset"
 												name="checkout"
 												{% if cart == empty %}
 													disabled

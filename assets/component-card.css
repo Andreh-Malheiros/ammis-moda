@@ -952,3 +952,17 @@
   50% { transform: scale(1.02); }
   100% { transform: scale(1); }
 }
+
+/* Área de toque maior nas opções do card, sem mudar o visual */
+@media (pointer: coarse) {
+  .custom-size-variants .size-badge,
+  .retail-card-color-swatch-label {
+    position: relative;
+  }
+  .custom-size-variants .size-badge::before,
+  .retail-card-color-swatch-label::before {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.4rem;
+  }
+}

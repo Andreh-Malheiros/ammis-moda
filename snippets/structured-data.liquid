@@ -73,13 +73,13 @@
     when 'product'
       assign crumb_name = product.title
       assign crumb_url = product.url
-      assign skip_handles = 'all,loja,outlet,novidades,sale,catalogo-atacado,christmas-gift' | split: ','
+      assign category_handles = 'vestido,saia,short-saia,short,calca,blusa,camisa,casaco,blazer,macacao,cinto,acessorios' | split: ','
       for item in product.collections
-        unless skip_handles contains item.handle
+        if category_handles contains item.handle
           assign middle_name = item.title
           assign middle_url = item.url
           break
-        endunless
+        endif
       endfor
     when 'collection'
       assign crumb_name = collection.title

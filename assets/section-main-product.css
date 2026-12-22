@@ -3059,3 +3059,12 @@ body.template-product-b2b-readonly .js-media-list.media_size-auto .product__medi
     --wholesale-product-media-max-height: min(80svh, calc(100svh - var(--countdown-height, 0px) - var(--announcement-height, 0px) - var(--header-height, 0px) - 8rem));
   }
 }
+
+/* Área de toque maior nas opções de cor e tamanho, sem mudar o visual */
+@media (pointer: coarse) {
+  .product-form__controls-group label:not(.color-swatch):not(.variant-swatch)::before {
+    content: "";
+    position: absolute;
+    inset: -1.3rem -0.7rem;
+  }
+}
