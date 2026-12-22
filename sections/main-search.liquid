@@ -33,46 +33,60 @@
   assign search_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
 -%}
 
+{%- capture search_matches -%}{%- if search.performed and current_page == 1 -%}{%- render 'search-matches' -%}{%- endif -%}{%- endcapture -%}
+{%- liquid
+  assign search_matches = search_matches | strip | split: '|'
+  assign visible_total = search_matches[0] | plus: 0
+  assign word_total = search_matches[1] | plus: 0
+  assign match_ids = search_matches[2] | split: ','
+  assign split_matches = false
+  assign shown_total = visible_total
+  if word_total > 1 and match_ids.size <= 24 and match_ids.size < visible_total
+    assign split_matches = true
+    assign shown_total = match_ids.size
+  endif
+-%}
+{%- capture match_cards -%}
+  {%- if split_matches and match_ids.size > 0 -%}
+    {%- paginate search.results by 250 -%}
+      {%- for item in search.results -%}
+        {%- assign item_id = item.id | append: '' -%}
+        {%- if match_ids contains item_id -%}
+          {% render 'search-product-item', item: item, settings_from: section.settings %}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+{%- endcapture -%}
+
 <div class="section-{{ section.id }}-padding template-search {% if search.results_count == 0 %} template-search--empty {% endif %}">
   <div class="template-search__header">
     <div class="container">
       <div class="page-header">
         <div class="page-header__inner">
           {%- if search.performed -%}
-            {%- liquid
-              assign b2b_hidden_count = 0
-              for item in search.results
-                if item.object_type == 'product'
-                  assign hide_from_search = false
-                  if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
-                    assign hide_from_search = true
-                  else
-                    for item_collection in item.collections
-                      if item_collection.handle == 'outlet'
-                        assign hide_from_search = true
-                        break
-                      endif
-                    endfor
-                  endif
-                  if hide_from_search
-                    assign b2b_hidden_count = b2b_hidden_count | plus: 1
-                  endif
-                endif
-              endfor
-              assign real_results_count = search.results_count | minus: b2b_hidden_count
-            -%}
-            {%- if real_results_count > 0 -%}
-              <h1 class="main-page-title page-title title--page h2">
-                {{ real_results_count }}
-                {{ 'templates.search.title' | t }}: {{ terms }}
-              </h1>
-            {%- else -%}
+            {%- if search.results_count == 0 -%}
               <h1 class="main-page-title page-title title--page h2">
                 {{ 'templates.search.no_results_title' | t: terms: search.terms }}
               </h1>
               <p class="search__form-text" role="status">
-                {{ 'templates.search.no_results' | t: terms: search.terms }}
+                {{ 'templates.search.no_results' | t }}
               </p>
+            {%- elsif current_page > 1 -%}
+              <h1 class="main-page-title page-title title--page h2">
+                {{ 'templates.search.title' | t }}: {{ terms }}
+              </h1>
+            {%- elsif split_matches and match_ids.size == 0 -%}
+              <h1 class="main-page-title page-title title--page h2">
+                {{ 'templates.search.no_exact_title' | t: terms: search.terms }}
+              </h1>
+              <p class="search__form-text" role="status">
+                {{ 'templates.search.no_exact' | t }}
+              </p>
+            {%- else -%}
+              <h1 class="main-page-title page-title title--page h2">
+                {{ 'templates.search.results_with_count' | t: count: shown_total, terms: search.terms }}
+              </h1>
             {%- endif -%}
           {%- else -%}
             <h1 class="main-page-title page-title title--page h2">
@@ -272,35 +286,45 @@
 
                 {% liquid
                   assign search_products = search.results | where: 'object_type', 'product'
-                  assign b2b_hidden = 0
-                  for item in search_products
-                    assign hide_from_search = false
-                    if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
-                      assign hide_from_search = true
-                    else
-                      for item_collection in item.collections
-                        if item_collection.handle == 'outlet'
-                          assign hide_from_search = true
-                          break
-                        endif
-                      endfor
-                    endif
-                    if hide_from_search
-                      assign b2b_hidden = b2b_hidden | plus: 1
-                    endif
-                  endfor
-                  assign search_products_size = search_products.size | minus: b2b_hidden
                   assign search_articles = search.results | where: 'object_type', 'article'
                   assign search_articles_size = search_articles | size
                   assign search_pages = search.results | where: 'object_type', 'page'
                   assign search_pages_size = search_pages | size
                 %}
 
-                {% if search_products_size != 0 %}
-                  <div class="search-results__top first">
-                    <h3 class="search-results__title subtitle">
-                      {{ 'templates.search.item_count.other' | t: count: '' }}
-                    </h3>
+                {%- capture product_cards -%}
+                  {%- for item in search_products -%}
+                    {%- assign item_id = item.id | append: '' -%}
+                    {%- if split_matches and match_ids contains item_id -%}{%- continue -%}{%- endif -%}
+                    {% render 'search-product-item', item: item, settings_from: section.settings %}
+                  {%- endfor -%}
+                {%- endcapture -%}
+                {%- assign match_cards = match_cards | strip -%}
+                {%- assign product_cards = product_cards | strip -%}
+                {%- assign search_products_size = match_cards.size | plus: product_cards.size -%}
+
+                {% if match_cards != blank %}
+                  <ul
+                    class="
+                      collection-results collection-product-list
+                      collection-results--{{ section.settings.columns_mobile }}-mobile
+                      {% if section.settings.enable_filtering %} collection-results_filters {% endif %}
+                    "
+                    role="list"
+                  >
+                    {{ match_cards }}
+                  </ul>
+                {% endif %}
+
+                {% if product_cards != blank %}
+                  <div class="search-results__top {% if match_cards == blank %}first{% endif %}">
+                    <h2 class="search-results__title subtitle">
+                      {%- if split_matches -%}
+                        {{ 'templates.search.similar' | t }}
+                      {%- else -%}
+                        {{ 'general.search.products' | t }}
+                      {%- endif -%}
+                    </h2>
                   </div>
                   <ul
                     class="
@@ -310,41 +334,14 @@
                     "
                     role="list"
                   >
-                    {%- for item in search_products -%}
-                      {% assign hide_from_search = false %}
-                      {% if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1 %}
-                        {% assign hide_from_search = true %}
-                      {% else %}
-                        {% for item_collection in item.collections %}
-                          {% if item_collection.handle == 'outlet' %}
-                            {% assign hide_from_search = true %}
-                            {% break %}
-                          {% endif %}
-                        {% endfor %}
-                      {% endif %}
-                      {% if hide_from_search %}{% continue %}{% endif %}
-                      <li class="template-search__item collection-product-card {% if settings.on_hover == "hover" %}quickview--hover{% endif %}">
-                        {%- capture product_settings -%}
-														{%- if section.settings.show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
-                        {% render 'product-card',
-                          product_card_product: item,
-                          media_size: section.settings.image_ratio,
-                          media_fit: section.settings.image_fit,
-                          show_vendor: section.settings.show_vendor,
-                          show_color_count: section.settings.show_color_count,
-                          show_size_count: section.settings.show_size_count,
-                          show_collection: section.settings.show_collection,
-                          show_desc: section.settings.show_desc
-                        %}
-                      </li>
-                    {%- endfor -%}
+                    {{ product_cards }}
                   </ul>
                 {% endif %}
 
                 {% if search_articles_size != 0 %}
                   <div class="search-results__top {% if search_products_size == 0 %} first {% endif %}">
                     <h3 class="search-results__title subtitle">
-                      {{ 'templates.search.article_count.other' | t: count: '' }}
+                      {{ 'general.search.articles' | t }}
                     </h3>
                   </div>
                   <ul
@@ -377,7 +374,7 @@
                 {% if search_pages_size != 0 %}
                   <div class="search-results__top {% if search_products_size == 0 and search_articles_size == 0 %} first {% endif %}">
                     <h3 class="search-results__title subtitle">
-                      {{ 'templates.search.page_count.other' | t: count: '' }}
+                      {{ 'general.search.pages' | t }}
                     </h3>
                   </div>
                   <ul
@@ -394,9 +391,9 @@
                         {%- when 'page' -%}
                           <li class="template-search__item template-search__page">
                             <a href="{{ item.url }}" class="card-page-wrapper">
-                              <spam class="card-page__title secondary_text">
+                              <span class="card-page__title secondary_text">
                                 {{ item.title | truncate: 50 | escape }}
-                              </spam>
+                              </span>
                             </a>
                           </li>
                       {%- endcase -%}

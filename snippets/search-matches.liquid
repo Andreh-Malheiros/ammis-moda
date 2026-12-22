@@ -59,6 +59,9 @@
         assign has_all = true
         for root in roots
           assign needle = root | prepend: '-'
+          if root == 'branc' and text contains '-off-white'
+            continue
+          endif
           unless text contains needle
             assign has_all = false
             break
