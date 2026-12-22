@@ -27,7 +27,7 @@
             {% endfor %}
           </div>
           <span>Aplicado no checkout. {{ campaign.count | replace: '-', ' ' | upcase | escape }} entra na contagem sem receber desconto.</span>
-          <span>PAC grátis acima de {{ campaign.shipping | money }} após descontos, onde disponível.</span>
+          <span>Frete grátis na modalidade econômica para compras acima de {{ campaign.shipping | money }}, após descontos e conforme disponibilidade para o seu CEP.</span>
         {% else %}
           <strong>Até {{ top[1] }}% OFF</strong>
           <span>Com {{ top[0] }}+ peças no checkout</span>

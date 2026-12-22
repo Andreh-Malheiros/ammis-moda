@@ -173,8 +173,25 @@
         >
           <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
             {%- if cart != empty -%}
+              {%- unless is_b2b_cart -%}
+                {%- capture progressive_preview -%}{% render 'progressive-cart' %}{%- endcapture -%}
+                {%- assign parts = progressive_preview | split: '|' -%}
+                {%- assign progressive_percent = parts[1] | plus: 0 -%}
+                {%- assign campaign = shop.metafields.ammis.progressive.value -%}
+              {%- endunless -%}
               <div class="drawer__cart-items-wrapper">
                 {%- for item in cart.items -%}
+                  {%- assign line_final_unit = item.final_price -%}
+                  {%- assign line_final_total = item.final_line_price -%}
+                  {%- if progressive_preview != blank -%}
+                    {%- capture role -%}{% render 'progressive-role', item_product: item.product, variant: item.variant, campaign: campaign %}{%- endcapture -%}
+                    {%- assign unit_saving = 0 -%}
+                    {%- if role == 'discount' -%}
+                      {%- assign unit_saving = item.original_price | times: progressive_percent | divided_by: 100.0 | round -%}
+                    {%- endif -%}
+                    {%- assign line_final_unit = item.original_price | minus: unit_saving -%}
+                    {%- assign line_final_total = line_final_unit | times: item.quantity -%}
+                  {%- endif -%}
                   <div
                     id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                     class="cart-item"
@@ -274,9 +291,9 @@
                                   </dl>
                                 {%- endif -%}
 
-                                {%- if item.original_line_price > item.final_line_price -%}
+                                {%- if item.original_line_price > line_final_total -%}
                                   <div class="cart-item__applied-discounts" aria-label="Descontos aplicados ao produto">
-                                    {%- if item.line_level_discount_allocations != blank -%}
+                                    {%- if item.line_level_discount_allocations != blank and progressive_preview == blank -%}
                                       {%- for discount_allocation in item.line_level_discount_allocations -%}
                                         <div class="cart-item__discount-badge">
                                           {%- render 'icon-discount' -%}
@@ -295,9 +312,9 @@
                                     {%- else -%}
                                       <div class="cart-item__discount-badge">
                                         {%- render 'icon-discount' -%}
-                                        <span class="cart-item__discount-badge-title">Desconto aplicado</span>
+                                        <span class="cart-item__discount-badge-title">{% if progressive_preview != blank %}{{ progressive_percent }}% OFF · Progressivo{% else %}Desconto aplicado{% endif %}</span>
                                         <span class="cart-item__discount-badge-value">
-                                          -{{ item.original_line_price | minus: item.final_line_price | money }}
+                                          -{{ item.original_line_price | minus: line_final_total | money }}
                                         </span>
                                       </div>
                                     {%- endif -%}
@@ -306,7 +323,7 @@
                               </div>
 
                               <div class="cart-item__col cart-item__price-wrapper">
-                                {%- if item.original_price != item.final_price -%}
+                                {%- if item.original_price != line_final_unit -%}
                                   <div class="cart-item__discounted-prices">
                                     <span class="visually-hidden">
                                       {{- 'products.product.price.regular_price' | t -}}
@@ -321,9 +338,9 @@
                                     <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
                                     <span class="cart-item__final-price cart-item__final-price_sale">
                                       {% if settings.currency_code_enabled -%}
-                                        {{- item.final_price | money_with_currency -}}
+                                        {{- line_final_unit | money_with_currency -}}
                                       {%- else -%}
-                                        {{- item.final_price | money -}}
+                                        {{- line_final_unit | money -}}
                                       {%- endif %}
                                     </span>
                                   </div>
@@ -375,7 +392,7 @@
                           {% if item.quantity > 1 %}
                             <div class="cart-item__total-price">
                               <div class="cart-item__price-wrapper">
-                                {%- if item.original_line_price != item.final_line_price -%}
+                                {%- if item.original_line_price != line_final_total -%}
                                   <dl class="cart-item__discounted-prices">
                                     <dt class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</dt>
                                     <dd>
@@ -390,9 +407,9 @@
                                     <dt class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</dt>
                                     <dd class="cart-item__final-price cart-item__final-price_sale">
                                       {% if settings.currency_code_enabled -%}
-                                        {{- item.final_line_price | money_with_currency -}}
+                                        {{- line_final_total | money_with_currency -}}
                                       {%- else -%}
-                                        {{- item.final_line_price | money -}}
+                                        {{- line_final_total | money -}}
                                       {%- endif %}
                                     </dd>
                                   </dl>
@@ -454,7 +471,6 @@
         {%- assign cart_total_savings = cart.total_discount -%}
 
         {%- unless is_b2b_cart -%}
-          {%- capture progressive_preview -%}{% render 'progressive-cart' %}{%- endcapture -%}
           {%- if progressive_preview != blank -%}
             {%- assign parts = progressive_preview | split: '|' -%}
             {%- assign cart_total_savings = parts.first | plus: 0 -%}

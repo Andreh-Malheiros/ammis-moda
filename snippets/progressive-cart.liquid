@@ -1,4 +1,4 @@
-{%- comment -%}Returns discount cents and the rendered notice separated by a pipe. An empty result preserves native totals.{%- endcomment -%}
+{%- comment -%}Returns discount cents, percentage and the rendered notice separated by pipes. An empty result preserves native totals.{%- endcomment -%}
 {%- capture status -%}{% render 'progressive-active' %}{%- endcapture -%}
 {%- if status == 'active' -%}
   {%- assign campaign = shop.metafields.ammis.progressive.value -%}
@@ -31,7 +31,7 @@
         {%- assign savings = savings | plus: amount -%}
       {%- endif -%}
     {%- endfor -%}
-    {{- savings -}}|<div data-progressive class="progressive-note progressive-note--cart">
+    {{- savings -}}|{{- percent -}}|<div data-progressive class="progressive-note progressive-note--cart">
       {% if savings > 0 %}
         <strong>{{ percent }}% OFF nas peças elegíveis</strong>
         <div class="progressive-steps" aria-hidden="true">
@@ -43,12 +43,12 @@
           {% assign gap = upcoming[0] | minus: quantity %}
           <br>Adicione {{ gap }} peça{% if gap != 1 %}s{% endif %} participante{% if gap != 1 %}s{% endif %} para chegar a {{ upcoming[1] }}% OFF.
         {% endif %}
-        <br>Prévia no checkout · {{ cart.original_total_price | minus: savings | money }}
+        <br>Total dos produtos com desconto · {{ cart.original_total_price | minus: savings | money }}
       {% else %}
         Preço integral. Inclua uma peça de {{ campaign.discount | upcase | escape }} para aproveitar o desconto.
       {% endif %}
       {% assign net = cart.original_total_price | minus: savings %}
-      {% if net > campaign.shipping %}<br>PAC grátis onde disponível.{% endif %}
+      {% if net > campaign.shipping %}<br>Frete grátis na modalidade econômica, conforme disponibilidade para o seu CEP.{% endif %}
     </div>
   {%- endif -%}
 {%- endif -%}
