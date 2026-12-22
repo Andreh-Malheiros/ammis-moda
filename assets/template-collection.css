@@ -649,3 +649,11 @@
 .collection-hero__description.rte *:not(a) {
   color: inherit;
 }
+.collection-intro {
+  max-width: 640px;
+  margin: 40px auto 0;
+  color: rgba(var(--color-foreground), 0.75);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}

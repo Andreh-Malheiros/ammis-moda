@@ -17,12 +17,14 @@
               {{ block.settings.subheading | escape }}
             </div>
           {%- when 'heading' -%}
-            <div
+            {%- assign heading_tag = 'div' -%}
+            {%- if request.page_type == 'page' and section.index == 1 -%}{%- assign heading_tag = 'h1' -%}{%- endif -%}
+            <{{ heading_tag }}
               class="rich-text__heading title--section {{ block.settings.heading_size }}"
               {{ block.shopify_attributes }}
             >
               {{ block.settings.heading }}
-            </div>
+            </{{ heading_tag }}>
           {%- when 'text' -%}
             <div class="rich-text__text" {{ block.shopify_attributes }}>
               {{ block.settings.text }}

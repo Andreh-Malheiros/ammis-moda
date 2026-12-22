@@ -1,0 +1,132 @@
+{%- comment -%}
+  Textos de SEO por tipo de página. O que estiver preenchido no cadastro da Shopify sempre vale;
+  aqui ficam só os complementos para o que está vazio.
+  part: 'title' | 'description' | 'heading' | 'intro'
+{%- endcomment -%}
+{%- liquid
+  assign brand = 'AMMIS'
+  assign heading = ''
+  assign intro = ''
+
+  if request.page_type == 'collection'
+    case collection.handle
+      when 'vestido'
+        assign heading = 'Vestidos femininos'
+        assign intro = 'Vestidos curtos, midi e longos em tecidos como o linho, com bordados e cintura marcada.'
+      when 'saia'
+        assign heading = 'Saias femininas'
+        assign intro = 'Saias midi, curtas e longas em renda, couro, algodão e alfaiataria.'
+      when 'short-saia'
+        assign heading = 'Shorts-saia femininos'
+        assign intro = 'Shorts-saia com caimento de alfaiataria para usar do dia à noite.'
+      when 'short'
+        assign heading = 'Shorts femininos'
+        assign intro = 'Shorts em linho, couro e alfaiataria, com pregas e cintura no lugar.'
+      when 'calca'
+        assign heading = 'Calças femininas'
+        assign intro = 'Calças retas, pantalonas e de alfaiataria, com cintura ajustada e detalhes bordados.'
+      when 'blusa'
+        assign heading = 'Blusas femininas'
+        assign intro = 'Blusas, regatas e t-shirts em linho, renda e alfaiataria.'
+      when 'camisa'
+        assign heading = 'Camisas femininas'
+        assign intro = 'Camisas em linho, algodão e tricoline, das clássicas às bordadas.'
+      when 'casaco'
+        assign heading = 'Casacos e jaquetas femininas'
+        assign intro = 'Casacos e jaquetas para compor o look com acabamento de alfaiataria.'
+      when 'blazer'
+        assign heading = 'Blazers femininos'
+        assign intro = 'Blazers de alfaiataria com lapela bem construída e caimento preciso.'
+      when 'macacao'
+        assign heading = 'Macacões femininos'
+        assign intro = 'Macacões longos com perna pantalona, um look completo em uma só peça.'
+      when 'cinto'
+        assign heading = 'Cintos femininos'
+        assign intro = 'Cintos em couro para marcar a cintura de vestidos, saias e alfaiataria.'
+      when 'acessorios'
+        assign heading = 'Acessórios femininos'
+        assign intro = 'Acessórios para completar o look ou presentear.'
+      when 'alfaiataria'
+        assign heading = 'Alfaiataria feminina'
+        assign intro = 'Blazers, calças, shorts e saias de alfaiataria, com caimento impecável.'
+      when 'couro', 'leather-selection'
+        assign heading = 'Peças em couro femininas'
+        assign intro = 'Jaquetas, saias, shorts e outras peças em couro selecionadas pela AMMIS.'
+      when 'soleil'
+        assign heading = 'Coleção Soleil'
+        assign intro = 'Soleil é a coleção de verão da AMMIS, com linho, renda, bordados e alfaiataria.'
+      when 'celebrate'
+        assign heading = 'Celebrate: looks para festas'
+        assign intro = 'Seleção AMMIS para celebrações, com peças de alfaiataria, renda e brilho discreto.'
+      when 'christmas-gift'
+        assign heading = 'Christmas Gift Selection'
+        assign intro = 'Seleção de peças AMMIS para presentear no Natal.'
+      when 'outlet', 'last-chance', 'sale'
+        assign heading = 'Outlet AMMIS: últimas peças'
+        assign intro = 'Últimas unidades de coleções anteriores com preço reduzido.'
+      when 'all', 'loja'
+        assign heading = 'Todas as peças'
+        assign intro = 'Todas as peças da AMMIS: alfaiataria, vestidos, saias, calças, blusas, camisas e couro.'
+      else
+        assign heading = collection.title | downcase | capitalize
+    endcase
+  endif
+
+  case part
+    when 'heading'
+      echo heading
+    when 'intro'
+      echo intro
+    when 'title'
+      assign title = page_title | strip
+      if request.page_type == 'index' and title.size < 12
+        assign title = 'AMMIS | Moda feminina em alfaiataria, linho e couro'
+      elsif request.page_type == 'collection' and page_title == collection.title
+        assign title = heading
+      elsif request.page_type == 'product' and page_title == product.title
+        assign upper = product.title | upcase
+        if upper == product.title
+          assign small_words = 'de,do,da,dos,das,e,em,com,para' | split: ','
+          assign words = product.title | downcase | split: ' '
+          assign title = ''
+          for word in words
+            if small_words contains word
+              assign title = title | append: ' ' | append: word
+            else
+              assign word_up = word | capitalize
+              assign title = title | append: ' ' | append: word_up
+            endif
+          endfor
+          assign title = title | strip
+        endif
+      endif
+      if current_page > 1 and request.page_type != 'index'
+        assign title = title | append: ' - Página ' | append: current_page
+      endif
+      assign title_check = title | downcase
+      unless title_check contains 'ammis'
+        assign title = title | append: ' | ' | append: brand
+      endunless
+      echo title
+    when 'description'
+      assign description = page_description | strip
+      if description == blank
+        case request.page_type
+          when 'collection'
+            assign clean = collection.description | strip_html | strip_newlines | strip
+            if intro != blank
+              assign description = intro | append: ' Veja cores, tamanhos e preços e compre online na AMMIS, marca mineira fundada em 2012.'
+            elsif clean != blank
+              assign description = clean | truncate: 155
+            else
+              assign description = heading | append: ' na AMMIS: peças femininas com modelagem precisa e acabamento impecável. Veja cores, tamanhos e preços e compre online.'
+            endif
+          when 'product'
+            assign description = product.title | downcase | capitalize | append: ' da AMMIS. Veja fotos, cores, tamanhos disponíveis, guia de medidas e preço, e compre online.'
+          when 'page'
+            assign description = page.content | strip_html | strip_newlines | strip | truncate: 155
+        endcase
+      endif
+      echo description
+  endcase
+-%}

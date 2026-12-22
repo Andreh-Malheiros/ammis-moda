@@ -19,13 +19,21 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    <title>{{ page_title }}</title>
+    {%- capture seo_title -%}{% render 'seo-text', part: 'title' %}{%- endcapture -%}
+    {%- capture seo_description -%}{% render 'seo-text', part: 'description' %}{%- endcapture -%}
+    {%- assign seo_title = seo_title | strip -%}
+    {%- assign seo_description = seo_description | strip -%}
+    <title>{{ seo_title }}</title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {% if seo_description != blank %}
+      <meta name="description" content="{{ seo_description | escape_once }}">
+    {% endif %}
+    {% if page.handle == 'cadastro-revendedor-enviado' %}
+      <meta name="robots" content="noindex">
     {% endif %}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', seo_title: seo_title, seo_description: seo_description %}
+    {% render 'structured-data' %}
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>

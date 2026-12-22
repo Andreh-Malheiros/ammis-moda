@@ -1,0 +1,105 @@
+{%- comment -%}
+  Dados que buscadores e assistentes de IA leem: quem é a marca, busca do site, caminho da página e lista da coleção.
+  Os dados de cada produto saem de "structured_data", em sections/main-product.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign social_links = ''
+  assign social_all = settings.social_instagram_link | append: ',' | append: settings.social_facebook_link | append: ',' | append: settings.social_pinterest_link | append: ',' | append: settings.social_tiktok_link | append: ',' | append: settings.social_linkedin_link | append: ',' | append: settings.social_youtube_link
+  assign social_links = social_all | split: ',' | compact
+  assign shop_id = shop.url | append: '/#organizacao'
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "@id": {{ shop_id | json }},
+    "name": "AMMIS",
+    "alternateName": ["Ammis Moda", "Ammis"],
+    "url": {{ shop.url | json }},
+    "logo": {{ 'logo300a.png' | file_url | split: '?' | first | prepend: 'https:' | json }},
+    "description": "Marca de moda feminina de Belo Horizonte, Minas Gerais, fundada em 2012 por Ana Laura Machado, com alfaiataria, bordados, linho, renda e couro.",
+    "foundingDate": "2012",
+    "founder": { "@type": "Person", "name": "Ana Laura Machado" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Desembargador Jorge Fontana, 50, 13º andar - Belvedere",
+      "addressLocality": "Belo Horizonte",
+      "addressRegion": "MG",
+      "postalCode": "30320-670",
+      "addressCountry": "BR"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+55 31 97130-2725",
+      "email": "ecommerce@ammismoda.com.br",
+      "availableLanguage": "pt-BR"
+    },
+    "sameAs": [
+      {%- assign printed = false -%}
+      {%- for link in social_links -%}
+        {%- if link != blank -%}
+          {%- if printed -%},{%- endif -%}{{ link | json }}
+          {%- assign printed = true -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "AMMIS",
+      "url": {{ shop.url | json }},
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": {{ shop_id | json }} },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }},
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{%- endif -%}
+{%- liquid
+  assign crumb_name = ''
+  assign crumb_url = ''
+  assign middle_name = ''
+  assign middle_url = ''
+  case request.page_type
+    when 'product'
+      assign crumb_name = product.title
+      assign crumb_url = product.url
+      assign skip_handles = 'all,loja,outlet,novidades,sale,catalogo-atacado,christmas-gift' | split: ','
+      for item in product.collections
+        unless skip_handles contains item.handle
+          assign middle_name = item.title
+          assign middle_url = item.url
+          break
+        endunless
+      endfor
+    when 'collection'
+      assign crumb_name = collection.title
+      assign crumb_url = collection.url
+    when 'page'
+      assign crumb_name = page.title
+      assign crumb_url = page.url
+  endcase
+-%}
+{%- if crumb_name != blank -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": {{ shop.url | append: '/' | json }} },
+        {%- if middle_name != blank -%}
+          { "@type": "ListItem", "position": 2, "name": {{ middle_name | json }}, "item": {{ shop.url | append: middle_url | json }} },
+        {%- endif -%}
+        { "@type": "ListItem", "position": {% if middle_name != blank %}3{% else %}2{% endif %}, "name": {{ crumb_name | json }}, "item": {{ shop.url | append: crumb_url | json }} }
+      ]
+    }
+  </script>
+{%- endif -%}

@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign gift_end = 1798254000 -%}
 {%- assign timestamp = 'now' | date: '%s' | plus: 0 -%}
-{%- if timestamp >= gift_end or template.suffix == 'teste-natal' -%}
+{%- if timestamp >= gift_end -%}
   ended
 {%- else -%}
   {%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}

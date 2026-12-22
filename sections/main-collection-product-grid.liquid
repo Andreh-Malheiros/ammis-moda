@@ -77,6 +77,8 @@
 	endif
 %}
 
+{%- capture collection_heading -%}{% render 'seo-text', part: 'heading' %}{%- endcapture -%}
+<h1 class='visually-hidden'>{{ collection_heading | strip | default: collection.title }}</h1>
 <div class='section-{{ section.id }}-padding container--{{ section.settings.filter_type }}'>
 	<div
 		class='
@@ -381,6 +383,11 @@
 					</div>
 				{%- endif -%}
 			{%- endpaginate -%}
+			{%- capture collection_intro -%}{% render 'seo-text', part: 'intro' %}{%- endcapture -%}
+			{%- assign collection_intro = collection_intro | strip -%}
+			{%- if section.settings.show_collection_description == false and collection_intro != blank and current_page == 1 -%}
+				<p class='collection-intro'>{{ collection_intro }}</p>
+			{%- endif -%}
 			{%- if section.settings.show_collection_description
 				and collection_description != blank
 			-%}

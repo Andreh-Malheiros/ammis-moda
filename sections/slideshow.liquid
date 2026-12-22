@@ -337,6 +337,16 @@
               assign image_loading = 'eager'
             endif
 
+            assign slide_target = ''
+            if block.settings.button_link.url contains '/collections/'
+              assign slide_handle = block.settings.button_link.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+              assign slide_target = collections[slide_handle].title
+            endif
+            assign slide_alt = block.settings.image.alt | default: block.settings.mobile_image.alt | default: block.settings.heading | strip_html | strip
+            if slide_alt == blank and slide_target != blank
+              assign slide_alt = 'Campanha ' | append: slide_target
+            endif
+
             assign has_block_image = false
             if block.settings.image != blank or block.settings.mobile_image != blank
               assign has_block_image = true
@@ -469,30 +479,33 @@
                     class: 'slideshow__image',
                     loading: image_loading,
                     sizes: sizes,
+                    alt: slide_alt,
                     widths: '1100, 1500, 1780, 2000, 3000, 3840, 4200, 5000',
                     fetchpriority: fetch_priority
                 }}
               {% elsif image == 1 %}
-                {{
-                  block.settings.image
-                  | image_url: width: block.settings.image.width
-                  | image_tag:
-                    class: 'slideshow__image desktop_image',
-                    loading: image_loading,
-                    sizes: sizes,
-                    widths: '1100, 1500, 1780, 2000, 3000, 3840, 4200, 5000',
-                    fetchpriority: fetch_priority
-                }}
-                {{
-                  block.settings.mobile_image
-                  | image_url: width: block.settings.mobile_image.width
-                  | image_tag:
-                    class: 'slideshow__image mobile_image',
-                    loading: image_loading,
-                    sizes: sizes,
-                    widths: '1100, 1500, 1780, 2000, 3000, 3840, 4200, 5000',
-                    fetchpriority: fetch_priority
-                }}
+                {%- capture desktop_srcset -%}
+                  {%- assign image_widths = '1100,1500,1780,2000,3000,3840' | split: ',' -%}
+                  {%- for image_width in image_widths -%}
+                    {%- assign width_number = image_width | plus: 0 -%}
+                    {%- if width_number < desktop_image.width -%}{{ desktop_image | image_url: width: width_number }} {{ width_number }}w, {% endif -%}
+                  {%- endfor -%}
+                  {{ desktop_image | image_url: width: desktop_image.width }} {{ desktop_image.width }}w
+                {%- endcapture -%}
+                <picture style="display: contents">
+                  <source media="(min-width: 576px)" srcset="{{ desktop_srcset }}" sizes="calc({{ calc_ratio_desktop }} * 100vw)">
+                  {{
+                    mobile_image
+                    | image_url: width: mobile_image.width
+                    | image_tag:
+                      class: 'slideshow__image',
+                      loading: image_loading,
+                      sizes: sizes,
+                      widths: '600, 828, 1100, 1500, 1780, 2000',
+                      alt: slide_alt,
+                      fetchpriority: fetch_priority
+                  }}
+                </picture>
               {%- endif -%}
             {% elsif block.settings.show_video == false %}
               {{ image_placeholder | placeholder_svg_tag: 'placeholder-svg slideshow__image' }}
@@ -544,7 +557,7 @@
             style="opacity: {{ block.settings.overlay_opacity }}"
           >
             {% if block.settings.enable_fullscreen_link and block.settings.button_link.url != blank %}
-              <a href="{{ block.settings.button_link.url }}" class="slideshow__overlay-link"></a>
+              <a href="{{ block.settings.button_link.url }}" class="slideshow__overlay-link" aria-label="{% if slide_target != blank %}Ver {{ slide_target | escape }}{% else %}{{ slide_alt | default: shop.name | escape }}{% endif %}"></a>
             {% endif %}
           </div>
         </div>
