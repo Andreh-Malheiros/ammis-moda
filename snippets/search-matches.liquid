@@ -1,0 +1,64 @@
+{% comment %}
+  Separa, entre os resultados da busca, os produtos que têm todas as palavras digitadas
+  (título, tipo, cores/tamanhos). Devolve "total_visível|id,id,id".
+  A busca da Shopify junta as palavras com OU; aqui "vestido preto" vira vestido E preto.
+{% endcomment %}
+{%- liquid
+  assign ignored_words = 'de,da,do,das,dos,com,para,em,e,a,o,as,os,na,no,feminina,feminino,tamanho,cor' | split: ','
+  assign words = search.terms | handleize | split: '-'
+  assign roots = ''
+  for word in words
+    unless ignored_words contains word
+      assign root = word
+      if root.size > 3
+        assign last_letter = root | slice: -1, 1
+        if last_letter == 's'
+          assign keep = root.size | minus: 1
+          assign root = root | slice: 0, keep
+          assign last_letter = root | slice: -1, 1
+        endif
+        if root.size > 4
+          if last_letter == 'a' or last_letter == 'o'
+            assign keep = root.size | minus: 1
+            assign root = root | slice: 0, keep
+          endif
+        endif
+      endif
+      assign roots = roots | append: root | append: ','
+    endunless
+  endfor
+  assign roots = roots | split: ','
+
+  assign visible_total = 0
+  assign match_ids = ''
+  paginate search.results by 250
+    for item in search.results
+      if item.object_type == 'product'
+        if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
+          continue
+        endif
+        assign visible_total = visible_total | plus: 1
+        assign text = item.title | append: ' ' | append: item.type
+        for option in item.options_with_values
+          assign option_values = option.values | join: ' '
+          assign text = text | append: ' ' | append: option_values
+        endfor
+        assign text = text | handleize | prepend: '-' | append: '-'
+        assign has_all = true
+        for root in roots
+          assign needle = root | prepend: '-'
+          unless text contains needle
+            assign has_all = false
+            break
+          endunless
+        endfor
+        if has_all and roots.size > 0
+          assign match_ids = match_ids | append: item.id | append: ','
+        endif
+      else
+        assign visible_total = visible_total | plus: 1
+      endif
+    endfor
+  endpaginate
+  echo visible_total | append: '|' | append: match_ids
+-%}
