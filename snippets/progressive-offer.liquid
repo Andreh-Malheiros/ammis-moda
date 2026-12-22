@@ -26,7 +26,14 @@
               <span>{{ tier[0] }}{% if forloop.last %}+{% endif %} peça{% if tier[0] != 1 %}s{% endif %}<b>{{ tier[1] }}% OFF</b></span>
             {% endfor %}
           </div>
-          <span>Aplicado no checkout. {{ campaign.count | replace: '-', ' ' | upcase | escape }} entra na contagem sem receber desconto.</span>
+          {% if top[1] >= 50 %}<span>Faça suas escolhas.<br>Sua seleção pode custar a metade do preço.</span>{% endif %}
+          {%- assign count_name = '' -%}
+          {%- assign count_words = campaign.count | split: '-' -%}
+          {%- for word in count_words -%}
+            {%- assign count_word = word | capitalize -%}
+            {%- assign count_name = count_name | append: ' ' | append: count_word -%}
+          {%- endfor -%}
+          <span>Desconto aplicado no checkout. {{ count_name | strip | escape }} participa da ação e conta como peça, mas não entra no desconto.</span>
           <span>Frete grátis na modalidade econômica para compras acima de {{ campaign.shipping | money }}, após descontos e conforme disponibilidade para o seu CEP.</span>
         {% else %}
           <strong>Até {{ top[1] }}% OFF</strong>

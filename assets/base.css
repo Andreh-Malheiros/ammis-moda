@@ -6960,4 +6960,4 @@ details.accordion-item summary:focus {
 
 .progressive-note--cart { margin: 0 0 12px; padding: 10px 12px; gap: 6px; }
 .progressive-note--cart .progressive-steps { margin: 2px 0; }
-.progressive-note--detail .progressive-steps span { padding: 8px 3px; }
+.progressive-note--detail .progressive-steps span { padding: 8px 3px; text-transform: uppercase; }
