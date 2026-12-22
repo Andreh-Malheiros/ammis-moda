@@ -4,7 +4,7 @@
   const nativeFetch = window.fetch.bind(window);
   const dialog = document.getElementById('ChristmasGiftDialog');
   const money = cents => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);
-  let timer, request = 0, previousEligible = null, pendingAdd = false, lastQuote = null, lastCart = null;
+  let timer, attempts = 0, request = 0, previousEligible = null, pendingAdd = false, lastQuote = null, lastCart = null;
   const storageGet = key => { try { return sessionStorage.getItem(key); } catch (_) { return null; } };
   const storageSet = (key, value) => { try { sessionStorage.setItem(key, value); } catch (_) { /* Private browsing. */ } };
   document.querySelectorAll('[data-christmas-close]').forEach(button => button.addEventListener('click', () => dialog.close()));
@@ -75,13 +75,13 @@
     const added = pendingAdd; pendingAdd = false;
     try {
       const cartResponse = await nativeFetch('/cart.js', { headers: { Accept: 'application/json' }, cache: 'no-store' });
-      if (!cartResponse.ok) return;
+      if (!cartResponse.ok) throw new Error('Cart unavailable');
       const cart = await cartResponse.json();
       const items = cart.items.map(item => ({ id: item.variant_id, quantity: item.quantity }));
       const response = await nativeFetch(`https://checkout.ammismoda.com.br/api/christmas-gift/quote?items=${encodeURIComponent(JSON.stringify(items))}`, { credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error('Quote unavailable');
       const quote = await response.json(); if (sequence !== request) return;
-      lastQuote = quote; lastCart = cart;
+      lastQuote = quote; lastCart = cart; attempts = 0;
       render(cart, quote, added); previousEligible = quote.eligible_quantity;
     } catch (_) {
       if (sequence !== request) return;
@@ -89,9 +89,22 @@
       document.querySelectorAll('[data-christmas-summary], .christmas-gift-line-price').forEach(node => node.remove());
       document.querySelectorAll('.christmas-gift-priced').forEach(node => node.classList.remove('christmas-gift-priced'));
       lastQuote = null;
+      if (++attempts < 3) { clearTimeout(timer); timer = setTimeout(refresh, 1500 * attempts); }
+      else if (previousEligible) showUnavailable();
     }
   }
-  function schedule(added = false) { pendingAdd ||= added; clearTimeout(timer); timer = setTimeout(refresh, 180); }
+  // Só aparece para quem já tinha peças da campanha no carrinho.
+  function showUnavailable() {
+    document.querySelectorAll('.cart-drawer__footer, .cart__blocks-content').forEach(parent => {
+      const note = document.createElement('div'); note.className = 'christmas-gift-summary'; note.dataset.christmasSummary = ''; note.setAttribute('role', 'status');
+      const title = document.createElement('strong'); title.textContent = 'Christmas Gift Selection';
+      const text = document.createElement('span'); text.textContent = 'Não conseguimos mostrar o desconto agora. Ele será conferido ao finalizar o pedido. ';
+      const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Tentar de novo';
+      retry.addEventListener('click', () => { note.remove(); attempts = 0; refresh(); });
+      note.append(title, text, retry); parent.prepend(note);
+    });
+  }
+  function schedule(added = false) { attempts = 0; pendingAdd ||= added; clearTimeout(timer); timer = setTimeout(refresh, 180); }
   window.fetch = function(input, options) {
     const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, location.href);
     const mutation = url.origin === location.origin && /\/cart\/(add|change|update|clear)(\.js)?$/.test(url.pathname);

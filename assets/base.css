@@ -6825,7 +6825,7 @@ input[type='radio']:checked + .custom-color-swatch {
 
 .stock-badge--out-of-stock {
   background-color: #F2F2F2;
-  color: #7A7A7A;
+  color: #5F5F5F;
 }
 
 /* Risca e diminui a opacidade de tamanhos/cores esgotados */
@@ -6991,3 +6991,20 @@ details.accordion-item summary:focus {
 }
 .shopify-section-header.color-background-2.header-on-light .header__heading-logo:not(.search__header .header__heading-logo) { display: block; }
 .shopify-section-header.color-background-2.header-on-light .header__heading-logo--overlay:not(.search__header .header__heading-logo):not(:only-child) { display: none; }
+
+/* com gaveta ou janela aberta, o botão do WhatsApp fica atrás dela e não cobre textos nem botões */
+body.overflow-hidden gty-whatsapp-chat-button {
+  position: relative;
+  z-index: 1;
+}
+
+/* esgotado só na cor escolhida: riscado, mas clicável para ver onde há estoque */
+.product-form__controls input[type="radio"].sold-out-in-color + label {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* leitor de tela: "(esgotado)" só nas opções realmente esgotadas */
+input[type="radio"]:not(.disabled):not(.sold-out-in-color):not(:disabled) + label > .visually-hidden {
+  display: none;
+}

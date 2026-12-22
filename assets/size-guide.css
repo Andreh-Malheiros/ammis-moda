@@ -21,11 +21,6 @@
   /* o sublinhado animado do botão não aparece embaixo da régua */
   clip-path: inset(-1rem 0);
 }
-/* com a janela aberta, o botão do WhatsApp fica atrás dela e não cobre o texto */
-body.overflow-hidden gty-whatsapp-chat-button {
-  position: relative;
-  z-index: 1;
-}
 .size-guide__ruler {
   flex: none;
 }

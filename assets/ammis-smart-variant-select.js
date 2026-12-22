@@ -4,16 +4,15 @@
  * Comportamento implementado:
  *
  *  1. SELEÇÃO LIVRE
- *     Opções com estoque em ao menos uma variante ficam disponíveis,
- *     independente da combinação atual. Valores sem estoque em nenhuma
- *     variante continuam riscados, como na renderização inicial do Liquid.
+ *     Todas as opções continuam clicáveis. O tamanho aparece riscado quando
+ *     está esgotado na cor escolhida; a cor, só quando não há nenhum tamanho.
  *
  *  2. BADGE CONTEXTUAL
  *     A tag de estoque atualiza dinamicamente com mensagens inteligentes:
- *       - "Em estoque"                             → combinação existe e tem estoque
- *       - "Esgotado"                               → combinação existe mas sem estoque
- *       - "Cor disponível apenas no tamanho X, Y"  → cor existe em outro(s) tamanho(s)
- *       - "Disponível neste tamanho em: X, Y"      → tamanho existe com outra(s) cor(es)
+ *       - "Em estoque"
+ *       - "Esgotado"                               → sem estoque em nenhuma combinação
+ *       - "Tamanho 44 esgotado em OFF WHITE."      → seguido de onde há estoque:
+ *         "Disponível em MADEIRA." ou "Tamanhos disponíveis: 34, 36."
  *
  *  Arquitetura respeitada:
  *    - Sem modificação de arquivos existentes além dos instruídos
@@ -45,8 +44,9 @@
   const MSG = {
     inStock:        'Em estoque',
     outOfStock:     'Esgotado',
-    colorInSizes:   (sizes)  => `Cor disponível apenas no tamanho ${sizes}`,
-    sizeInColors:   (colors) => `Disponível neste tamanho em: ${colors}`,
+    sizeSoldOut:    (size, color) => `Tamanho ${size} esgotado${color ? ` em ${color}` : ''}.`,
+    inColors:       (colors) => ` Disponível em ${colors}.`,
+    inSizes:        (sizes)  => ` Tamanhos disponíveis: ${sizes}.`,
   };
 
   /* ---------------------------------------------------------------------- */
@@ -121,26 +121,27 @@
 
   /**
    * Executa APÓS o updateVariantStatuses nativo (que usa lógica de estoque).
-   * Corrige: risca apenas valores sem estoque em nenhuma variante.
+   * Risca os tamanhos esgotados na cor escolhida e as cores sem nenhum estoque.
    */
   function fixDisabledStates(container) {
     const variants = getVariants(container);
     if (!variants.length) return;
 
-    getOptionGroups(container).forEach(({ wrapper, index }) => {
+    const groups = getOptionGroups(container);
+    const colorGroup = groups.find(({ name }) => /\b(cor|color)\b/.test(name));
+    const selectedColor = colorGroup?.wrapper.querySelector('input[type="radio"]:checked')?.value;
+
+    groups.forEach((group) => {
+      const { wrapper, index } = group;
       const pos = index + 1;
+      const matchesColor = (v) =>
+        !selectedColor || group === colorGroup || v[`option${colorGroup.index + 1}`] === selectedColor;
 
       wrapper.querySelectorAll('input[type="radio"]').forEach((input) => {
         const val = input.getAttribute('value');
-        const hasStockInAnyVariant = variants.some(
-          (v) => v.available && v[`option${pos}`] === val
-        );
-
-        if (hasStockInAnyVariant) {
-          input.classList.remove('disabled');
-        } else {
-          input.classList.add('disabled');
-        }
+        const inStock = variants.filter((v) => v.available && v[`option${pos}`] === val);
+        input.classList.toggle('disabled', !inStock.length);
+        input.classList.toggle('sold-out-in-color', inStock.length > 0 && !inStock.some(matchesColor));
       });
     });
   }
@@ -190,20 +191,21 @@
           sizeIndex
         );
 
-        if (sizesWithColor.length > 0) {
-          // A cor existe, mas não neste tamanho
-          text = MSG.colorInSizes(sizesWithColor.join(', '));
-        } else {
-          // A cor não tem estoque em nenhum tamanho — mostrar cores disponíveis neste tamanho
-          const colorsInSize = getAvailableValuesInDisplayOrder(
-            colorGroup,
-            variants.filter((variant) => variant[`option${sizePosition}`] === sizeVal),
-            colorIndex
-          );
+        // Cores que têm ESTE tamanho disponível (com estoque)
+        const colorsInSize = getAvailableValuesInDisplayOrder(
+          colorGroup,
+          variants.filter((variant) => variant[`option${sizePosition}`] === sizeVal),
+          colorIndex
+        );
+        const hasManyColors = colorGroup.wrapper.querySelectorAll('input[type="radio"]').length > 1;
 
-          text = colorsInSize.length > 0
-            ? MSG.sizeInColors(colorsInSize.join(', '))
-            : MSG.outOfStock;
+        if (!sizesWithColor.length && !colorsInSize.length) {
+          text = MSG.outOfStock;
+        } else {
+          text = MSG.sizeSoldOut(sizeVal, hasManyColors ? colorVal : '');
+          text += colorsInSize.length
+            ? MSG.inColors(colorsInSize.join(', '))
+            : MSG.inSizes(sizesWithColor.join(', '));
         }
 
       } else {
@@ -221,6 +223,9 @@
   /* ---------------------------------------------------------------------- */
 
   function init() {
+    document.querySelectorAll(VARIANT_CONTAINER).forEach((container) => {
+      if (container.querySelector('[type="application/json"]')) fixDisabledStates(container);
+    });
     /**
      * Listener em nível de documento, fase de bubbling.
      * Isso garante que o onVariantChange nativo (registrado no constructor

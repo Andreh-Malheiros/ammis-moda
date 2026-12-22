@@ -702,6 +702,7 @@
                   <span
                     class="stock-badge {%- if product.selected_or_first_available_variant.available %} stock-badge--in-stock{%- else %} stock-badge--out-of-stock{%- endif %}"
                     data-stock-badge="{{ section.id }}"
+                    role="status"
                   >
                     {%- if product.selected_or_first_available_variant.available -%}
                       Em estoque

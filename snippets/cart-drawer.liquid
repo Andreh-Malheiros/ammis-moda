@@ -144,20 +144,9 @@
       {% endif %} {% endcomment %}
 
       {%- if cart == empty -%}
-        <div class="drawer__inner-empty">
-          <div class="top">
-            <div class="cart__empty-wrapper">
-              <p class="cart__empty-text h3">{{ 'general.cart.empty_cart' | t }}</p>
-              <p class="cart__empty-dec secondary_text">{{ settings.empty_cart_dec }}</p>
-            </div>
-            <a
-              href="{{ empty_cart_button_url }}"
-              class="button button--{{ settings.cart_button_style }} focus-inset"
-            >
-              <span> {{ 'general.cart.button_label' | t }} </span>
-            </a>
-          </div>
-        </div>
+        {%- assign show_suggestions = true -%}
+        {%- if is_b2b_cart -%}{%- assign show_suggestions = false -%}{%- endif -%}
+        {% render 'cart-drawer-empty', button_url: empty_cart_button_url, show_suggestions: show_suggestions %}
       {%- endif -%}
 
       <cart-drawer-items
@@ -450,6 +439,13 @@
                             </button>
                           </cart-remove-button>
                         </div>
+                        <p
+                          class="cart-item__error"
+                          id="CartDrawer-LineItemError-{{ item.index | plus: 1 }}"
+                          role="alert"
+                        >
+                          <span class="cart-item__error-text"></span>
+                        </p>
                       </div>
                     </div>
                   </div>

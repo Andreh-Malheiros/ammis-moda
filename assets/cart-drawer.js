@@ -170,6 +170,9 @@ class CartDrawer extends HTMLElement {
 customElements.define("cart-drawer", CartDrawer);
 
 class CartDrawerItems extends CartItems {
+	// a gaveta é atualizada por renderContents; não precisa buscar a página do carrinho
+	onCartUpdate() {}
+
 	getSectionsToRender() {
 		return [
 			{
@@ -187,25 +190,3 @@ class CartDrawerItems extends CartItems {
 }
 
 customElements.define("cart-drawer-items", CartDrawerItems);
-
-if (!customElements.get("cart-note")) {
-	customElements.define(
-		"cart-note",
-		class CartNote extends HTMLElement {
-			constructor() {
-				super();
-
-				this.addEventListener(
-					"input",
-					debounce((event) => {
-						const body = JSON.stringify({ note: event.target.value });
-						fetch(`${routes.cart_update_url}`, {
-							...fetchConfig(),
-							...{ body },
-						});
-					}, ON_CHANGE_DEBOUNCE_TIMER)
-				);
-			}
-		}
-	);
-}

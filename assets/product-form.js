@@ -77,6 +77,7 @@ const isB2BEnvironment = window.location.pathname.includes('atacado') || documen
             return;
           }
 
+          this.cart.classList.remove('is-empty');
           if (!this.error) publish(PUB_SUB_EVENTS.cartUpdate, {source: 'product-form', productVariantId: formData.get('id')});
           this.error = false;
           const quickAddModal = this.closest('quick-add-modal');
@@ -91,10 +92,10 @@ const isB2BEnvironment = window.location.pathname.includes('atacado') || documen
         })
         .catch((e) => {
           console.error(e);
+          this.handleErrorMessage('Não foi possível adicionar ao carrinho. Tente novamente.');
         })
         .finally(() => {
           this.submitButton.classList.remove('loading');
-          if (this.cart && this.cart.classList.contains('is-empty')) this.cart.classList.remove('is-empty');
           if (!this.error) this.submitButton.removeAttribute('aria-disabled');
           this.querySelector('.loading-overlay__spinner').classList.add('hidden');
         });

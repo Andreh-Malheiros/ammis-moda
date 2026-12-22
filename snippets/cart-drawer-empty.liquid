@@ -1,0 +1,65 @@
+{% comment %}
+  Gaveta do carrinho vazia: mensagem, atalhos de categoria e peças disponíveis.
+
+  Accepts:
+  - button_url: {String} destino do botão principal
+  - show_suggestions: {Boolean} false no atacado, que não mostra peças do varejo
+{% endcomment %}
+<div class="drawer__inner-empty">
+  <div class="cart__empty-wrapper">
+    <p class="cart__empty-text h3">{{ 'general.cart.empty_cart' | t }}</p>
+    {%- if settings.empty_cart_dec != blank -%}
+      <p class="cart__empty-dec secondary_text">{{ settings.empty_cart_dec }}</p>
+    {%- endif -%}
+    <a href="{{ button_url }}" class="button button--{{ settings.cart_button_style }} focus-inset">
+      <span>{{ 'general.cart.button_label' | t }}</span>
+    </a>
+  </div>
+
+  {%- if show_suggestions -%}
+    {%- liquid
+      assign category_handles = 'vestido,blusa,camisa,saia,calca,short,blazer,casaco' | split: ','
+      assign highlight = collections['soleil']
+      assign shown = 0
+    -%}
+    <nav class="cart-empty__categories" aria-label="Categorias">
+      {%- for handle in category_handles -%}
+        {%- assign category = collections[handle] -%}
+        {%- if category.products_count > 0 -%}
+          <a class="focus-inset" href="{{ category.url }}">{{ category.title }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+
+    {%- if highlight.products_count > 0 -%}
+      <div class="cart-empty__highlight">
+        <div class="cart-empty__heading">
+          <p>Novidades</p>
+          <a class="focus-inset" href="{{ highlight.url }}">Ver tudo</a>
+        </div>
+        <ul class="cart-empty__products list-unstyled" role="list">
+          {%- for item in highlight.products limit: 16 -%}
+            {%- if item.available == false or item.tags contains 'atacado' or item.featured_image == null -%}
+              {%- continue -%}
+            {%- endif -%}
+            <li>
+              <a class="focus-inset" href="{{ item.url }}">
+                <img
+                  src="{{ item.featured_image | image_url: width: 360 }}"
+                  alt=""
+                  width="360"
+                  height="{{ 360 | divided_by: item.featured_image.aspect_ratio | round }}"
+                  loading="lazy"
+                >
+                <span class="cart-empty__name">{{ item.title }}</span>
+                <span>{{ item.price | money }}</span>
+              </a>
+            </li>
+            {%- assign shown = shown | plus: 1 -%}
+            {%- if shown == 4 -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>

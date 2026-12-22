@@ -146,23 +146,21 @@ class CartItems extends HTMLElement {
 			button.classList.add("disabled")
 		);
 
-		if (
-			document.querySelectorAll(
-				'.card--product card__add-to-cart button[name="add"]'
-			)
-		) {
-			document
-				.querySelectorAll(
-					'.card--product .card__add-to-cart button[name="add"]'
-				)
-				.forEach((button) => {
-					button.setAttribute("aria-disabled", false);
-					if (button.querySelector("span")) {
-						button.querySelector("span").classList.remove("hidden");
-						button.querySelector(".sold-out-message").classList.add("hidden");
-					}
-				});
-		}
+		document
+			.querySelectorAll('.card--product .card__add-to-cart button[name="add"]')
+			.forEach((button) => {
+				button.setAttribute("aria-disabled", false);
+				button.querySelector("span")?.classList.remove("hidden");
+				button.querySelector(".sold-out-message")?.classList.add("hidden");
+			});
+
+		const generalErrors =
+			document.getElementById("cart-errors") ||
+			document.getElementById("CartDrawer-CartErrors");
+		if (generalErrors) generalErrors.textContent = "";
+		this.querySelectorAll(".cart-item__error-text").forEach((text) => {
+			text.textContent = "";
+		});
 
 		if (document.querySelector(".cart-shipping")) {
 			let progressPrev = getComputedStyle(
@@ -176,51 +174,29 @@ class CartItems extends HTMLElement {
 
 		const isB2BEnvironment = window.location.pathname.includes('atacado') || document.body.classList.contains('template-product-b2b-readonly');
 		
+		const sectionsUrl = isB2BEnvironment ? "/pages/atacado" : window.location.pathname;
 		const body = JSON.stringify({
 			line,
 			quantity,
 			sections: this.getSectionsToRender().map((section) => section.section),
-			sections_url: isB2BEnvironment ? '/pages/atacado' : window.location.pathname,
+			sections_url: sectionsUrl,
 		});
+		const getQuantityElement = () =>
+			document.getElementById(`Quantity-${line}`) ||
+			document.getElementById(`Drawer-quantity-${line}`);
 		fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
 			.then((response) => {
 				return response.text();
 			})
 			.then((state) => {
 				const parsedState = JSON.parse(state);
-				const quantityElement =
-					document.getElementById(`Quantity-${line}`) ||
-					document.getElementById(`Drawer-quantity-${line}`);
+				const quantityElement = getQuantityElement();
 				const items = document.querySelectorAll(".cart-item");
-				if (parsedState.errors) {
-					quantityElement.value = quantityElement.getAttribute("value");
-					this.updateLiveRegions(line, parsedState.errors);
-					return;
-				}
+				if (parsedState.errors)
+					return this.syncAfterError(line, sectionsUrl, parsedState.errors);
 
-				this.classList.toggle("is-empty", parsedState.item_count === 0);
 				const cartDrawerWrapper = document.querySelector("cart-drawer");
-				const cartFooter = document.getElementById("main-cart-footer");
-
-				if (cartFooter)
-					cartFooter.classList.toggle("is-empty", parsedState.item_count === 0);
-				if (cartDrawerWrapper)
-					cartDrawerWrapper.classList.toggle(
-						"is-empty",
-						parsedState.item_count === 0
-					);
-
-				this.getSectionsToRender().forEach((section) => {
-					const elementToReplace =
-						document
-							.getElementById(section.id)
-							.querySelector(section.selector) ||
-						document.getElementById(section.id);
-					elementToReplace.innerHTML = this.getSectionInnerHTML(
-						parsedState.sections[section.section],
-						section.selector
-					);
-				});
+				this.renderSections(parsedState.sections, parsedState.item_count);
 				const updatedValue = parsedState.items[line - 1]
 					? parsedState.items[line - 1].quantity
 					: undefined;
@@ -267,9 +243,9 @@ class CartItems extends HTMLElement {
 				this.querySelectorAll(".loading-overlay").forEach((overlay) =>
 					overlay.classList.add("hidden")
 				);
-				this.querySelectorAll(".quantity__button").forEach((button) =>
-					button.classList.remove("disabled")
-				);
+				const quantityElement = getQuantityElement();
+				if (quantityElement)
+					quantityElement.value = quantityElement.getAttribute("value");
 				const errors =
 					document.getElementById("cart-errors") ||
 					document.getElementById("CartDrawer-CartErrors");
@@ -284,6 +260,49 @@ class CartItems extends HTMLElement {
 				}
 				this.disableLoading(line);
 			});
+	}
+
+	renderSections(sections, itemCount) {
+		const isEmpty = itemCount === 0;
+		this.classList.toggle("is-empty", isEmpty);
+		document
+			.getElementById("main-cart-footer")
+			?.classList.toggle("is-empty", isEmpty);
+		document.querySelector("cart-drawer")?.classList.toggle("is-empty", isEmpty);
+
+		this.getSectionsToRender().forEach((section) => {
+			const container = document.getElementById(section.id);
+			const elementToReplace =
+				container.querySelector(section.selector) || container;
+			elementToReplace.innerHTML = this.getSectionInnerHTML(
+				sections[section.section],
+				section.selector
+			);
+		});
+	}
+
+	// No limite de estoque a Shopify devolve erro, mas já deixa o carrinho na
+	// quantidade máxima. Relê o carrinho para a tela mostrar o que vale de fato.
+	async syncAfterError(line, sectionsUrl, fallbackMessage) {
+		const ids = this.getSectionsToRender().map((section) => section.section);
+		const [cart, sections] = await Promise.all(
+			[`${routes.cart_url}.js`, `${sectionsUrl}?sections=${ids.join(",")}`].map(
+				(url) =>
+					fetch(url, { cache: "no-store" }).then((response) => {
+						if (!response.ok) throw new Error(response.status);
+						return response.json();
+					})
+			)
+		);
+		this.renderSections(sections, cart.item_count);
+		const quantity = cart.items[line - 1]?.quantity;
+		this.updateLiveRegions(
+			line,
+			quantity
+				? window.cartStrings.quantityError.replace("[quantity]", quantity)
+				: fallbackMessage
+		);
+		publish(PUB_SUB_EVENTS.cartUpdate, { source: "cart-items" });
 	}
 
 	updateLiveRegions(line, message) {
