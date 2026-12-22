@@ -1,0 +1,97 @@
+{%- comment -%}
+  Bloco "popup" da página do produto. Usado em sections/main-product.liquid.
+  Recebe: block
+{%- endcomment -%}
+<div class="product-popup">
+  <modal-opener
+    class="no-js-hidden"
+    data-modal="#PopupModal-{{ block.id }}"
+    {{ block.shopify_attributes }}
+  >
+    <button
+      id="ProductPopup-{{ block.id }}"
+      class="button button--simple focus-inset"
+      type="button"
+      aria-haspopup="dialog"
+    >
+      <span>{{ block.settings.label }}</span>
+    </button>
+  </modal-opener>
+  <div class="product-popup-modal__content-info no-js">
+    <div class="product-popup-modal__text">
+      {{ block.settings.text }}
+    </div>
+    <h3 class="product-popup-modal__title">
+      {{ block.settings.heading }}
+    </h3>
+  </div>
+  <modal-dialog
+    id="PopupModal-{{ block.id }}"
+    class="main-product-popup product-popup-modal"
+    {{ block.shopify_attributes }}
+  >
+    <div
+      role="dialog"
+      aria-label="{{ block.settings.label }}"
+      aria-modal="true"
+      class="product-popup-modal__content"
+      tabindex="-1"
+    >
+      <div class="product-popup-modal__top">
+        <h3 class="product-popup-modal__title">
+          {{ block.settings.label }}
+        </h3>
+        <button
+          id="ModalClose-{{ block.id }}"
+          type="button"
+          class="product-popup-modal__close modal-close-button focus-inset"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          {% render 'icon-close' %}
+        </button>
+      </div>
+      <div class="product-popup-modal__content-info">
+        {% if block.settings.text != blank %}
+          <div class="product-popup-modal__text">
+            {{ block.settings.text }}
+          </div>
+        {% endif %}
+        {% if block.settings.text_2 != blank %}
+          <div class="product-popup-modal__text product-popup-modal__text_2">
+            {{ block.settings.text_2 }}
+          </div>
+        {% endif %}
+        {% if block.settings.heading != blank %}
+          <h3 class="product-popup-modal__title">
+            {{ block.settings.heading }}
+          </h3>
+        {% endif %}
+        {% if block.settings.img_text != blank %}
+          <div class="product-popup-modal__text_3">
+            {{ block.settings.img_text }}
+          </div>
+        {% endif %}
+        <div>
+          {%- if block.settings.pupup_img != blank -%}
+            {{
+              block.settings.pupup_img
+              | image_url: width: 1200
+              | image_tag: loading: 'lazy', class: 'header__heading-logo', widths: '553, 895, 1200'
+            }}
+          {%- endif -%}
+          {%- if block.settings.pupup_img_2 != blank -%}
+            {{
+              block.settings.pupup_img_2
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                class: 'header__heading-logo header__heading-logo--overlay',
+                widths: '553, 895, 1200'
+            }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </modal-dialog>
+</div>
+

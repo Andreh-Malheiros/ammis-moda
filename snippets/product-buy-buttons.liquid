@@ -1,0 +1,272 @@
+{%- comment -%}
+  Quantidade, "Adicionar ao carrinho", "Comprar agora" e "Me avise" da página do produto. Usado em sections/main-product.liquid.
+  Recebe: block, product_form_id
+{%- endcomment -%}
+<div {{ block.shopify_attributes }} class="product__buy_buttons">
+  {%- liquid
+    assign gift_card_recipient_feature_active = false
+    if block.settings.show_gift_card_recipient and product.gift_card?
+      assign gift_card_recipient_feature_active = true
+    endif
+
+    assign show_dynamic_checkout = false
+    if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+      assign show_dynamic_checkout = true
+    endif
+  -%}
+
+  {% if block.settings.notification_modal %}
+    <div
+      class="notify-button"
+      id="notify-button-{{ section.id }}"
+      {% if product.selected_or_first_available_variant.available == false %}
+        disabled
+      {% endif %}
+    >
+      <modal-opener
+        class="no-js-hidden"
+        data-modal="#PopupModal-{{ block.id }}"
+        {{ block.shopify_attributes }}
+      >
+        <button
+          class="notify-open-button button button--tertiary"
+          id="ProductPopup-{{ block.id }}"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="Abrir janela"
+        >
+          <span>{{ block.settings.modal_button_label }}</span>
+        </button>
+      </modal-opener>
+      <modal-dialog
+        id="PopupModal-{{ block.id }}"
+        class="product-popup-modal notify_modal_container"
+        {{ block.shopify_attributes }}
+      >
+        <div
+          role="dialog"
+          aria-label="{{ block.settings.size_guide_text }}"
+          aria-modal="true"
+          class="product-popup-modal__content"
+          tabindex="-1"
+        >
+          <div class="product-popup-modal__top">
+            <h3 class="product-popup-modal__title">
+              {{ block.settings.heading }}
+            </h3>
+            <button
+              id="ModalClose-{{ block.id }}"
+              type="button"
+              class="product-popup-modal__close modal-close-button focus-inset"
+              aria-label="{{ 'accessibility.close' | t }}"
+            >
+              {% render 'icon-close' %}
+            </button>
+          </div>
+          <div class="product-popup-modal__content-info">
+            <div class="product-popup-modal__text">
+              {%- if block.settings.description != blank -%}
+                <p>
+                  {{ block.settings.description }}
+                </p>
+              {%- endif -%}
+
+              {%- if block.settings.button_label != blank -%}
+                <a
+                  {% if block.settings.button_link.url != blank %}
+                    href="{{ block.settings.button_link.url }}"
+                  {% endif %}
+                  class="button button--tertiary focus-inset"
+                  {% if block.settings.button_link.url == blank %}
+                    aria-disabled="true"
+                  {% endif %}
+                >
+                  <span>
+                    {{- block.settings.button_label | escape -}}
+                  </span>
+                </a>
+              {%- endif -%}
+            </div>
+            <div class="product-popup-modal__second_text">
+              {%- if block.settings.description_2 != blank -%}
+                <p>
+                  {{ block.settings.description_2 }}
+                </p>
+              {%- endif -%}
+              {%- if block.settings.button_label_2 != blank -%}
+                <a
+                  {% if block.settings.button_link_2.url != blank %}
+                    href="{{ block.settings.button_link_2.url }}"
+                  {% endif %}
+                  class="button button--tertiary focus-inset"
+                  {% if block.settings.button_link_2.url == blank %}
+                    aria-disabled="true"
+                  {% endif %}
+                >
+                  <span>
+                    {{- block.settings.button_label_2 | escape -}}
+                  </span>
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </modal-dialog>
+    </div>
+  {% endif %}
+
+
+  <product-form class="product-form" data-hide-errors="{{ gift_card_recipient_feature_active }}">
+    <div class="product-form__error-message-wrapper" role="alert" hidden>
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        role="presentation"
+        class="icon icon-error"
+        viewBox="0 0 13 13"
+      >
+        <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+        <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+        <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+        <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7"/>
+      </svg>
+      <span class="product-form__error-message"></span>
+    </div>
+    {%- form 'product',
+      product,
+      id: product_form_id,
+      class: 'form',
+      novalidate: 'novalidate',
+      data-type: 'add-to-cart-form'
+    -%}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+        {% if product.selected_or_first_available_variant.available == false %}
+          disabled
+        {% endif %}
+      >
+
+      {%- if gift_card_recipient_feature_active -%}
+        {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+      {%- endif -%}
+
+      <div class="product-form__buttons">
+        <div class="product-form__buttons-row">
+          {% if block.settings.show_quantity %}
+            <div
+              class="product-form__input product-form__quantity no-js-hidden"
+              {{ block.shopify_attributes }}
+            >
+              {%- assign cart_qty = cart
+                | item_count_for_variant: product.selected_or_first_available_variant.id
+              -%}
+              <quantity-input class="quantity">
+                <button class="quantity__button no-js-hidden focus-inset" name="minus" type="button">
+                  <span class="visually-hidden">
+                    {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+                  </span>
+                  {% render 'icon-minus' %}
+                </button>
+                <input
+                  class="quantity__input focus-inset"
+                  type="number"
+                  name="quantity"
+                  id="Quantity-{{ section.id }}"
+                  data-cart-quantity="{{ cart_qty }}"
+                  data-min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                  min="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                  {% if product.selected_or_first_available_variant.quantity_rule.max != null %}
+                    data-max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                    max="{{ product.selected_or_first_available_variant.quantity_rule.max }}"
+                  {% endif %}
+                  step="{{ product.selected_or_first_available_variant.quantity_rule.increment }}"
+                  value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
+                  form="{{ product_form_id }}"
+                >
+                <label class="visually-hidden" for="Quantity-{{ section.id }}">
+                  {{ 'products.product.quantity.label' | t }}
+                </label>
+                <button class="quantity__button no-js-hidden focus-inset" name="plus" type="button">
+                  <span class="visually-hidden">
+                    {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+                  </span>
+                  {% render 'icon-plus' %}
+                </button>
+              </quantity-input>
+              <div class="quantity__rules caption">
+                {%- if product.selected_or_first_available_variant.quantity_rule.increment > 1 -%}
+                  <span class="divider">
+                    {{-
+                      'products.product.quantity.multiples_of'
+                      | t:
+                        quantity: product.selected_or_first_available_variant.quantity_rule.increment
+                    -}}
+                  </span>
+                {%- endif -%}
+                {%- if product.selected_or_first_available_variant.quantity_rule.min > 1 -%}
+                  <span class="divider">
+                    {{-
+                      'products.product.quantity.minimum_of'
+                      | t: quantity: product.selected_or_first_available_variant.quantity_rule.min
+                    -}}
+                  </span>
+                {%- endif -%}
+                {%- if product.selected_or_first_available_variant.quantity_rule.max != null -%}
+                  <span class="divider">
+                    {{-
+                      'products.product.quantity.maximum_of'
+                      | t: quantity: product.selected_or_first_available_variant.quantity_rule.max
+                    -}}
+                  </span>
+                {%- endif -%}
+              </div>
+            </div>
+          {% endif %}
+
+          <button
+            type="submit"
+            name="add"
+            class="product-form__submit button button--tertiary focus-inset"
+            {% if product.selected_or_first_available_variant.available == false %}
+              disabled
+            {% endif %}
+          >
+            {%- if product.selected_or_first_available_variant.available -%}
+              <span>
+                {{ 'products.product.add_to_cart' | t }}
+              </span>
+              <div class="loading-overlay__spinner hidden">
+                {%- render 'icon-loading' -%}
+              </div>
+            {%- else -%}
+              <span>
+                {{ 'products.product.sold_out' | t }}
+              </span>
+            {%- endif -%}
+          </button>
+        </div>
+
+        {%- if show_dynamic_checkout -%}
+          <div class="product-form__checkout no-js-hidden">
+            <button
+              type="button"
+              class="ammis-buy-now-button shopify-payment-button__button shopify-payment-button__button--unbranded button focus-inset"
+              data-buy-now
+              {% if product.selected_or_first_available_variant.available == false %}
+                disabled
+              {% endif %}
+            >
+              <span>Comprar agora</span>
+              <div class="loading-overlay__spinner hidden">
+                {%- render 'icon-loading' -%}
+              </div>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endform -%}
+  </product-form>
+</div>
+

@@ -1,0 +1,89 @@
+{%- comment -%}
+  Bloco "compartilhar" da página do produto. Usado em sections/main-product.liquid.
+  Recebe: block
+{%- endcomment -%}
+{%- if block.settings.show_share_facebook
+  or block.settings.show_share_twitter
+  or block.settings.show_share_pinterest
+  or block.settings.show_share_copy
+-%}
+  {% assign show_social_icons = block.settings.show_social_icons %}
+  <div class="share-buttons" aria-label="list">
+    <div class="share-buttons__label">
+      <span class="share-buttons__label-name subtitle">{{ 'general.share.share' | t }}</span>
+    </div>
+
+    <ul class="share-buttons__list list-unstyled">
+      {%- if block.settings.show_share_facebook -%}
+        <li class="share-buttons__item button">
+          <a
+            href="https://www.facebook.com/sharer.php?u={{ shop.url | append: product.url }}"
+            class="share-buttons__button facebook-btn focus-inset"
+            target="_blank"
+          >
+            {% if show_social_icons %}
+              {% render 'icon-facebook' %}
+            {% endif %}
+            <span class="share-button__name link-hover-line">
+              {{- 'general.share.links.facebook' | t -}}
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if block.settings.show_share_twitter -%}
+        <li class="share-buttons__item button">
+          <a
+            href="https://twitter.com/share?url={{ shop.url | append: product.url }}&text={{ product.title | escape }}"
+            class="share-buttons__button twitter-btn focus-inset"
+            target="_blank"
+          >
+            {% if show_social_icons %}
+              {% render 'icon-twitter' %}
+            {% endif %}
+            <span class="share-button__name link-hover-line">
+              {{- 'general.share.links.twitter' | t -}}
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if block.settings.show_share_pinterest -%}
+        <li class="share-buttons__item button">
+          <a
+            href="https://pinterest.com/pin/create/bookmarklet/?media={{ product.featured_media | image_url: width: 1100, height: 1100 }}&url={{ shop.url | append: product.url }}&description={{ product.title | escape }}"
+            class="share-buttons__button pinterest-btn"
+            target="_blank"
+          >
+            {% if show_social_icons %}
+              {% render 'icon-pinterest' %}
+            {% endif %}
+            <span class="share-button__name link-hover-line">
+              {{- 'general.share.links.pinterest' | t -}}
+            </span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- if block.settings.show_share_copy -%}
+        <li class="share-buttons__item  copy-wrapper">
+          <a
+            href="{{ shop.url | append: product.url }}"
+            class="share-buttons__button copy-btn focus-inset"
+          >
+            {% if show_social_icons %}
+              {% render 'icon-share' %}
+            {% endif %}
+            <span class="share-button__name link-hover-line">
+              {{- 'general.share.links.copy' | t -}}
+            </span>
+          </a>
+          <div id="tooltip" class="tooltip secondary_text">
+            {{ 'general.share.success_message' | t }}
+          </div>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+{%- endif -%}
+
