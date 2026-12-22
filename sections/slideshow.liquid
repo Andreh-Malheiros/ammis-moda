@@ -1,15 +1,16 @@
 {%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}
 {%- assign progressive = shop.metafields.ammis.progressive.value -%}
-{% if progressive_status == 'active' and progressive.banner and request.page_type == 'index' and section.id contains 'slideshow_97kWbf' %}
-  <a href="{{ routes.collections_url }}/{{ progressive.discount | escape }}" style="display:block">
-    <picture>
-      <source media="(max-width: 749px)" srcset="{{ progressive.mobile | escape }}">
-      <img src="{{ progressive.desktop | escape }}" style="display:block;width:100%;height:auto" width="2560" height="1440"
-        alt="{{ progressive.name | escape }} - Desconto progressivo" fetchpriority="high">
-    </picture>
-  </a>
-  {% if section.settings.header_overlay %}{% render 'section-overlay' %}{% endif %}
-{% else %}
+{%- assign show_progressive_slide = false -%}
+{%- if progressive_status == 'active' and progressive.banner and request.page_type == 'index' and section.id contains 'slideshow_97kWbf' -%}
+  {%- assign show_progressive_slide = true -%}
+{%- endif -%}
+{%- assign has_slide_tabs = false -%}
+{%- for block in section.blocks -%}
+  {%- if block.settings.tab_subheading != blank or block.settings.tab_heading != blank -%}
+    {%- assign has_slide_tabs = true -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
 <script
   src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"
@@ -21,6 +22,7 @@
 
 <style>
       {% render 'section-margin' %}
+      .section-{{ section.id }} .progressive-slide-link { position: absolute; inset: 0; display: block; }
       .section-{{ section.id }} .slideshow__image, .section-{{ section.id }} .slideshow__overlay {
           transition-duration: {{ section.settings.slideshow_speed | plus: section.settings.slideshow_delay }}s !important;
       }
@@ -244,6 +246,11 @@
           </div>
         {% endif %}
       {% endfor %}
+      {% if show_progressive_slide and has_slide_tabs %}
+        <div class="slideshow__tab swiper-slide" data-anchor="{{ section.blocks.size | plus: 1 }}">
+          <p class="{{ section.settings.tabs_size }}">{{ progressive.name | escape }}</p>
+        </div>
+      {% endif %}
     </div>
   </div>
 
@@ -505,6 +512,27 @@
           </div>
         </div>
       {% endfor %}
+      {% if show_progressive_slide %}
+        <div class="slideshow__content swiper-slide" data-tab="{{ section.blocks.size | plus: 1 }}">
+          <div class="slideshow__image-wrapper">
+            <a href="{{ routes.collections_url }}/{{ progressive.discount | escape }}" class="progressive-slide-link">
+              <picture>
+                <source media="(max-width: 749px)" srcset="{{ progressive.mobile | escape }}">
+                <img class="slideshow__image" src="{{ progressive.desktop | escape }}"
+                  width="2560" height="1440" loading="lazy"
+                  alt="{{ progressive.name | escape }} - Desconto progressivo">
+              </picture>
+            </a>
+          </div>
+          {% if has_slide_tabs %}
+            <div class="slideshow__mob-tab-wrapper">
+              <div class="slideshow__tab swiper-slide slideshow__tab--mob" data-anchor="{{ section.blocks.size | plus: 1 }}">
+                <p class="{{ section.settings.tabs_size }}">{{ progressive.name | escape }}</p>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
     </div>
     <div class="swiper-pagination slideshow__pagination"></div>
   </div>
@@ -514,7 +542,6 @@
   {% render 'section-overlay' %}
 {% endif -%}
 
-{% endif %}
 {% schema %}
 {
   "name": "t:sections.slideshow.name",
