@@ -452,6 +452,7 @@
     {% if template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' %}
       {% section 'header-atacado' %}
     {% else %}
+      {% render 'progressive-offer', position: 'announcement' %}
       {% sections 'header-group' %}
     {% endif %}
     {% sections 'overlay-group' %}

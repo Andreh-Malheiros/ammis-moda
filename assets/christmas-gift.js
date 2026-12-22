@@ -13,6 +13,10 @@
   function render(cart, quote, added) {
     document.querySelectorAll('[data-christmas-summary], .christmas-gift-line-price').forEach(node => node.remove());
     document.querySelectorAll('.christmas-gift-priced').forEach(node => node.classList.remove('christmas-gift-priced'));
+    if (document.querySelector('[data-progressive]')) {
+      dialog?.close();
+      return;
+    }
     if (!quote.enabled || !quote.unpaired_quantity) dialog?.close();
     const active = quote.enabled && quote.eligible_quantity > 0;
     const savings = active ? quote.discount_cents : 0;

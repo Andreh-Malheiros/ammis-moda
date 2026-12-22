@@ -1,0 +1,33 @@
+{%- capture status -%}{% render 'progressive-active' %}{%- endcapture -%}
+{%- if status == 'active' -%}
+  {%- assign campaign = shop.metafields.ammis.progressive.value -%}
+  {%- capture tiers -%}
+    {%- for tier in campaign.tiers -%}
+      {{ tier[0] }}{% if forloop.last %}+{% endif %} peça{% if tier[0] != 1 %}s{% endif %} · {{ tier[1] }}% OFF{% unless forloop.last %} &nbsp; / &nbsp; {% endunless %}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {% if position == 'announcement' %}
+    <a style="display:block;padding:10px 8px;background:#322b28;color:#fff;text-align:center;font-size:12px;letter-spacing:.04em;text-decoration:none" href="{{ routes.collections_url }}/{{ campaign.discount | escape }}">
+      {{ campaign.discount | upcase | escape }} &nbsp; {{ tiers }} &nbsp; · &nbsp; No checkout
+    </a>
+  {% else %}
+    {%- assign variant = item_product.selected_or_first_available_variant -%}
+    {%- capture role -%}{% render 'progressive-role', item_product: item_product, variant: variant, campaign: campaign %}{%- endcapture -%}
+    {% if role != blank %}
+      <div style="margin:8px 0;font-size:12px;line-height:1.55;color:#754438">
+        {% if role == 'count' %}
+          Conta para a faixa de desconto · preço integral
+        {% elsif detail %}
+          <strong>DESCONTO PROGRESSIVO</strong><br>{{ tiers }}<br>
+          Aplicado no checkout. {{ campaign.count | replace: '-', ' ' | upcase | escape }} participa da contagem a preço cheio.
+          PAC grátis acima de {{ campaign.shipping | money }} após descontos, onde disponível.
+        {% else %}
+          {% assign top = campaign.tiers | last %}
+          {% assign saving = variant.price | times: top[1] | divided_by: 100.0 | round %}
+          <strong>ATÉ {{ top[1] }}% OFF</strong><br>
+          {% unless item_product.price_varies %}{{ variant.price | minus: saving | money }} {% endunless %}com {{ top[0] }}+ peças no checkout
+        {% endif %}
+      </div>
+    {% endif %}
+  {% endif %}
+{%- endif -%}

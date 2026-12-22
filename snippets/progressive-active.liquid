@@ -1,0 +1,9 @@
+{%- assign campaign = shop.metafields.ammis.progressive.value -%}
+{%- if campaign.enabled and campaign.source == 'checkout-v1' and cart.currency.iso_code == 'BRL' -%}
+  {%- unless template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' or request.path contains 'atacado' -%}
+    {%- assign timestamp = 'now' | date: '%s' | plus: 0 -%}
+    {%- if timestamp >= campaign.start -%}
+      {%- if campaign.end == nil or timestamp < campaign.end -%}active{%- endif -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endif -%}

@@ -13,6 +13,7 @@
   {% render 'section-margin' %}
 {% endstyle %}
 
+{%- capture progressive_preview -%}{% render 'progressive-cart' %}{%- endcapture -%}
 <div class="main-cart section-{{ section.id }}">
   <div class="container">
     {% comment %}<div class="page-header">
@@ -30,7 +31,7 @@
         <div id="main-cart-shipping" data-id="{{ section.id }}">
 					<p class="main-cart--title h3">{{ 'sections.cart.title' | t }}</p>
           <div class="js-contents-shipping">
-            {% if settings.show_shipping %}
+            {% if settings.show_shipping and progressive_preview == blank %}
               <div class="cart-shipping" data-min-spend="{{ settings.min_spend | times: 100.0 }}" data-total="{{ cart.total_price }}"
                 data-message = " {{ settings.message_shipping }}">
                 <span class="cart-shipping__progress">
@@ -391,6 +392,7 @@
 													</div>
 												</div>
 											{% endif %}{% endcomment %}
+                      {% if progressive_preview != blank %}{{ progressive_preview | split: '|' | last }}{% endif %}
                       <div class="totals">
                         <p class="totals__subtotal subtitle">{{ 'sections.cart.subtotal' | t }}</p>
                         <p class="totals__subtotal-value secondary_text">{{ cart.total_price | money_with_currency }}</p>

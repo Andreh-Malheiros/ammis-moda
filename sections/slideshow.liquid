@@ -1,3 +1,15 @@
+{%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}
+{%- assign progressive = shop.metafields.ammis.progressive.value -%}
+{% if progressive_status == 'active' and progressive.banner and request.page_type == 'index' and section.id contains 'slideshow_97kWbf' %}
+  <a href="{{ routes.collections_url }}/{{ progressive.discount | escape }}" style="display:block">
+    <picture>
+      <source media="(max-width: 749px)" srcset="{{ progressive.mobile | escape }}">
+      <img src="{{ progressive.desktop | escape }}" style="display:block;width:100%;height:auto" width="2560" height="1440"
+        alt="{{ progressive.name | escape }} - Desconto progressivo" fetchpriority="high">
+    </picture>
+  </a>
+  {% if section.settings.header_overlay %}{% render 'section-overlay' %}{% endif %}
+{% else %}
 {{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
 <script
   src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.4/jquery-ui.min.js"
@@ -502,6 +514,7 @@
   {% render 'section-overlay' %}
 {% endif -%}
 
+{% endif %}
 {% schema %}
 {
   "name": "t:sections.slideshow.name",

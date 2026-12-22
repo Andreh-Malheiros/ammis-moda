@@ -623,7 +623,16 @@
         {%- assign cart_final_total = cart.total_price -%}
         {%- assign cart_total_savings = cart.total_discount -%}
 
+        {%- unless is_b2b_cart -%}
+          {%- capture progressive_preview -%}{% render 'progressive-cart' %}{%- endcapture -%}
+          {%- if progressive_preview != blank -%}
+            {%- assign parts = progressive_preview | split: '|' -%}
+            {%- assign cart_total_savings = parts.first | plus: 0 -%}
+            {%- assign cart_final_total = cart.original_total_price | minus: cart_total_savings -%}
+          {%- endif -%}
+        {%- endunless -%}
         <div class="drawer__footer">
+          {% if progressive_preview != blank %}{{ parts.last }}{% endif %}
           <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
             <div
               class="totals"

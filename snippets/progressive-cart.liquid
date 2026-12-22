@@ -1,0 +1,54 @@
+{%- comment -%}Returns discount cents and the rendered notice separated by a pipe. An empty result preserves native totals.{%- endcomment -%}
+{%- capture status -%}{% render 'progressive-active' %}{%- endcapture -%}
+{%- if status == 'active' -%}
+  {%- assign campaign = shop.metafields.ammis.progressive.value -%}
+  {%- assign quantity = 0 -%}
+  {%- assign percent = 0 -%}
+  {%- assign savings = 0 -%}
+  {%- assign eligible = '' -%}
+  {%- for line in cart.items -%}
+    {%- capture role -%}{% render 'progressive-role', item_product: line.product, variant: line.variant, campaign: campaign %}{%- endcapture -%}
+    {%- if role != blank -%}
+      {%- assign quantity = quantity | plus: line.quantity -%}
+      {%- if role == 'discount' -%}
+        {%- assign eligible = eligible | append: ':' | append: forloop.index | append: ':' -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if quantity > 0 -%}
+    {%- assign upcoming = nil -%}
+    {%- for tier in campaign.tiers -%}
+      {%- if quantity < tier[0] -%}
+        {%- assign upcoming = tier -%}
+        {%- break -%}
+      {%- endif -%}
+      {%- assign percent = tier[1] -%}
+    {%- endfor -%}
+    {%- for line in cart.items -%}
+      {%- assign token = ':' | append: forloop.index | append: ':' -%}
+      {%- if eligible contains token -%}
+        {%- assign amount = line.original_price | times: percent | divided_by: 100.0 | round | times: line.quantity -%}
+        {%- assign savings = savings | plus: amount -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- savings -}}|<div data-progressive style="padding:12px 14px;background:#f5f0eb;color:#392a24;font-size:13px;line-height:1.45">
+      {% if savings > 0 %}
+        <strong>{{ percent }}% OFF nas peças elegíveis</strong>
+        <div style="display:flex;gap:4px;margin:8px 0" aria-hidden="true">
+          {% for step in campaign.tiers %}
+            <span style="flex:1;text-align:center;padding-top:4px;border-top:3px solid {% if quantity >= step[0] %}#754438{% else %}#d6c9bd{% endif %}">{{ step[1] }}%</span>
+          {% endfor %}
+        </div>
+        {% if upcoming %}
+          {% assign gap = upcoming[0] | minus: quantity %}
+          <br>Adicione {{ gap }} peça{% if gap != 1 %}s{% endif %} participante{% if gap != 1 %}s{% endif %} para chegar a {{ upcoming[1] }}% OFF.
+        {% endif %}
+        <br>Prévia no checkout · {{ cart.original_total_price | minus: savings | money }}
+      {% else %}
+        Preço integral. Inclua uma peça de {{ campaign.discount | upcase | escape }} para aproveitar o desconto.
+      {% endif %}
+      {% assign net = cart.original_total_price | minus: savings %}
+      {% if net > campaign.shipping %}<br>PAC grátis onde disponível.{% endif %}
+    </div>
+  {%- endif -%}
+{%- endif -%}
