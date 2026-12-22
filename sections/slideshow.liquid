@@ -23,6 +23,12 @@
 <style>
       {% render 'section-margin' %}
       .section-{{ section.id }} .progressive-slide-link { position: absolute; inset: 0; display: block; }
+      @media screen and (min-width: 1100px) {
+        .section-{{ section.id }} .progressive-slide-link.is-light::after {
+          content: ''; position: absolute; inset: 0 0 auto; height: 110px; pointer-events: none;
+          background: linear-gradient(rgba(var(--banner-edge, 255, 255, 255), .75), rgba(var(--banner-edge, 255, 255, 255), .6) 50%, rgba(var(--banner-edge, 255, 255, 255), 0));
+        }
+      }
       .section-{{ section.id }} .slideshow__image, .section-{{ section.id }} .slideshow__overlay {
           transition-duration: {{ section.settings.slideshow_speed | plus: section.settings.slideshow_delay }}s !important;
       }
@@ -233,7 +239,13 @@
 >
   <div class="slideshow__tabs-wrapper swiper container">
     <div class="swiper-wrapper">
+      {% if show_progressive_slide and has_slide_tabs %}
+        <div class="slideshow__tab swiper-slide" data-anchor="0">
+          <p class="{{ section.settings.tabs_size }}">{{ progressive.name | escape }}</p>
+        </div>
+      {% endif %}
       {% for block in section.blocks %}
+        {%- if show_progressive_slide and block.settings.button_link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
         {% if block.settings.tab_subheading != blank or block.settings.tab_heading != blank %}
           <div
             class="slideshow__tab swiper-slide"
@@ -246,17 +258,34 @@
           </div>
         {% endif %}
       {% endfor %}
-      {% if show_progressive_slide and has_slide_tabs %}
-        <div class="slideshow__tab swiper-slide" data-anchor="{{ section.blocks.size | plus: 1 }}">
-          <p class="{{ section.settings.tabs_size }}">{{ progressive.name | escape }}</p>
-        </div>
-      {% endif %}
     </div>
   </div>
 
   <div class="slideshow__contents-wrapper swiper">
     <div class="swiper-wrapper">
+      {% if show_progressive_slide %}
+        <div class="slideshow__content swiper-slide" data-tab="0" data-progressive-slide>
+          <div class="slideshow__image-wrapper">
+            <a href="{{ routes.collections_url }}/{{ progressive.discount | escape }}" class="progressive-slide-link">
+              <picture>
+                <source media="(max-width: 749px)" srcset="{{ progressive.mobile | escape }}">
+                <img class="slideshow__image" src="{{ progressive.desktop | escape }}"
+                  width="2560" height="1440" loading="eager" fetchpriority="high" crossorigin="anonymous"
+                  alt="{{ progressive.name | escape }} - Desconto progressivo">
+              </picture>
+            </a>
+          </div>
+          {% if has_slide_tabs %}
+            <div class="slideshow__mob-tab-wrapper">
+              <div class="slideshow__tab swiper-slide slideshow__tab--mob" data-anchor="0">
+                <p class="{{ section.settings.tabs_size }}">{{ progressive.name | escape }}</p>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
       {% for block in section.blocks %}
+        {%- if show_progressive_slide and block.settings.button_link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
         {% assign index_count = index_count | minus: 1 %}
         {% assign placeholder_num = index_count | modulo: 3 %}
         {% assign placeholder_num = 3 | minus: placeholder_num %}
@@ -295,7 +324,7 @@
 
             assign fetch_priority = 'auto'
             assign image_loading = 'lazy'
-            if section.index == 1 and forloop.first
+            if section.index == 1 and forloop.first and show_progressive_slide == false
               assign fetch_priority = 'high'
               assign image_loading = 'eager'
             endif
@@ -512,30 +541,47 @@
           </div>
         </div>
       {% endfor %}
-      {% if show_progressive_slide %}
-        <div class="slideshow__content swiper-slide" data-tab="{{ section.blocks.size | plus: 1 }}">
-          <div class="slideshow__image-wrapper">
-            <a href="{{ routes.collections_url }}/{{ progressive.discount | escape }}" class="progressive-slide-link">
-              <picture>
-                <source media="(max-width: 749px)" srcset="{{ progressive.mobile | escape }}">
-                <img class="slideshow__image" src="{{ progressive.desktop | escape }}"
-                  width="2560" height="1440" loading="lazy"
-                  alt="{{ progressive.name | escape }} - Desconto progressivo">
-              </picture>
-            </a>
-          </div>
-          {% if has_slide_tabs %}
-            <div class="slideshow__mob-tab-wrapper">
-              <div class="slideshow__tab swiper-slide slideshow__tab--mob" data-anchor="{{ section.blocks.size | plus: 1 }}">
-                <p class="{{ section.settings.tabs_size }}">{{ progressive.name | escape }}</p>
-              </div>
-            </div>
-          {% endif %}
-        </div>
-      {% endif %}
     </div>
     <div class="swiper-pagination slideshow__pagination"></div>
   </div>
+  {% if show_progressive_slide %}
+    <script>
+      // Keep the transparent header readable while a light campaign banner is on screen.
+      (() => {
+        const slider = document.currentScript.closest('.slideshow').querySelector('.slideshow__contents-wrapper');
+        const slide = slider.querySelector('[data-progressive-slide]');
+        const image = slide.querySelector('img');
+        const link = slide.querySelector('.progressive-slide-link');
+        const header = document.querySelector('.shopify-section-header');
+        if (!header) return;
+        let light = true;
+        const sync = () => {
+          const current = slide.classList.contains('swiper-slide-active') || !slider.classList.contains('swiper-initialized');
+          header.classList.toggle('header-on-light', light && current);
+          link.classList.toggle('is-light', light);
+        };
+        const measure = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 16;
+            canvas.height = 1;
+            const context = canvas.getContext('2d');
+            context.drawImage(image, 0, 0, image.naturalWidth, image.naturalHeight * 0.12, 0, 0, 16, 1);
+            const pixels = context.getImageData(0, 0, 16, 1).data;
+            let total = 0;
+            for (let i = 0; i < pixels.length; i += 4) total += pixels[i] * 0.299 + pixels[i + 1] * 0.587 + pixels[i + 2] * 0.114;
+            light = total / 16 > 140;
+            link.style.setProperty('--banner-edge', pixels.slice(0, 3).join(', '));
+          } catch (_) { /* Keep the dark menu when the image cannot be read. */ }
+          sync();
+        };
+        new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class'] });
+        if (image.complete && image.naturalWidth) measure();
+        else image.addEventListener('load', measure, { once: true });
+        sync();
+      })();
+    </script>
+  {% endif %}
 </div>
 
 {%- if section.settings.header_overlay == true %}

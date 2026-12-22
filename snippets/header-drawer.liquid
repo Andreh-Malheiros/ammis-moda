@@ -36,7 +36,9 @@
 
           <nav class="menu-drawer__navigation" aria-label="{{ 'sections.header.menu' | t }}">
             <ul class="menu-drawer__menu list-menu ammis-mobile-menu" role="list">
+              {%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}
               {%- for link in mobile_menu.links -%}
+                {%- if progressive_status == 'active' and link.url contains '/collections/christmas-gift' -%}{%- continue -%}{%- endif -%}
                 {%- liquid
                   assign has_native_submenu = false
                   if link.links != blank

@@ -48,7 +48,11 @@
         Preço integral. Inclua uma peça de {{ campaign.discount | upcase | escape }} para aproveitar o desconto.
       {% endif %}
       {% assign net = cart.original_total_price | minus: savings %}
-      {% if net > campaign.shipping %}<br>Frete grátis na modalidade econômica, conforme disponibilidade para o seu CEP.{% endif %}
+      {% if net > campaign.shipping %}
+        <br>Frete grátis na modalidade econômica, conforme disponibilidade para o seu CEP.
+      {% elsif campaign.shipping > 0 %}
+        <span>Faltam <b>{{ campaign.shipping | minus: net | at_least: 1 | money }}</b> para o frete grátis na modalidade econômica.</span>
+      {% endif %}
     </div>
   {%- endif -%}
 {%- endif -%}

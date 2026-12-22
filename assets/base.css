@@ -6961,3 +6961,33 @@ details.accordion-item summary:focus {
 .progressive-note--cart { margin: 0 0 12px; padding: 10px 12px; gap: 6px; }
 .progressive-note--cart .progressive-steps { margin: 2px 0; }
 .progressive-note--detail .progressive-steps span { padding: 8px 3px; text-transform: uppercase; }
+.progressive-note--detail .progressive-price { font-weight: 600; }
+.cart__blocks .totals.progressive-saving > * { color: #2e7d32; }
+.progressive-bar {
+  display: block;
+  padding: 10px 8px;
+  background: #322b28;
+  /* The global link hover and colour transition would turn this text black. */
+  color: #fff !important;
+  transition: none;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-align: center;
+  text-decoration: none;
+}
+.progressive-bar__short { display: none; }
+@media (max-width: 749px) {
+  .progressive-bar__full { display: none; }
+  .progressive-bar__short { display: inline; }
+}
+
+/* Dark menu over a light campaign banner; other slides keep the white menu. */
+.shopify-section-header.color-background-2.header-on-light {
+  --color-foreground: 17, 17, 17;
+  --color-foreground-secondary: 17, 17, 17;
+  --color-foreground-title: 17, 17, 17;
+  --color-link: 17, 17, 17;
+  color: #111;
+}
+.shopify-section-header.color-background-2.header-on-light .header__heading-logo:not(.search__header .header__heading-logo) { display: block; }
+.shopify-section-header.color-background-2.header-on-light .header__heading-logo--overlay:not(.search__header .header__heading-logo):not(:only-child) { display: none; }

@@ -1,7 +1,9 @@
 {% doc %}
   Christmas Gift campaign: shared server quote, cart totals and completion dialog.
 {% enddoc %}
-{% unless template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' %}
+{%- comment -%}The progressive campaign includes the gift pieces, so only one offer is shown at a time.{%- endcomment -%}
+{%- capture progressive_status -%}{% render 'progressive-active' %}{%- endcapture -%}
+{% unless progressive_status == 'active' or template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' %}
 {{ 'christmas-gift.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'christmas-gift.js' | asset_url }}" defer="defer"></script>
 <dialog id="ChristmasGiftDialog" class="christmas-gift-dialog" data-max-installments="{{ settings.max_installments | default: 12 }}" data-min-installment-cents="{{ settings.min_installment_value | default: 250 | times: 100 }}" aria-labelledby="ChristmasGiftTitle" aria-describedby="ChristmasGiftDescription">

@@ -7,13 +7,21 @@
     {%- endfor -%}
   {%- endcapture -%}
   {% if position == 'announcement' %}
-    <a style="display:block;padding:10px 8px;background:#322b28;color:#fff;text-align:center;font-size:12px;letter-spacing:.04em;text-decoration:none" href="{{ routes.collections_url }}/{{ campaign.discount | escape }}">
-      {{ campaign.discount | upcase | escape }} &nbsp; {{ tiers }} &nbsp; · &nbsp; No checkout
+    {%- assign first = campaign.tiers | first -%}
+    {%- assign top = campaign.tiers | last -%}
+    {%- if template.suffix == 'christmas-gift' and request.design_mode != true -%}
+      {%- assign campaign_url = routes.collections_url | append: '/' | append: campaign.discount -%}
+      <script>window.location.replace({{ campaign_url | json }});</script>
+    {%- endif -%}
+    <a class="progressive-bar" href="{{ routes.collections_url }}/{{ campaign.discount | escape }}">
+      <span class="progressive-bar__full">{{ campaign.discount | upcase | escape }} &nbsp; {{ tiers }} &nbsp; · &nbsp; Desconto aplicado no checkout</span>
+      <span class="progressive-bar__short">{{ campaign.discount | upcase | escape }} · {{ first[1] }}% a {{ top[1] }}% OFF progressivo</span>
     </a>
   {% else %}
     {%- assign variant = offer_variant | default: item_product.selected_or_first_available_variant -%}
     {%- capture role -%}{% render 'progressive-role', item_product: item_product, variant: variant, campaign: campaign %}{%- endcapture -%}
     {% if role != blank %}
+      {% assign first = campaign.tiers | first %}
       {% assign top = campaign.tiers | last %}
       <div class="progressive-note{% if detail %} progressive-note--detail{% endif %}">
         {% if role == 'count' %}
@@ -27,6 +35,8 @@
             {% endfor %}
           </div>
           {% if top[1] >= 50 %}<span>Faça suas escolhas.<br>Sua seleção pode custar a metade do preço.</span>{% endif %}
+          {%- assign top_saving = variant.price | times: top[1] | divided_by: 100.0 | round -%}
+          <span>Levando {{ top[0] }} peças, esta sai por <b class="progressive-price">{{ variant.price | minus: top_saving | money }}</b>.</span>
           {%- assign count_name = '' -%}
           {%- assign count_words = campaign.count | split: '-' -%}
           {%- for word in count_words -%}
@@ -36,8 +46,8 @@
           <span>Desconto aplicado no checkout. {{ count_name | strip | escape }} participa da ação e conta como peça, mas não entra no desconto.</span>
           <span>Frete grátis na modalidade econômica para compras acima de {{ campaign.shipping | money }}, após descontos e conforme disponibilidade para o seu CEP.</span>
         {% else %}
-          <strong>Até {{ top[1] }}% OFF</strong>
-          <span>Com {{ top[0] }}+ peças no checkout</span>
+          <strong>A partir de {{ first[1] }}% OFF</strong>
+          <span>Até {{ top[1] }}% com {{ top[0] }} peças</span>
         {% endif %}
       </div>
     {% endif %}

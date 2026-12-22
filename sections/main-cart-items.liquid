@@ -14,6 +14,9 @@
 {% endstyle %}
 
 {%- capture progressive_preview -%}{% render 'progressive-cart' %}{%- endcapture -%}
+{%- assign progressive_parts = progressive_preview | split: '|' -%}
+{%- assign progressive_savings = progressive_parts[0] | plus: 0 -%}
+{%- assign progressive_percent = progressive_parts[1] | plus: 0 -%}
 <div class="main-cart section-{{ section.id }}">
   <div class="container">
     {% comment %}<div class="page-header">
@@ -60,6 +63,17 @@
               {%- if cart != empty -%}
                 <div class="cart-items">
 									{%- for item in cart.items -%}
+										{%- assign line_final_unit = item.final_price -%}
+										{%- assign line_final_total = item.final_line_price -%}
+										{%- if progressive_preview != blank -%}
+											{%- capture role -%}{% render 'progressive-role', item_product: item.product, variant: item.variant, campaign: shop.metafields.ammis.progressive.value %}{%- endcapture -%}
+											{%- assign unit_saving = 0 -%}
+											{%- if role == 'discount' -%}
+												{%- assign unit_saving = item.original_price | times: progressive_percent | divided_by: 100.0 | round -%}
+											{%- endif -%}
+											{%- assign line_final_unit = item.original_price | minus: unit_saving -%}
+											{%- assign line_final_total = line_final_unit | times: item.quantity -%}
+										{%- endif -%}
 										<div class="cart-item" id="CartItem-{{ item.index | plus: 1 }}">
 
 											<div class="cart-item__media">
@@ -190,7 +204,7 @@
 													<div class="cart-item__col cart-item__prices_and_totals">
 														<div class="cart-item__prices">
 															<div class="cart-item__price-wrapper">
-																{%- if item.original_price != item.final_price -%}
+																{%- if item.original_price != line_final_unit -%}
 																	<dl class="cart-item__discounted-prices">
 																		<dt class="visually-hidden">
 																			{{ 'products.product.price.regular_price' | t }}
@@ -209,9 +223,9 @@
 																		</dt>
 																		<dd class="price price_sale">
 																			{% if settings.currency_code_enabled %}
-																				{{ item.final_price | money_with_currency }}
+																				{{ line_final_unit | money_with_currency }}
 																			{% else %}
-																				{{ item.final_price | money }}
+																				{{ line_final_unit | money }}
 																			{% endif %}
 																		</dd>
 																	</dl>
@@ -278,7 +292,7 @@
 															</div>
 			
 															<div class="cart-item__price-wrapper medium-up">
-																{%- if item.original_line_price != item.final_line_price -%}
+																{%- if item.original_line_price != line_final_total -%}
 																	<dl class="cart-item__discounted-prices">
 																		<dt class="visually-hidden">
 																			{{ 'products.product.price.regular_price' | t }}
@@ -297,9 +311,9 @@
 																		</dt>
 																		<dd class="price price_sale">
 																			{% if settings.currency_code_enabled %}
-																				{{ item.final_line_price | money_with_currency }}
+																				{{ line_final_total | money_with_currency }}
 																			{% else %}
-																				{{ item.final_line_price | money }}
+																				{{ line_final_total | money }}
 																			{% endif %}
 																		</dd>
 																	</dl>
@@ -392,7 +406,23 @@
 													</div>
 												</div>
 											{% endif %}{% endcomment %}
-                      {% if progressive_preview != blank %}{{ progressive_preview | split: '|' | last }}{% endif %}
+                      {%- if progressive_preview != blank -%}
+                        {{ progressive_parts | last }}
+                        <div class="totals">
+                          <p class="totals__subtotal subtitle">{{ 'sections.cart.subtotal' | t }}</p>
+                          <p class="secondary_text">{{ cart.original_total_price | money_with_currency }}</p>
+                        </div>
+                        {%- if progressive_savings > 0 -%}
+                          <div class="totals progressive-saving">
+                            <p class="subtitle">Desconto</p>
+                            <p class="secondary_text">− {{ progressive_savings | money_with_currency }}</p>
+                          </div>
+                        {%- endif -%}
+                        <div class="totals">
+                          <p class="totals__subtotal subtitle">Total</p>
+                          <p class="totals__subtotal-value secondary_text">{{ cart.original_total_price | minus: progressive_savings | money_with_currency }}</p>
+                        </div>
+                      {%- else -%}
                       <div class="totals">
                         <p class="totals__subtotal subtitle">{{ 'sections.cart.subtotal' | t }}</p>
                         <p class="totals__subtotal-value secondary_text">{{ cart.total_price | money_with_currency }}</p>
@@ -420,6 +450,7 @@
                           </div>
                         {%- endif -%}
                       </div>
+                      {%- endif -%}
                     </div>
                   </div>
 									{% if cart != empty %}
