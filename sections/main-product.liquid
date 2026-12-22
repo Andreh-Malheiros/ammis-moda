@@ -1,5 +1,6 @@
 {% comment %}theme-check-disable TemplateLength{% endcomment %}
 {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+{{ 'size-guide.css' | asset_url | stylesheet_tag }}
 {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
 {{ 'component-badge.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -550,8 +551,11 @@
                               data-option-position="{{ option.position }}"
                             >
                               {% if block.settings.pill_group %}
-                                <div class="product-form__group-name subtitle">
+                                <div class="product-form__group-name subtitle{% if option_name == size_text and block.settings.show_size_guide %} product-form__group-name--guide{% endif %}">
                                   {{ option.name }}
+                                  {%- if option_name == size_text and block.settings.show_size_guide -%}
+                                    {% render 'size-guide', product: product, block: block, part: 'button' %}
+                                  {%- endif -%}
                                 </div>
                               {% endif %}
                               <div class="product-form__controls-group">
@@ -565,75 +569,12 @@
                                 %}
                               </div>
 
-                              {% if option_name == size_text and block.settings.show_size_guide %}
-                                <modal-opener
-                                  class="no-js-hidden"
-                                  data-modal="#PopupModal-{{ block.id }}"
-                                  {{ block.shopify_attributes }}
-                                >
-                                  <button
-                                    class="button button--simple size-guide-btn"
-                                    id="ProductPopup-{{ block.id }}"
-                                    type="button"
-                                    aria-haspopup="dialog"
-                                    aria-label="Abrir janela"
-                                  >
-                                    <span>{{ block.settings.size_guide_text }}</span>
-                                  </button>
-                                </modal-opener>
-                                <modal-dialog
-                                  id="PopupModal-{{ block.id }}"
-                                  class="product-popup-modal size_guide_image_container"
-                                  {{ block.shopify_attributes }}
-                                >
-                                  <div
-                                    role="dialog"
-                                    aria-label="{{ block.settings.size_guide_text }}"
-                                    aria-modal="true"
-                                    class="product-popup-modal__content size_guide_modal"
-                                    tabindex="-1"
-                                  >
-                                    <div class="product-popup-modal__top">
-                                      <button
-                                        id="ModalClose-{{ block.id }}"
-                                        type="button"
-                                        class="product-popup-modal__close modal-close-button focus-inset"
-                                        aria-label="{{ 'accessibility.close' | t }}"
-                                      >
-                                        {% render 'icon-close' %}
-                                      </button>
-                                    </div>
-                                    <div class="product-popup-modal__content-info">
-                                      {%- if block.settings.size_guide_header != blank -%}
-                                        <h3 class="product-popup-modal__heading">
-                                          {{ block.settings.size_guide_header }}
-                                        </h3>
-                                      {%- endif -%}
-                                      {%- if block.settings.size_guide_description != blank -%}
-                                        <div class="product-popup-modal__text">
-                                          {{ block.settings.size_guide_description }}
-                                        </div>
-                                      {%- endif -%}
-                                      {% if block.settings.size_guide_image != blank
-                                        and block.settings.show_size_guide
-                                      %}
-                                        <div class="size_guide_image">
-                                          {{
-                                            block.settings.size_guide_image
-                                            | image_url: width: 1790
-                                            | image_tag: loading: 'lazy', widths: '553, 895, 1790'
-                                          }}
-                                        </div>
-                                      {% endif %}
-                                      {%- if block.settings.page.content != blank -%}
-                                        <div class="size_guide_content">
-                                          {{ block.settings.page.content }}
-                                        </div>
-                                      {%- endif -%}
-                                    </div>
-                                  </div>
-                                </modal-dialog>
-                              {% endif %}
+                              {%- if option_name == size_text and block.settings.show_size_guide -%}
+                                {%- unless block.settings.pill_group -%}
+                                  {% render 'size-guide', product: product, block: block, part: 'button' %}
+                                {%- endunless -%}
+                                {% render 'size-guide', product: product, block: block, part: 'modal' %}
+                              {%- endif -%}
                             </fieldset>
                           {%- endfor -%}
 
@@ -688,75 +629,10 @@
                                 </ul>
                                 {% render 'icon-caret' %}
                               </div>
-                              {% if option_name == size_text and block.settings.show_size_guide %}
-                                <modal-opener
-                                  class="no-js-hidden"
-                                  data-modal="#PopupModal-{{ block.id }}"
-                                  {{ block.shopify_attributes }}
-                                >
-                                  <button
-                                    class="button button--simple size-guide-btn"
-                                    id="ProductPopup-{{ block.id }}"
-                                    type="button"
-                                    aria-haspopup="dialog"
-                                    aria-label="Abrir janela"
-                                  >
-                                    <span>{{ block.settings.size_guide_text }}</span>
-                                  </button>
-                                </modal-opener>
-                                <modal-dialog
-                                  id="PopupModal-{{ block.id }}"
-                                  class="product-popup-modal size_guide_image_container"
-                                  {{ block.shopify_attributes }}
-                                >
-                                  <div
-                                    role="dialog"
-                                    aria-label="{{ block.settings.size_guide_text }}"
-                                    aria-modal="true"
-                                    class="product-popup-modal__content size_guide_modal"
-                                    tabindex="-1"
-                                  >
-                                    <div class="product-popup-modal__top">
-                                      <button
-                                        id="ModalClose-{{ block.id }}"
-                                        type="button"
-                                        class="product-popup-modal__close modal-close-button focus-inset"
-                                        aria-label="{{ 'accessibility.close' | t }}"
-                                      >
-                                        {% render 'icon-close' %}
-                                      </button>
-                                    </div>
-                                    <div class="product-popup-modal__content-info">
-                                      {%- if block.settings.size_guide_header != blank -%}
-                                        <h3 class="product-popup-modal__heading">
-                                          {{ block.settings.size_guide_header }}
-                                        </h3>
-                                      {%- endif -%}
-                                      {%- if block.settings.size_guide_description != blank -%}
-                                        <div class="product-popup-modal__text">
-                                          {{ block.settings.size_guide_description }}
-                                        </div>
-                                      {%- endif -%}
-                                      {% if block.settings.size_guide_image != blank
-                                        and block.settings.show_size_guide
-                                      %}
-                                        <div class="size_guide_image">
-                                          {{
-                                            block.settings.size_guide_image
-                                            | image_url: width: 1790
-                                            | image_tag: loading: 'lazy', widths: '553, 895, 1790'
-                                          }}
-                                        </div>
-                                      {% endif %}
-                                      {%- if block.settings.page.content != blank -%}
-                                        <div class="size_guide_content">
-                                          {{ block.settings.page.content }}
-                                        </div>
-                                      {%- endif -%}
-                                    </div>
-                                  </div>
-                                </modal-dialog>
-                              {% endif %}
+                              {%- if option_name == size_text and block.settings.show_size_guide -%}
+                                {% render 'size-guide', product: product, block: block, part: 'button' %}
+                                {% render 'size-guide', product: product, block: block, part: 'modal' %}
+                              {%- endif -%}
                             </fieldset>
                           {% endfor %}
                           <script type="application/json">

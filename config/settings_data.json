@@ -169,7 +169,7 @@
       },
       "4293466245358296089": {
         "type": "shopify://apps/smartsize/blocks/app-embed/465a43e0-6a1a-4d30-b82e-fe6118568705",
-        "disabled": false,
+        "disabled": true,
         "settings": {
           "button_horizontal_aligment": "center",
           "button_horizontal_aligment_mobile": "center",

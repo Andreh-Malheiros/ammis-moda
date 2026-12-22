@@ -1,0 +1,129 @@
+{% comment %}
+  Guia de tamanhos: botão + janela com a tabela de medidas da AMMIS.
+  A tabela é escolhida pelo tipo do produto. Valores iguais aos das imagens usadas antes no app de medidas.
+
+  Accepts:
+  - product: {Object} produto exibido
+  - block: {Object} bloco de variações (usa id e size_guide_text)
+  - part: 'button' | 'modal'
+{% endcomment %}
+{%- liquid
+  assign guide_type = product.type | handle
+  assign guide_rows = ''
+  case guide_type
+    when 'blusas', 'camisas', 'regatas', 'bodies', 'blazers', 'colete', 'coletes', 'jaquetas', 'casacos', 'sobretudo', 'trench-coat'
+      assign guide_rows = 'busto,cintura'
+    when 'calcas', 'shorts', 'saias', 'short-saia'
+      assign guide_rows = 'cintura,quadril'
+    when 'vestidos', 'macacoes'
+      assign guide_rows = 'busto,cintura,quadril'
+  endcase
+-%}
+
+{%- if guide_rows != '' -%}
+  {%- if part == 'button' -%}
+    <modal-opener class="no-js-hidden size-guide__opener" data-modal="#PopupModal-{{ block.id }}">
+      <button
+        class="button button--simple size-guide-btn size-guide__button"
+        id="ProductPopup-{{ block.id }}"
+        type="button"
+        aria-haspopup="dialog"
+      >
+        <svg class="size-guide__ruler" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+          <rect x=".5" y=".5" width="21" height="11" rx="1"/>
+          <path d="M4 1v4M7.5 1v3M11 1v4M14.5 1v3M18 1v4"/>
+        </svg>
+        <span>{{ block.settings.size_guide_text }}</span>
+      </button>
+    </modal-opener>
+  {%- else -%}
+    {%- liquid
+      assign guide_rows = guide_rows | split: ','
+      assign guide_sizes = 'PP/34,P/36,M/38,G/40,GG/42,XG/44' | split: ','
+    -%}
+    <modal-dialog id="PopupModal-{{ block.id }}" class="product-popup-modal size_guide_image_container">
+      <div
+        role="dialog"
+        aria-label="{{ block.settings.size_guide_text | escape }}"
+        aria-modal="true"
+        class="product-popup-modal__content size_guide_modal size-guide"
+        tabindex="-1"
+      >
+        <button
+          id="ModalClose-{{ block.id }}"
+          type="button"
+          class="product-popup-modal__close modal-close-button focus-inset size-guide__close"
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          {% render 'icon-close' %}
+        </button>
+
+        <div class="size-guide__content">
+          <svg class="size-guide__brand" role="img" aria-label="AMMIS" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="56 64 2112 276"><path fill-rule="evenodd" d="M209 72H216L363 338H317L272 266H117L78 338H62ZM198 131L129 249H263ZM570 72L728 283L884 72V338H845L840 161L715 334L587 161L584 338H570ZM1126 72L1284 283L1440 72V338H1401L1396 161L1271 334L1143 161L1140 338H1126ZM1672 72H1712V338H1672ZM2008 71C1936 75,1898 118,1923 168C1929 179,1943 190,1962 198C1965 200,1969 202,1970 203C1972 203,1973 204,1974 204C1975 204,1977 205,1978 205C1982 207,1991 210,2004 214C2008 215,2014 217,2016 218C2018 218,2023 220,2027 220C2030 221,2034 222,2036 223C2037 223,2043 225,2048 227C2052 228,2058 230,2060 231C2061 231,2064 232,2065 233C2083 237,2102 250,2108 261C2127 293,2098 324,2044 328C2017 330,1997 327,1970 316C1961 313,1941 299,1934 291C1929 286,1927 287,1918 297C1908 309,1908 308,1930 320C1974 344,2049 350,2106 334C2131 326,2150 310,2158 289C2163 275,2160 248,2153 240C2153 239,2152 238,2152 238C2152 236,2146 229,2140 224C2128 211,2112 203,2084 194C2077 192,2063 188,2047 182C2039 180,2034 178,2026 176C2001 169,2002 169,1990 163C1971 154,1964 144,1964 128C1964 96,1997 79,2049 84C2079 87,2092 92,2109 109C2120 119,2121 119,2131 105L2135 98 2133 95C2124 86,2086 73,2061 71C2051 70,2020 70,2008 71"/></svg>
+          <h2 class="size-guide__title">Tabela de medidas</h2>
+
+          <table class="size-guide__table">
+            <caption class="visually-hidden">
+              Medidas corporais em centímetros por tamanho
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Tamanho</th>
+                {%- for size in guide_sizes -%}
+                  <th scope="col">{{ size }}</th>
+                {%- endfor -%}
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in guide_rows -%}
+                {%- liquid
+                  case row
+                    when 'busto'
+                      assign row_values = '80,84,88,92,96,100' | split: ','
+                    when 'cintura'
+                      assign row_values = '62,66,70,74,78,82' | split: ','
+                    when 'quadril'
+                      assign row_values = '90,94,98,102,106,110' | split: ','
+                  endcase
+                -%}
+                <tr>
+                  <th scope="row">{{ row | capitalize }}</th>
+                  {%- for row_value in row_values -%}
+                    <td>{{ row_value }}</td>
+                  {%- endfor -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+
+          <p class="size-guide__note">
+            Medidas corporais em centímetros<br>
+            Essas medidas servem como referência para escolha do tamanho ideal.
+          </p>
+
+          <details class="size-guide__how">
+            <summary class="focus-inset">
+              <span>Como tirar as medidas</span>
+              {% render 'icon-caret' %}
+            </summary>
+            <div class="size-guide__how-content">
+              <img
+                src="{{ 'medidas-corpo.jpg' | asset_url }}"
+                alt="Ilustração do corpo com a posição das medidas: 1 busto, 2 cintura, 3 quadril e 4 comprimento"
+                width="1080"
+                height="1080"
+                loading="lazy"
+              >
+              <ol>
+                <li><strong>Busto</strong> Meça ao redor da parte mais cheia do busto, mantendo a fita métrica na horizontal.</li>
+                <li><strong>Cintura</strong> Passe a fita na parte mais estreita da cintura, cerca de 2,5 cm acima do umbigo.</li>
+                <li><strong>Quadril</strong> Passe a fita ao redor da parte mais larga do quadril.</li>
+                <li><strong>Comprimento</strong> Meça do ombro até o final desejado da blusa ou do blazer, ou do cós da calça até a barra.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </div>
+    </modal-dialog>
+  {%- endif -%}
+{%- endif -%}
