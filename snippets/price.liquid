@@ -121,5 +121,5 @@
 </div>
 
 {% unless separate_offer or product == blank %}
-  {% render 'progressive-offer', item_product: product, detail: use_variant %}
+  {% render 'progressive-offer', item_product: product, detail: use_variant, offer_variant: product.selected_or_first_available_variant %}
 {% endunless %}

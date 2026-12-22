@@ -11,7 +11,7 @@
       {{ campaign.discount | upcase | escape }} &nbsp; {{ tiers }} &nbsp; · &nbsp; No checkout
     </a>
   {% else %}
-    {%- assign variant = item_product.selected_or_first_available_variant -%}
+    {%- assign variant = offer_variant | default: item_product.selected_or_first_available_variant -%}
     {%- capture role -%}{% render 'progressive-role', item_product: item_product, variant: variant, campaign: campaign %}{%- endcapture -%}
     {% if role != blank %}
       {% assign top = campaign.tiers | last %}

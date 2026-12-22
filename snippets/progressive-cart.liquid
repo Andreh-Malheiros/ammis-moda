@@ -31,12 +31,12 @@
         {%- assign savings = savings | plus: amount -%}
       {%- endif -%}
     {%- endfor -%}
-    {{- savings -}}|<div data-progressive style="padding:12px 14px;background:#f5f0eb;color:#392a24;font-size:13px;line-height:1.45">
+    {{- savings -}}|<div data-progressive class="progressive-note progressive-note--cart">
       {% if savings > 0 %}
         <strong>{{ percent }}% OFF nas peças elegíveis</strong>
-        <div style="display:flex;gap:4px;margin:8px 0" aria-hidden="true">
+        <div class="progressive-steps" aria-hidden="true">
           {% for step in campaign.tiers %}
-            <span style="flex:1;text-align:center;padding-top:4px;border-top:3px solid {% if quantity >= step[0] %}#754438{% else %}#d6c9bd{% endif %}">{{ step[1] }}%</span>
+            <span style="flex:1;text-align:center;padding-top:4px;border-top:2px solid {% if quantity >= step[0] %}#754438{% else %}#d6c9bd{% endif %}">{{ step[1] }}%</span>
           {% endfor %}
         </div>
         {% if upcoming %}
