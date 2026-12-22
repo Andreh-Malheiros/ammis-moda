@@ -18,6 +18,7 @@
 {%- assign progressive_savings = progressive_parts[0] | plus: 0 -%}
 {%- assign progressive_percent = progressive_parts[1] | plus: 0 -%}
 <div class="main-cart section-{{ section.id }}">
+  <h1 class="visually-hidden">{{ 'sections.cart.title' | t }}</h1>
   <div class="container">
     {% comment %}<div class="page-header">
       <div class="page-header__inner">

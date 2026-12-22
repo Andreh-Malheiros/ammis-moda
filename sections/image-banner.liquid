@@ -94,9 +94,11 @@
 		{%- if section.settings.full_width -%}<div class="container container-banner-wrapper">{%- endif -%}
 			<div class="image-banner__wrapper image-banner__wrapper--{{ section.settings.text_width }}">
 				{%- if section.settings.heading != blank -%}
-					<h2 class="image-banner__heading title--section title--decorate title--section-mt-none {{ section.settings.heading_size }}">
+					{%- assign heading_tag = 'h2' -%}
+					{%- if request.page_type == 'page' and section.index == 1 -%}{%- assign heading_tag = 'h1' -%}{%- endif -%}
+					<{{ heading_tag }} class="image-banner__heading title--section title--decorate title--section-mt-none {{ section.settings.heading_size }}">
 						{{ section.settings.heading }}
-					</h2>
+					</{{ heading_tag }}>
 				{%- endif -%}
 				
 				<div class="image-banner__information">

@@ -21,6 +21,7 @@
     <div class="ammis-hero__content">
       <div class="ammis-hero__logo-wrapper">
         {%- if section.settings.hero_logo != blank -%}
+          <h1 class="visually-hidden">{{ section.settings.title | default: page.title }}</h1>
           {{
             section.settings.hero_logo
             | image_url: width: 400

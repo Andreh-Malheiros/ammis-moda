@@ -1,0 +1,12 @@
+{%- comment -%}
+  Parcelamento perto do preço, com a mesma regra do carrinho (Configurações do tema: máximo de parcelas e parcela mínima).
+  Recebe: price (centavos)
+{%- endcomment -%}
+{%- liquid
+  assign min_installment = settings.min_installment_value | default: 250 | times: 100
+  assign max_installments = settings.max_installments | default: 12
+  assign installment_count = price | divided_by: min_installment | at_most: max_installments
+-%}
+{%- if installment_count > 1 -%}
+  <p class="product__installments">ou {{ installment_count }}x de {{ price | divided_by: installment_count | money }} sem juros</p>
+{%- endif -%}

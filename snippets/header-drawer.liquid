@@ -90,6 +90,12 @@
                     endif
                   endif
 
+                  # No celular as categorias abrem por este item; o logo já leva ao início.
+                  assign mobile_title = link.title
+                  if is_new_in_item and has_submenu
+                    assign mobile_title = 'CATEGORIAS'
+                  endif
+
                   assign is_group_heading = false
                   if has_submenu
                     if link.url == blank or link.url == '#' or link.url contains 'javascript:void'
@@ -179,7 +185,7 @@
                     {%- if has_submenu -%}
                       <details class="ammis-mobile-menu__details">
                         <summary class="menu-drawer__menu-item ammis-mobile-menu__item list-menu__item link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}">
-                          <span>{{ link.title | escape }}</span>
+                          <span>{{ mobile_title | escape }}</span>
                           {% render 'icon-caret' %}
                         </summary>
 
@@ -195,7 +201,7 @@
                               aria-expanded="true"
                             >
                               {% render 'icon-arrow' %}
-                              <span>{{ link.title | escape }}</span>
+                              <span>{{ mobile_title | escape }}</span>
                             </button>
 
                             {%- liquid
@@ -292,7 +298,7 @@
                           aria-current="page"
                         {% endif %}
                       >
-                        <span>{{ link.title | escape }}</span>
+                        <span>{{ mobile_title | escape }}</span>
                       </a>
                     {%- endif -%}
                   </li>

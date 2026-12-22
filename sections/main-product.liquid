@@ -390,6 +390,7 @@
                       show_badges: true,
                       price_class: 'price--product'
                     -%}
+                    {%- render 'price-installments', price: product.selected_or_first_available_variant.price -%}
                     {%- if settings.badge_sale_show -%}
                       <div class="product__badge">
                         {%- if product.selected_or_first_available_variant.compare_at_price
