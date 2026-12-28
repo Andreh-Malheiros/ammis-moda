@@ -1,23 +1,29 @@
 {% doc %}
-Requires sign-in when a guest proceeds from a wholesale cart to checkout.
+Requires sign-in when a guest adds wholesale products or proceeds from a wholesale cart to checkout.
 @param {boolean} [wholesale_context] Whether the current layout is wholesale.
 {% enddoc %}
 
 {% liquid
   assign wholesale_checkout = wholesale_context | default: false
-  if template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' or product.tags contains 'atacado'
+  if template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' or product.tags contains 'atacado' or product.template_suffix == 'b2b-readonly'
     assign wholesale_checkout = true
   endif
   for item in cart.items
-    if item.product.tags contains 'atacado'
+    if item.product.tags contains 'atacado' or item.product.template_suffix == 'b2b-readonly'
       assign wholesale_checkout = true
       break
     endif
   endfor
+  assign wholesale_page = wholesale_context | default: false
+  if template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado'
+    assign wholesale_page = true
+  endif
   assign checkout_path = routes.root_url | append: 'checkout'
   assign login_path = routes.root_url | append: 'customer_authentication/login?return_to='
   assign checkout_return = checkout_path | url_encode
   assign checkout_login_url = login_path | append: checkout_return
+  assign page_return = request.path | url_encode
+  assign page_login_url = login_path | append: page_return
 %}
 
 {% if wholesale_checkout and customer == blank %}
@@ -32,10 +38,17 @@ Requires sign-in when a guest proceeds from a wholesale cart to checkout.
   <script>
     (() => {
       const loginUrl = {{ checkout_login_url | json }};
-      const goToLogin = (event) => {
+      const pageLoginUrl = {{ page_login_url | json }};
+      const requireLoginToAdd = {{ wholesale_page | json }};
+      const goToLogin = (event, url = loginUrl) => {
         event.preventDefault();
         event.stopImmediatePropagation();
-        window.location.assign(loginUrl);
+        window.location.assign(url);
+      };
+      const isCartAddUrl = (value) => {
+        if (!value) return false;
+        const url = new URL(value, window.location.origin);
+        return url.origin === window.location.origin && /\/cart\/add(\.js)?$/.test(url.pathname);
       };
       const isCheckoutUrl = (value) => {
         if (!value) return false;
@@ -51,6 +64,10 @@ Requires sign-in when a guest proceeds from a wholesale cart to checkout.
       document.addEventListener('submit', (event) => {
         const form = event.target;
         if (!(form instanceof HTMLFormElement)) return;
+        if (requireLoginToAdd && isCartAddUrl(form.getAttribute('action'))) {
+          goToLogin(event, pageLoginUrl);
+          return;
+        }
         if (event.submitter?.name === 'checkout' || isCheckoutUrl(form.action)) {
           goToLogin(event);
         }

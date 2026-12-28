@@ -465,7 +465,7 @@
 {% liquid
   assign wholesale_cart = false
   for item in cart.items
-    if item.product.tags contains 'atacado'
+    if item.product.tags contains 'atacado' or item.product.template_suffix == 'b2b-readonly'
       assign wholesale_cart = true
       break
     endif

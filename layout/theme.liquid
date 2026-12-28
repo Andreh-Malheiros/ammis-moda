@@ -398,7 +398,7 @@
       });
     </script>
 
-    {% if template contains 'wholesale' or template contains 'atacado' %}
+    {% if template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' %}
       <meta name="robots" content="noindex, nofollow">
     {% endif %}
     {{ 'custom-styles.css' | asset_url | stylesheet_tag }}
@@ -591,7 +591,7 @@
     {% liquid
       assign has_b2b_cart_items = false
       for cart_item in cart.items
-        if cart_item.product.tags contains 'atacado'
+        if cart_item.product.tags contains 'atacado' or cart_item.product.template_suffix == 'b2b-readonly'
           assign has_b2b_cart_items = true
           break
         endif
@@ -632,7 +632,7 @@
             let updates = {};
             let hasRetailItems = false;
             {% for item in cart.items %}
-              {% unless item.product.tags contains 'atacado' %}
+              {% unless item.product.tags contains 'atacado' or item.product.template_suffix == 'b2b-readonly' %}
                 updates['{{ item.key }}'] = 0;
                 hasRetailItems = true;
               {% endunless %}

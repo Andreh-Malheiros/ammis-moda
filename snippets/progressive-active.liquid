@@ -3,7 +3,7 @@
   {%- unless template.suffix == 'b2b-readonly' or template contains 'wholesale' or template contains 'atacado' or request.path contains 'atacado' -%}
     {%- assign wholesale_cart = false -%}
     {%- for line in cart.items -%}
-      {%- if line.product.tags contains 'atacado' -%}
+      {%- if line.product.tags contains 'atacado' or line.product.template_suffix == 'b2b-readonly' -%}
         {%- assign wholesale_cart = true -%}
         {%- break -%}
       {%- endif -%}

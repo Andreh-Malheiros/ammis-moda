@@ -187,7 +187,7 @@
 							{%- for product in collection.products -%}
 								{% liquid
 									assign hide_product = false
-									if product.tags contains 'atacado'
+									if product.tags contains 'atacado' or product.template_suffix == 'b2b-readonly'
 										assign hide_product = true
 									elsif collection.handle == 'alfaiataria' and alfaiataria_outlet_handles contains product.handle
 										assign hide_product = true

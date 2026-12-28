@@ -36,7 +36,7 @@
     for item in search.results
       if item.object_type == 'product'
         assign is_hidden = false
-        if item.tags contains 'atacado' or item.metafields.seo.hidden.value == 1
+        if item.tags contains 'atacado' or item.template_suffix == 'b2b-readonly' or item.metafields.seo.hidden.value == 1
           assign is_hidden = true
         else
           for item_collection in item.collections

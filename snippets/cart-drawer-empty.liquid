@@ -39,7 +39,7 @@
         </div>
         <ul class="cart-empty__products list-unstyled" role="list">
           {%- for item in highlight.products limit: 16 -%}
-            {%- if item.available == false or item.tags contains 'atacado' or item.featured_image == null -%}
+            {%- if item.available == false or item.tags contains 'atacado' or item.template_suffix == 'b2b-readonly' or item.featured_image == null -%}
               {%- continue -%}
             {%- endif -%}
             <li>
