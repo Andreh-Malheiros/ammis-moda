@@ -10,7 +10,7 @@
 		show_vendor: true
 	%}
 {% endcomment %}
-{% unless product_card_product.tags contains 'atacado' %}
+{% unless product_card_product.tags contains 'atacado' or product_card_product.template_suffix == 'b2b-readonly' %}
 {% if loop_index == blank %}
 	{% assign loop_index = 2 %}
 {% endif %}

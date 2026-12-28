@@ -736,7 +736,7 @@
           let updates = {};
           let hasB2CItems = false;
           {% for item in cart.items %}
-            {% unless item.product.tags contains 'atacado' %}
+            {% unless item.product.tags contains 'atacado' or item.product.template_suffix == 'b2b-readonly' %}
               updates['{{ item.key }}'] = 0;
               hasB2CItems = true;
             {% endunless %}

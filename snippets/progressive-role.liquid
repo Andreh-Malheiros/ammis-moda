@@ -1,6 +1,6 @@
 {%- assign handles = item_product.collections | map: 'handle' -%}
 {%- assign compare = variant.compare_at_price | default: 0 -%}
-{%- unless compare > variant.price or item_product.tags contains 'atacado' -%}
+{%- unless compare > variant.price or item_product.tags contains 'atacado' or item_product.template_suffix == 'b2b-readonly' -%}
   {%- if handles contains campaign.count -%}count
   {%- elsif handles contains campaign.discount -%}discount
   {%- endif -%}
