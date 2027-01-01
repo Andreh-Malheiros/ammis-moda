@@ -43,7 +43,7 @@
             {%- assign count_word = word | capitalize -%}
             {%- assign count_name = count_name | append: ' ' | append: count_word -%}
           {%- endfor -%}
-          <span>Desconto aplicado no checkout. {{ count_name | strip | escape }} participa da ação e conta como peça, mas não entra no desconto.</span>
+          {% if campaign.count == "soleil-excecoes-progressiva" and campaign.discount == "soleil" %}<span>Desconto aplicado no checkout. As peças de couro e Lumière contam para a faixa progressiva, mas permanecem a preço integral.</span>{% else %}<span>Desconto aplicado no checkout. {{ count_name | strip | escape }} participa da ação e conta como peça, mas não entra no desconto.</span>{% endif %}
           <span>Frete grátis na modalidade econômica para compras acima de {{ campaign.shipping | money }}, após descontos e conforme disponibilidade para o seu CEP.</span>
         {% else %}
           <strong>A partir de {{ first[1] }}% OFF</strong>

@@ -32,6 +32,7 @@
           }
         },
         "slideshow_item_MfifAE": {
+          "disabled": true,
           "type": "slideshow-item",
           "settings": {
             "image": "shopify://shop_images/BANNER_DESK_OFICIAL___2560X1440_e4734ad7-988b-4824-808d-01c56d7e0437.png",

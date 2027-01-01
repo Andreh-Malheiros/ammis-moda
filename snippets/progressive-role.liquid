@@ -1,7 +1,23 @@
 {%- assign handles = item_product.collections | map: 'handle' -%}
 {%- assign compare = variant.compare_at_price | default: 0 -%}
+{%- assign count_only = false -%}
+{%- if handles contains campaign.count -%}
+  {%- assign count_only = true -%}
+{%- elsif campaign.count == 'soleil-excecoes-progressiva' and campaign.discount == 'soleil' -%}
+  {%- comment -%}
+    The technical count collection is intentionally unpublished. Shopify Liquid
+    omits unpublished collections from product.collections. For the Soleil
+    campaign, the retail membership is Leather Selection plus the 3 Lumiere
+    product IDs. Keep this mapping aligned with the checkout count collection.
+  {%- endcomment -%}
+  {%- assign lumiere_ids = '8229082202214,8229081219174,8229083316326' | split: ',' -%}
+  {%- assign product_id_string = item_product.id | append: '' -%}
+  {%- if handles contains 'leather-selection' or lumiere_ids contains product_id_string -%}
+    {%- assign count_only = true -%}
+  {%- endif -%}
+{%- endif -%}
 {%- unless compare > variant.price or item_product.tags contains 'atacado' or item_product.template_suffix == 'b2b-readonly' -%}
-  {%- if handles contains campaign.count -%}count
+  {%- if count_only -%}count
   {%- elsif handles contains campaign.discount -%}discount
   {%- endif -%}
 {%- endunless -%}
